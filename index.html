@@ -53,6 +53,14 @@ h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
 .globe canvas{position:absolute;inset:0;width:100%;height:100%}
 .orbit{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);text-align:center;font:400 10px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6d6d6d;white-space:nowrap}
 .corner{position:absolute;width:14px;height:14px;border-color:#333;border-style:solid}
+/* public sector */
+.pub-lead{color:#a3a3a1!important}
+#public .chead p.muted{max-width:34em}
+.pub-sub{margin-top:72px}
+#public .pub-survey{margin-top:0;padding-top:24px}
+.pub-survey b{color:var(--orange)}
+.pub-note{margin:24px 0 0;font-size:13px;color:#6d6d6b;max-width:52em}
+#soon{border-top:1px solid var(--line)}
 /* coming soon */
 .soon-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
 .soon p.lead{font-size:clamp(17px,1.4vw,19px);color:#bdbdbb;max-width:34em;margin:24px 0 28px}
@@ -171,7 +179,7 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <body>
 <nav class="nav" aria-label="Main">
 <a class="brand" href="#top"><img src="img/ania-logo-white.png" alt="ANIA" width="100" height="19"><span data-i="brand">INNOVATION</span></a>
-<div class="links"><a href="#programs" data-i="n1">Programs</a><a href="#model" data-i="n2">Model</a><a href="#results" data-i="n3">Results</a><a href="#cohort" data-i="n7">Pathway to success</a><a href="#impact" data-i="n4">Impact</a><a href="#replicate" data-i="n5">Replicate</a></div>
+<div class="links"><a href="#programs" data-i="n1">Programs</a><a href="#model" data-i="n2">Model</a><a href="#results" data-i="n3">Results</a><a href="#cohort" data-i="n7">Pathway to success</a><a href="#public" data-i="n8">Public sector</a><a href="#impact" data-i="n4">Impact</a><a href="#replicate" data-i="n5">Replicate</a></div>
 <div class="lang" role="group" aria-label="Language"><button type="button" id="l-es" aria-pressed="false">ES</button>/<button type="button" id="l-en" aria-pressed="true">EN</button></div>
 <a class="btn solid" href="#contact" data-i="n6">Contact</a>
 </nav>
@@ -292,6 +300,31 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 </div>
 </section>
 
+<section class="band dark" id="public">
+<div class="wrap">
+<div class="chead"><div><p class="label" data-i="P0">With the IDB · Public sector</p><h2 data-i="P1">Training the leaders who run the State.</h2></div><p class="muted pub-lead" data-i="P2">With the Inter-American Development Bank, ANIA brought an executive workshop on leadership and responsible AI adoption to El Salvador's public administration, as part of the IDB's regional effort to accelerate AI adoption in Latin America and the Caribbean.</p></div>
+<div class="grid3">
+<article><span class="who" data-i="P3">Session 1 · Ministers and heads of institution</span><h3 data-i="P4">AI for strategic decisions</h3><p data-i="P5">What AI is and isn't, trends in governments worldwide, institutional risks and political leadership of AI, closing with a high-level dialogue on how to speed up the State's digital transformation.</p></article>
+<article><span class="who" data-i="P6">Session 2 · Directors and technical teams</span><h3 data-i="P7">Applications, governance and procurement</h3><p data-i="P8">AI in public management, ethics and transparency, the infrastructure it needs, how to procure AI solutions, and a guided exercise to find opportunities in each institution.</p></article>
+<article><span class="who" data-i="P9">Session 3 · Directors and technical teams</span><h3 data-i="Q1">Responsible design and implementation</h3><p data-i="Q2">Human-centered design, data quality, algorithmic fairness and human oversight, scaling public AI projects, and a hands-on workshop on using language models responsibly.</p></article>
+</div>
+<div class="facts">
+<div><b data-i="Q3">Oct 2026</b><span data-i="Q4">Two days at the OPAMSS Metropolitan School</span></div>
+<div><b>3</b><span data-i="Q5">Sessions for three levels of leadership</span></div>
+<div><b>30+</b><span data-i="Q6">Public institutions taking part</span></div>
+<div><b data-i="Q7">Uniandes</b><span data-i="Q8">Taught by Juan David Gutiérrez and Paula Méndez</span></div>
+</div>
+<p class="label pub-sub" data-i="Q9">What public servants told us</p>
+<div class="facts pub-survey">
+<div><b>97%</b><span data-i="R1">have used AI chatbots for work</span></div>
+<div><b>55%</b><span data-i="R2">use them every day</span></div>
+<div><b>82%</b><span data-i="R3">name lack of training as the main barrier</span></div>
+<div><b>94%</b><span data-i="R4">want mandatory rules for their use</span></div>
+</div>
+<p class="pub-note" data-i="R5">Survey of 33 Salvadoran public servants by Juan David Gutiérrez, Universidad de los Andes, August to October 2026. Results are descriptive, not representative.</p>
+</div>
+</section>
+
 <section class="band soon" id="soon">
 <div class="wrap soon-grid">
 <div>
@@ -352,7 +385,7 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ES={brand:"INNOVACIÓN",n1:"Programas",n2:"Modelo",n3:"Resultados",n4:"Impacto",n5:"Replicar",n6:"Contacto",n7:"Camino al éxito",
+const ES={brand:"INNOVACIÓN",n1:"Programas",n2:"Modelo",n3:"Resultados",n4:"Impacto",n5:"Replicar",n6:"Contacto",n7:"Camino al éxito",n8:"Sector público",
 h0:"Educación e innovación · San Salvador",h1:"Talento formado en El Salvador.",h2:"Cuatro programas públicos llevan a un estudiante desde un tutor de IA en primer grado hasta una carrera en inteligencia artificial o Bitcoin, sin salir del país.",h3:"Explorar programas",h4:"Ver resultados",
 s1:"Programas",s2:"Escuelas con tutor de IA",s3:"Estudiantes, meta a dos años",o1:"Educando desde Centroamérica",o2:"desliza para explorar",
 m0:"Nuestro manifiesto",m1:"La tecnología importa en la educación cuando cada estudiante tiene un tutor, cada docente tiene las herramientas y cada graduado tiene un futuro aquí.",
@@ -369,6 +402,7 @@ i0:"Impacto social",i1:"Lo que cambia en las comunidades.",i2:"Equidad territori
 x0:"Claves para replicar",x1:"Seis condiciones que lo hacen posible.",x2:"Gobernanza",x3:"Una agencia a cargo",x4:"Una institución diseña, negocia y coordina antes de implementar.",x5:"Infraestructura",x6:"Primero la base instalada",x7:"Equipos, conectividad y aula digital antes que el software.",x8:"Docencia",x9:"El docente al centro",y1:"Formación con acompañamiento local. La IA apoya al docente; no lo reemplaza.",y2:"Alianzas",y3:"Codesarrollo",y4:"Los socios aportan la tecnología; el país define el currículo, los datos y las reglas.",y5:"Evidencia",y6:"Medir desde el inicio",y7:"Escuelas de comparación y metas de aprendizaje, no solo de cobertura.",y8:"Talento",y9:"Una ruta de talento",z1:"Los estudiantes destacados del aula se conectan con becas y carreras.",
 e0:"CUBO_ai · Camino al éxito",e1:"IA aplicada, del clúster al hackathon.",e2:"Clases en ANIA con práctica en un clúster DGX Spark, un AI Challenge de tres semanas y bootcamps con socios de la industria.",e3:"19 ago – 17 sep",e4:"Fundamentos",e5:"Clases en el clúster DGX Spark con Marc Seal, ética y responsabilidad, los datos como sistema, ingeniería de prompts con Moisés Iglesias y cómo funcionan los LLM con Scott Meehan.",e6:"25 sep – 4 oct",e7:"Talleres y aprendizaje automático",e8:"Git y GitHub, luego Python, seguidos de aprendizaje automático desde primeros principios.",e9:"1 – 25 oct",g1:"Tres semanas para construir una solución de IA a un problema real, con un Demo Day al cierre.",g2:"8 – 22 oct",g3:"Bootcamps con la industria",g4:"Redes neuronales y visión por computadora con el Dr. Lovo, un taller de Fluso, BoxLang AI y hackathon con Ortus Solutions, el OpenClaw Bootcamp y talleres en SARA Robotics con el Dr. Cardona.",g5:"29 oct – 22 nov",g6:"Claude Bootcamp y hackathons",g7:"Una charla de vibecoding, el Claude Bootcamp y dos hackathons: “The Game Studio” y “AI in Action”.",g8:"24 – 29 de enero de 2027",g9:"CUBO_ai Bootcamp",h5:"Tareas y agentes: una semana intensiva para convertir lo aprendido en agentes de IA funcionales.",h6:"Certificados anclados en Bitcoin mediante SimpleProof, verificables por cualquiera.",
 k6:"Próximamente · 2027",k7:"El próximo programa CUBO lleva la robótica a la cantera de talento de El Salvador. Su currículo lo diseña e imparte el Dr. Manuel Cardona.",k8:"Fundamentos",k9:"Marco legal",l1:"Seguridad",l2:"Desarrollo técnico",l3:"Niveles de certificación I · II · III",l4:"Ver el currículo →",
+P0:"Con el BID · Sector público",P1:"Formando a quienes dirigen el Estado.",P2:"Junto al Banco Interamericano de Desarrollo, ANIA llevó a la administración pública salvadoreña un taller ejecutivo sobre liderazgo y adopción responsable de la IA, como parte del esfuerzo regional del BID para acelerar la adopción de IA en América Latina y el Caribe.",P3:"Sesión 1 · Ministros y titulares",P4:"IA para decisiones estratégicas",P5:"Qué es y qué no es la IA, tendencias en los gobiernos del mundo, riesgos institucionales y liderazgo político de la IA, con un conversatorio de alto nivel sobre cómo acelerar la transformación digital del Estado.",P6:"Sesión 2 · Directores y equipos técnicos",P7:"Aplicaciones, gobernanza y adquisición",P8:"La IA en la gestión pública, ética y transparencia, la infraestructura necesaria, cómo adquirir soluciones de IA y un ejercicio guiado para identificar oportunidades en cada institución.",P9:"Sesión 3 · Directores y equipos técnicos",Q1:"Diseño e implementación responsable",Q2:"Diseño centrado en las personas, calidad de datos, equidad algorítmica y supervisión humana, escalamiento de proyectos públicos de IA y un taller práctico sobre el uso responsable de modelos de lenguaje.",Q3:"Oct 2026",Q4:"Dos jornadas en la Escuela Metropolitana de OPAMSS",Q5:"Sesiones para tres niveles de dirección",Q6:"Instituciones públicas participantes",Q7:"Uniandes",Q8:"Impartido por Juan David Gutiérrez y Paula Méndez",Q9:"Lo que nos dijeron los servidores públicos",R1:"ha usado chatbots de IA en su trabajo",R2:"los usa a diario",R3:"señala la falta de capacitación como principal barrera",R4:"pide normas de cumplimiento obligatorio",R5:"Sondeo a 33 servidores públicos salvadoreños de Juan David Gutiérrez, Universidad de los Andes, agosto a octubre de 2026. Resultados descriptivos, no representativos.",
 q0:"CUBO+ · Camino al éxito",q1:"De la primera clase a la graduación.",q2:"Clases y talleres presenciales en la Oficina Nacional del Bitcoin en San Salvador, impartidos por constructores de la comunidad global de Bitcoin.",
 q3:"Agosto 2026",q4:"Fundamentos",q5:"Los orígenes de Bitcoin y la prueba de trabajo con Jake Scalan, criptografía asimétrica con Adam Gibson y cómo correr tu propio nodo con Scott Meehan.",
 q6:"21 – 29 de agosto",q7:"Talleres prácticos",q8:"Intensivos de dos días de Git y GitHub, y luego Python, para preparar a los estudiantes para el trabajo de código abierto en Bitcoin.",
