@@ -9,6 +9,22 @@
 <style>
 @font-face{font-family:Satoshi;src:url(fonts/Satoshi-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Satoshi;src:url(fonts/Satoshi-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Tektur";src:url(fonts/brand/tektur-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url(fonts/brand/geist-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url(fonts/brand/geist-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/brand/geist-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/brand/geist-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/brand/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/brand/space-grotesk-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Unbounded";src:url(fonts/brand/unbounded-latin-800-normal.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/brand/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/brand/instrument-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(fonts/brand/martian-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(fonts/brand/martian-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Caveat Brush";src:url(fonts/brand/caveat-brush-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/brand/plus-jakarta-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/brand/plus-jakarta-sans-latin-800-normal.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/brand/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 :root{color-scheme:dark;--ink:#f4f4f2;--dim:#8a8a8a;--line:#262626;--bg:#0a0a0a;--paper:#f4f4f2;--pink:#111;--blue:#2f62ff;--sky:#7aa2ff;--orange:#f08a2c;--disp:Satoshi,"Work Sans",system-ui,sans-serif;--mono:"Roboto Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
@@ -55,6 +71,94 @@ h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
 .corner{position:absolute;width:14px;height:14px;border-color:#333;border-style:solid}
 .links a{white-space:nowrap}
 @media(max-width:1200px){.links{display:none}}
+/* ===== CUBO brands ===== */
+.wm-cplus{font-family:"Plus Jakarta Sans",sans-serif!important;font-weight:800!important;letter-spacing:-.01em!important}
+.wm-cplus b{color:#F7931A;font-weight:800}
+.wm-cai{font-family:"Unbounded",sans-serif!important;font-weight:800!important;letter-spacing:-.02em!important}
+.wm-cai i{font:500 .92em "Martian Mono",monospace;color:#3D86FF;font-style:normal;letter-spacing:-.02em}
+/* CUBO+ card */
+.card .thumb.th-cplus{background:#0A1830;background-image:repeating-linear-gradient(30deg,rgba(255,255,255,.045) 0 1px,transparent 1px 26px),repeating-linear-gradient(-30deg,rgba(255,255,255,.045) 0 1px,transparent 1px 26px);border-color:#12233F;place-content:start;text-align:left;padding:46px 22px 20px}
+.th-cplus .yr{color:#A8B6CC}
+.cp-wm{position:absolute;top:13px;right:16px;font:800 13px "Plus Jakarta Sans",sans-serif;color:#F7EFE5}.cp-wm b{color:#F7931A}
+.cp-hl{font:800 clamp(22px,2.1vw,30px)/1.02 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:#F7EFE5}
+.cp-hl span{display:inline-block;margin-top:4px;background:#F7931A;color:#0A1830;padding:2px 10px 4px}
+.cp-hl i{font:italic 400 1.12em "Instrument Serif",serif;letter-spacing:0}
+.cp-trace{position:absolute;left:22px;bottom:16px;width:56%;height:auto}
+/* CUBO_ai card */
+.card .thumb.th-cai{background:#1F3FD8;background-image:repeating-conic-gradient(from 270deg at 50% 115%,rgba(255,255,255,.10) 0deg .5deg,transparent .5deg 9deg);border:0;border-radius:4px;place-content:center start;text-align:left;padding:22px}
+.th-cai .yr{color:#9CC2FF;font-family:"Martian Mono",monospace;font-size:9px}
+.ca-wm{position:absolute;top:12px;right:16px;font:800 13px "Unbounded",sans-serif;color:#EEF3FB}.ca-wm i{font:500 12px "Martian Mono",monospace;color:#C8F560;font-style:normal}
+.ca-hl{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:18px}
+.ca-small{font:800 clamp(12px,1vw,15px)/1.2 "Unbounded",sans-serif;color:#EEF3FB;text-transform:uppercase}
+.ca-stk{font:800 clamp(28px,2.7vw,40px)/1 "Unbounded",sans-serif;background:#EEF3FB;color:#1F3FD8;padding:4px 10px 6px;box-shadow:6px 6px 0 #070D1C;letter-spacing:-.02em}
+.ca-hand{position:absolute;right:18px;bottom:16px;font:400 26px "Caveat Brush",cursive;color:#C8F560;transform:rotate(-8deg)}
+/* pathway panels */
+#cohort .pw{padding:64px 56px 72px;position:relative}
+#cohort .pw+.pw{margin-top:40px}
+#cohort .pw .tl{margin-top:48px}
+.pw-cplus{background-color:#F7EFE5;background-image:repeating-linear-gradient(30deg,rgba(10,24,48,.05) 0 1px,transparent 1px 34px),repeating-linear-gradient(-30deg,rgba(10,24,48,.05) 0 1px,transparent 1px 34px);color:#0A1830;border-top:6px solid #F7931A;font-family:"Plus Jakarta Sans",sans-serif}
+.pw-cplus .label{font:800 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.2em;color:#E4570F}
+.pw-cplus h2{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.045em;color:#0A1830}
+.pw-cplus h2 em{font:italic 400 1.08em "Instrument Serif",serif;letter-spacing:-.01em;color:#E4570F}
+.pw-cplus p.muted{color:#12233F;opacity:.8;font-family:"Plus Jakarta Sans",sans-serif}
+.pw-cplus .tl li{border-top-color:#F7931A}
+.pw-cplus .tl li::before{background:#F7931A;border-color:#F7931A}
+.pw-cplus .tl li:last-child{border-top-color:#e6d7c4}
+.pw-cplus .tl li:last-child::before{background:#0A1830;border-color:#0A1830;box-shadow:0 0 0 6px rgba(247,147,26,.35)}
+.pw-cplus .tl .stp::before,html[lang=es] .pw-cplus .tl .stp::before{content:"+" counter(stp,decimal-leading-zero)}
+.pw-cplus .tl .stp{font:800 13px "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;color:#E4570F}
+.pw-cplus .tl li:last-child .stp{color:#0A1830}
+.pw-cplus .tl h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.03em;color:#0A1830}
+.pw-cplus .tl p{color:#12233F;opacity:.85;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px}
+.pw-cai{background-color:#1F3FD8;background-image:repeating-conic-gradient(from 270deg at 85% 120%,rgba(255,255,255,.07) 0deg .4deg,transparent .4deg 7deg);color:#EEF3FB;font-family:"Instrument Sans",sans-serif}
+.pw-cai .label{font:500 11px "Martian Mono",monospace;letter-spacing:.1em;text-transform:none;color:#9CC2FF}
+.pw-cai h2{font-family:"Unbounded",sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,50px);letter-spacing:-.03em;line-height:1.05;color:#EEF3FB}
+.pw-cai p.muted{color:#C9D8FF;font-family:"Instrument Sans",sans-serif}
+.pw-cai .tl li{border-top-color:#EEF3FB}
+.pw-cai .tl li::before{background:#EEF3FB;border-color:#EEF3FB;border-radius:2px}
+.pw-cai .tl li:last-child{border-top-color:rgba(238,243,251,.3)}
+.pw-cai .tl li:last-child::before{background:#C8F560;border-color:#C8F560;box-shadow:0 0 0 6px rgba(200,245,96,.3)}
+.pw-cai .tl .stp{font:500 10px "Martian Mono",monospace;letter-spacing:.06em;color:#9CC2FF}
+.pw-cai .tl li:last-child .stp{color:#C8F560}
+.pw-cai .tl h3{font-family:"Unbounded",sans-serif;font-weight:800;font-size:15px;letter-spacing:-.01em;line-height:1.2;color:#EEF3FB}
+.pw-cai .tl p{color:#DCE6FF;font-family:"Instrument Sans",sans-serif;font-size:13.5px}
+@media(max-width:800px){#cohort .pw{padding:44px 22px 48px}.pw-cplus .tl li{border-left-color:#F7931A}.pw-cplus .tl li:last-child,.pw-cai .tl li:last-child{border-left-color:transparent}.pw-cai .tl li{border-left-color:#EEF3FB}}
+/* coming soon: robotics + dc */
+.soon-progs{gap:24px!important}
+.soon-progs article.br-rob,.soon-progs article.br-dc{position:relative;overflow:hidden;padding:48px 44px 52px;border-top:0}
+.br-rob{background:#0C0A17;border:1px solid #22133F!important;font-family:"Geist",sans-serif}
+.br-rob::after{content:"";position:absolute;right:-340px;top:-340px;width:560px;height:560px;border-radius:50%;border:2px solid #8B6BFF;box-shadow:0 0 40px rgba(91,46,255,.55),inset 0 0 60px rgba(91,46,255,.35);pointer-events:none;opacity:.75}
+.br-rob>*{position:relative;z-index:1}
+@media(max-width:700px){.br-rob::after{right:-430px;top:-430px}.soon-progs article.br-rob,.soon-progs article.br-dc{padding:40px 24px 44px}}
+.rb-lab{font:500 11px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8B6BFF;margin:0 0 26px}
+.rb-wm{display:flex;align-items:center;gap:14px;color:#F1EDFF}
+.rb-wm span{font:700 clamp(46px,5vw,72px)/.9 "Tektur",sans-serif;letter-spacing:.01em}
+.ic-arm{width:clamp(46px,4.6vw,64px);height:auto;color:#F1EDFF}
+.rb-sub{font:400 clamp(26px,2.6vw,38px)/1 "Geist Mono",monospace;color:#C9B8FF;margin:8px 0 26px}
+.rb-tag{font:700 clamp(20px,1.8vw,26px)/1.2 "Tektur",sans-serif;color:#F1EDFF;margin:0 0 18px}.rb-tag span{color:#8B6BFF}
+.br-rob p.lead{color:#e4defa!important;font-family:"Geist",sans-serif}
+.br-rob p.bio{color:#a99fc9!important;font-family:"Geist",sans-serif}
+.rb-tags{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rb-tags li{font:500 11px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#C9B8FF;border:1px solid #3b2d6e;padding:9px 12px;border-radius:2px}
+.rb-tags li:first-child{background:#5B2EFF;border-color:#5B2EFF;color:#F1EDFF}
+.rb-btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;background:#F1EDFF;color:#0C0A17;font:500 12px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.rb-btn:hover{background:#fff}
+.br-dc{background:#0C2716;border:1px solid #145320!important;font-family:"Geist",sans-serif}
+.dc-sq{position:absolute;top:0;right:0;width:84px;height:84px;background:#145320}
+.dc-sq::before{content:"";position:absolute;left:-30px;top:0;width:30px;height:30px;background:#B6F54A}
+.dc-lab{font:500 11px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#28B24C;margin:0 0 26px}
+.dc-wm{display:flex;align-items:center;gap:18px}
+.ic-rack{width:clamp(56px,5.4vw,78px);height:auto;flex:none}
+.dc-wm span{font:500 clamp(46px,5vw,72px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.03em;color:#E9F8D8}.dc-wm i{font-style:normal;color:#28B24C}
+.dc-tag{font:700 clamp(26px,2.4vw,36px)/1.05 "Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:#E9F8D8;margin:30px 0 18px}.dc-tag span{color:#B6F54A}
+.br-dc p.lead{color:#dcefd0!important;font-family:"Geist",sans-serif}
+.br-dc p.bio{color:#93b39f!important;font-family:"Geist",sans-serif}
+.dc-pills{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.dc-pills li{display:flex;align-items:center;gap:8px;font:500 13px "Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#E9F8D8}
+.dc-pills b{font:500 11px "Geist Mono",monospace;border:1px solid #28B24C;border-radius:999px;padding:5px 9px;color:#B6F54A}
+.dc-pills span{border:1px solid #28B24C;border-radius:999px;padding:7px 14px}
+.dc-pills li:first-child span{background:#B6F54A;border-color:#B6F54A;color:#050807}
+.dc-cert{display:inline-block;margin:6px 0 0;font:500 11px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#B6F54A;border-top:1px solid #145320;padding-top:16px}
 /* deploy theme */
 .dp{position:relative;overflow:hidden;background:#0b1a18;color:#e6ece6;padding:140px 0 120px}
 #dpc{position:absolute;inset:0;width:100%;height:100%}
@@ -264,8 +368,8 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <div class="plist">
 <article><span class="num" data-i="a1">01 / 04 · Every student</span><h3 data-i="a2">Grok AI tutoring</h3><p data-i="a3">A personal AI tutor for every public school student, anchored to the national curriculum. ANIA designed and negotiated the partnership with xAI; the Ministry of Education runs it in schools.</p><div class="fig">1,000+ <small data-i="a4">schools active, aiming for 5,000+</small></div></article>
 <article><span class="num" data-i="b1">02 / 04 · Every classroom</span><h3>ARK Educate</h3><p data-i="b3">Innovation, robotics and AI for grades 1 to 9, built around the teacher, with local coaches who visit classrooms every week.</p><div class="fig">~600 <small data-i="b4">teachers trained in 2026</small></div></article>
-<article><span class="num" data-i="c1">03 / 04 · Bitcoin talent</span><h3>CUBO+</h3><p data-i="c3">Founded in 2023 by Stacy Herbert at the National Bitcoin Office. Developers and business students learn Bitcoin and Lightning together, then build and defend real projects in mixed teams.</p><div class="fig">Lugano <small data-i="c4">two-week bootcamp with Plan ₿ Academy</small></div></article>
-<article><span class="num" data-i="d1">04 / 04 · Applied AI</span><h3>CUBO_ai</h3><p data-i="d3">ANIA's applied AI program, built on the CUBO model: agents, language models and AI infrastructure, with a three-week AI Challenge as its filter. Students join industry bootcamps with companies such as BoxLang, and certificates are anchored on Bitcoin through SimpleProof. CUBO_robotics follows in 2027.</p><div class="fig">2 <small data-i="d4">cohorts a year, four months each</small></div></article>
+<article><span class="num" data-i="c1">03 / 04 · Bitcoin talent</span><h3 class="wm-cplus">CUBO<b>+</b></h3><p data-i="c3">Founded in 2023 by Stacy Herbert at the National Bitcoin Office. Developers and business students learn Bitcoin and Lightning together, then build and defend real projects in mixed teams.</p><div class="fig">Lugano <small data-i="c4">two-week bootcamp with Plan ₿ Academy</small></div></article>
+<article><span class="num" data-i="d1">04 / 04 · Applied AI</span><h3 class="wm-cai">CUBO<i>_ai</i></h3><p data-i="d3">ANIA's applied AI program, built on the CUBO model: agents, language models and AI infrastructure, with a three-week AI Challenge as its filter. Students join industry bootcamps with companies such as BoxLang, and certificates are anchored on Bitcoin through SimpleProof. CUBO_robotics follows in 2027.</p><div class="fig">2 <small data-i="d4">cohorts a year, four months each</small></div></article>
 </div>
 </div>
 </section>
@@ -333,15 +437,16 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <div class="cards">
 <div class="card"><div class="thumb"><span class="yr" data-i="t1">Since 2025</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="t2">A personal tutor for <em>every student.</em></div></div><p class="tag" data-i="t3">Tutoring</p><h3 data-i="a2">Grok AI tutoring</h3><p data-i="t4">1.2 million devices from the Enlaces program carry a tutor anchored to the national curriculum.</p></div>
 <div class="card"><div class="thumb"><span class="yr" data-i="t5">Since 2025</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="t6">Innovation from <em>grade one.</em></div></div><p class="tag" data-i="t7">Classroom</p><h3>ARK Educate</h3><p data-i="t8">Drones, Edison robots and machine learning, with 36 student projects presented in the first months.</p></div>
-<div class="card"><div class="thumb"><span class="yr" data-i="t9">Since 2023</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="u1">Bitcoin talent, <em>trained here.</em></div></div><p class="tag">Bitcoin</p><h3>CUBO+</h3><p data-i="u2">With Plan ₿ Academy, students travel to Lugano, Switzerland, for a two-week specialized bootcamp for developers and business students.</p></div>
-<div class="card"><div class="thumb"><span class="yr" data-i="t5">Since 2025</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="u3">Applied AI <em>talent.</em></div></div><p class="tag" data-i="u4">Artificial intelligence</p><h3>CUBO_ai</h3><p data-i="u5">Students have joined bootcamps with companies such as BoxLang, and 25 competed in the LeRobot Worldwide Hackathon with teams from more than 80 cities.</p></div>
+<div class="card"><div class="thumb th-cplus"><span class="yr" data-i="t9">Since 2023</span><div class="cp-wm">CUBO<b>+</b></div><div class="cp-hl">Learn it.<br>Build it.<br><span>Prove <i>it.</i></span></div><svg class="cp-trace" viewBox="0 0 220 40" aria-hidden="true"><g fill="none" stroke="#F7931A" stroke-width="3"><circle cx="10" cy="30" r="6"/><path d="M16 30H90L112 10H198"/><circle cx="204" cy="10" r="6"/></g></svg></div><p class="tag">Bitcoin</p><h3 class="wm-cplus">CUBO<b>+</b></h3><p data-i="u2">With Plan ₿ Academy, students travel to Lugano, Switzerland, for a two-week specialized bootcamp for developers and business students.</p></div>
+<div class="card"><div class="thumb th-cai"><span class="yr" data-i="t5">Since 2025</span><div class="ca-wm">CUBO<i>_ai</i></div><div class="ca-hl"><span class="ca-small">Don’t just prompt.</span><span class="ca-stk">BUILD.</span></div><span class="ca-hand">build!</span></div><p class="tag" data-i="u4">Artificial intelligence</p><h3 class="wm-cai">CUBO<i>_ai</i></h3><p data-i="u5">Students have joined bootcamps with companies such as BoxLang, and 25 competed in the LeRobot Worldwide Hackathon with teams from more than 80 cities.</p></div>
 </div>
 </div>
 </section>
 
 <section class="band light" id="cohort">
 <div class="wrap">
-<div class="chead"><div><p class="label" data-i="q0">CUBO+ · Pathway to success</p><h2 data-i="q1">From first class to graduation.</h2></div><p class="muted" data-i="q2">In-person classes and workshops at the National Bitcoin Office in San Salvador, taught by builders from the global Bitcoin community.</p></div>
+<div class="pw pw-cplus">
+<div class="chead"><div><p class="label" data-i="q0">CUBO+ · Pathway to success</p><h2 data-i="q1">From first class to <em>graduation.</em></h2></div><p class="muted" data-i="q2">In-person classes and workshops at the National Bitcoin Office in San Salvador, taught by builders from the global Bitcoin community.</p></div>
 <ol class="tl">
 <li><span class="stp"></span><h3 data-i="q4">Foundations</h3><p data-i="q5">Bitcoin’s roots and proof of work with Jake Scalan, asymmetric cryptography with Adam Gibson, and running your own node with Scott Meehan.</p></li>
 <li><span class="stp"></span><h3 data-i="q7">Hands-on workshops</h3><p data-i="q8">Two-day intensives on Git and GitHub, then Python, to prepare students for open-source work on Bitcoin.</p></li>
@@ -351,7 +456,9 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <li><span class="stp"></span><h3>CUBO+ Bootcamp</h3><p data-i="v7">An intensive week at the National Bitcoin Office for the students who pass the Build Sprint.</p></li>
 <li><span class="stp"></span><h3 data-i="v9">Graduation</h3><p data-i="w8">Certificates stamped on Bitcoin, verifiable by anyone.</p></li>
 </ol>
-<div class="chead tl2"><div><p class="label" data-i="e0">CUBO_ai · Pathway to success</p><h2 data-i="e1">Applied AI, from the cluster to the hackathon.</h2></div><p class="muted" data-i="e2">Classes at ANIA with hands-on time on a DGX Spark cluster, a three-week AI Challenge, and bootcamps with industry partners.</p></div>
+</div>
+<div class="pw pw-cai">
+<div class="chead"><div><p class="label" data-i="e0">CUBO_ai · Pathway to success</p><h2 data-i="e1">Applied AI, from the cluster to the hackathon.</h2></div><p class="muted" data-i="e2">Classes at ANIA with hands-on time on a DGX Spark cluster, a three-week AI Challenge, and bootcamps with industry partners.</p></div>
 <ol class="tl">
 <li><span class="stp"></span><h3 data-i="e4">Foundations</h3><p data-i="e5">DGX Spark cluster lessons with Marc Seal, ethics and responsibility, data as a system, prompt engineering with Moisés Iglesias, and how LLMs work with Scott Meehan.</p></li>
 <li><span class="stp"></span><h3 data-i="e7">Workshops and machine learning</h3><p data-i="e8">Git and GitHub, then Python, followed by machine learning from first principles.</p></li>
@@ -361,6 +468,7 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <li><span class="stp"></span><h3 data-i="g9">CUBO_ai Bootcamp</h3><p data-i="h5">Assignments and agents: an intensive week to turn what students learned into working AI agents.</p></li>
 <li><span class="stp"></span><h3 data-i="v9">Graduation</h3><p data-i="h6">Certificates anchored on Bitcoin through SimpleProof, verifiable by anyone.</p></li>
 </ol>
+</div>
 </div>
 </section>
 
@@ -416,20 +524,25 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <p class="yr27" aria-hidden="true">2027</p>
 </div>
 <div class="wrap soon-progs">
-<article>
-<p class="label" data-i="C7">Robotics</p>
-<h3>CUBO_robotics</h3>
+<article class="br-rob">
+<p class="rb-lab" data-i="C7">Physical AI · Robotics</p>
+<div class="rb-wm"><span>CUBO</span><svg class="ic-arm" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="52" width="28" height="6" rx="2"/><path d="M15 52V24"/><circle cx="15" cy="18" r="5.5"/><path d="M20.5 18H44"/><path d="M44 18v6M35 24h18M35 24v5M53 24v5"/></g><path d="M44 31l8 4.5-8 4.5-8-4.5z" fill="#8B6BFF"/><path d="M36 35.5l8 4.5v9l-8-4.5z" fill="#5B2EFF"/><path d="M52 35.5l-8 4.5v9l8-4.5z" fill="#3B1EB8"/></svg></div>
+<p class="rb-sub">_robotics</p>
+<p class="rb-tag">From first principles to <span>Physical AI.</span></p>
 <p class="lead" data-i="k7">A new CUBO program brings robotics to El Salvador's talent pipeline. Its curriculum is designed and taught by Dr. Manuel Cardona, a leading authority on robotics in El Salvador.</p>
 <p class="bio" data-i="M1">Dr. Cardona is the country's first PhD in Automation and Robotics, from the Polytechnic University of Madrid. He founded SARA Robotics and co-founded STEAM Robotics Academy, served as Vice-Rector of Science and Technology at Universidad Don Bosco, and is a strategic advisor to ANIA.</p>
-<ul class="chips"><li data-i="k8">Fundamentals</li><li data-i="k9">Legal frameworks</li><li data-i="l1">Safety</li><li data-i="l2">Technical build</li><li data-i="l3">Certification levels I · II · III</li></ul>
-<div class="ctas"><a class="btn solid" href="https://mcardona.com/cuborobotics.html" target="_blank" rel="noopener" data-i="l4">View the curriculum →</a></div>
+<ul class="rb-tags"><li data-i="k8">Fundamentals</li><li data-i="k9">Legal frameworks</li><li data-i="l1">Safety</li><li data-i="l2">Technical build</li><li data-i="l3">Certification levels I · II · III</li></ul>
+<a class="rb-btn" href="https://mcardona.com/cuborobotics.html" target="_blank" rel="noopener" data-i="l4">View the curriculum →</a>
 </article>
-<article>
-<p class="label" data-i="C1">Data centers</p>
-<h3>CUBO_dc</h3>
+<article class="br-dc">
+<span class="dc-sq" aria-hidden="true"></span>
+<p class="dc-lab" data-i="C1">Data center technicians</p>
+<div class="dc-wm"><svg class="ic-rack" viewBox="0 0 64 64" aria-hidden="true"><g fill="#E9F8D8"><rect x="4" y="6" width="56" height="14" rx="3"/><rect x="4" y="44" width="56" height="14" rx="3"/><rect x="4" y="6" width="14" height="52" rx="3"/></g><circle cx="52" cy="13" r="2.6" fill="#28B24C"/><circle cx="52" cy="51" r="2.6" fill="#28B24C"/><path d="M38 23l8 4.5-8 4.5-8-4.5z" fill="#B6F54A"/><path d="M30 27.5l8 4.5v9l-8-4.5z" fill="#28B24C"/><path d="M46 27.5l-8 4.5v9l8-4.5z" fill="#145320"/></svg><span>CUBO<i>_dc</i></span></div>
+<p class="dc-tag">Keep AI <span>running.</span></p>
 <p class="lead" data-i="C2">A data center technician program, training people to build and run the facilities that power artificial intelligence.</p>
 <p class="bio" data-i="C3">Students earn internationally recognized data center certifications through EPI, a global leader in data center certification and training.</p>
-<ul class="chips"><li data-i="C4">Data center technicians</li><li data-i="C5">EPI certification</li></ul>
+<ul class="dc-pills"><li><b>01</b><span data-i="C4">Power</span></li><li><b>02</b><span data-i="C8">Cooling</span></li><li><b>03</b><span data-i="C9">Cabling</span></li><li><b>04</b><span data-i="W1">Operations</span></li></ul>
+<p class="dc-cert" data-i="C5">EPI certification</p>
 </article>
 </div>
 </section>
@@ -500,9 +613,9 @@ e0:"CUBO_ai · Camino al éxito",e1:"IA aplicada, del clúster al hackathon.",e2
 k6:"Próximamente · 2027",k7:"Un nuevo programa CUBO lleva la robótica a la cantera de talento de El Salvador. Su currículo lo diseña e imparte el Dr. Manuel Cardona, referente de la robótica en El Salvador.",M1:"El Dr. Cardona es el primer doctor en Automática y Robótica del país, por la Universidad Politécnica de Madrid. Fundó SARA Robotics y cofundó STEAM Robotics Academy, fue vicerrector de Ciencia y Tecnología de la Universidad Don Bosco y es asesor estratégico de ANIA.",k8:"Fundamentos",k9:"Marco legal",l1:"Seguridad",l2:"Desarrollo técnico",l3:"Niveles de certificación I · II · III",l4:"Ver el currículo →",
 P0:"Con el BID · Sector público",P1:"Formando a quienes dirigen el Estado.",P2:"Junto al Banco Interamericano de Desarrollo, ANIA llevó a la administración pública salvadoreña un taller ejecutivo sobre liderazgo y adopción responsable de la IA, como parte del esfuerzo regional del BID para acelerar la adopción de IA en América Latina y el Caribe, y en el marco del mandato de ANIA de optimizar los servicios públicos mediante el uso responsable de la inteligencia artificial.",P3:"Sesión 1 · Ministros y titulares",P4:"IA para decisiones estratégicas",P5:"Qué es y qué no es la IA, tendencias en los gobiernos del mundo, riesgos institucionales y liderazgo político de la IA, con un conversatorio de alto nivel sobre cómo acelerar la transformación digital del Estado.",P6:"Sesión 2 · Directores y equipos técnicos",P7:"Aplicaciones, gobernanza y adquisición",P8:"La IA en la gestión pública, ética y transparencia, la infraestructura necesaria, cómo adquirir soluciones de IA y un ejercicio guiado para identificar oportunidades en cada institución.",P9:"Sesión 3 · Directores y equipos técnicos",Q1:"Diseño e implementación responsable",Q2:"Diseño centrado en las personas, calidad de datos, equidad algorítmica y supervisión humana, escalamiento de proyectos públicos de IA y un taller práctico sobre el uso responsable de modelos de lenguaje.",Q4:"Jornadas en la Escuela Metropolitana de OPAMSS",Q5:"Sesiones para tres niveles de dirección",Q6:"Instituciones públicas participantes",Q7:"Uniandes",Q8:"Impartido por Juan David Gutiérrez y Paula Méndez",Q9:"Lo que nos dijeron los servidores públicos",R1:"ha usado chatbots de IA en su trabajo",R2:"los usa a diario",R3:"de quienes la usan, investiga temas con ella",R4:"impacto positivo esperado de la IA en la sociedad",R5:"Sondeo a 33 servidores públicos salvadoreños de Juan David Gutiérrez, Universidad de los Andes.",
 U3:"Más hallazgos del informe de la UNESCO",U4:"Puntaje perfecto en marco legal de IA en el Índice Latinoamericano de Inteligencia Artificial (ILIA 2025), gracias a la Ley de Fomento a la IA.",U5:"Máximo puntaje",U6:"El puntaje regional más alto en estrategia nacional, autoridad de coordinación y gobernanza de la IA.",U9:"De la población tiene acceso a internet.",V0:"Hasta 3.9%",V1:"Del PIB: el valor económico anual que la IA podría generar para El Salvador.",
-C1:"Centros de datos",C6:"Dos nuevos programas CUBO.",C7:"Robótica",C2:"Un programa de técnicos de centros de datos, para formar a quienes construyen y operan la infraestructura que hace funcionar la inteligencia artificial.",C3:"Los estudiantes obtienen certificaciones internacionales en centros de datos a través de EPI, líder global en certificación y formación para centros de datos.",C4:"Técnicos de centros de datos",C5:"Certificación EPI",
+C1:"Técnicos de centros de datos",C6:"Dos nuevos programas CUBO.",C7:"IA física · Robótica",C2:"Un programa de técnicos de centros de datos, para formar a quienes construyen y operan la infraestructura que hace funcionar la inteligencia artificial.",C3:"Los estudiantes obtienen certificaciones internacionales en centros de datos a través de EPI, líder global en certificación y formación para centros de datos.",C4:"Energía",C8:"Enfriamiento",C9:"Cableado",W1:"Operación",C5:"Certificación EPI",
 U0:"UNESCO · Código abierto",U1:"Primer lugar en América Latina por la calidad de sus repositorios de código abierto.",U2:"La evaluación de preparación para la IA de la UNESCO sobre El Salvador, con datos del Índice Latinoamericano de Inteligencia Artificial (ILIA 2025), ubica al país en el primer lugar entre 19 naciones, con un promedio de 5.01 estrellas por repositorio. Es resultado directo de CUBO+ y CUBO_ai, donde los estudiantes deben contribuir a proyectos de código abierto.",D0:"Aceleradora de IA y robótica — San Salvador",D1:"Del talento a las empresas.",D2:"Deploy es la aceleradora tecnológica de ANIA para startups que construyen con inteligencia artificial y robótica. Completa el ecosistema: el talento formado en CUBO+ y CUBO_ai necesita empresas donde construir, y los fundadores necesitan capital y un lugar para crecer.",D3:"Startups en etapa temprana en la primera cohorte, salvadoreñas e internacionales",D4:"Socio fundador, que invierte en las startups seleccionadas",D5:"La primera firma de capital de riesgo de El Salvador, como socio independiente",D6:"Visitar Deploy",
-q0:"CUBO+ · Camino al éxito",q1:"De la primera clase a la graduación.",q2:"Clases y talleres presenciales en la Oficina Nacional del Bitcoin en San Salvador, impartidos por constructores de la comunidad global de Bitcoin.",
+q0:"CUBO+ · Camino al éxito",q1:"De la primera clase a la <em>graduación.</em>",q2:"Clases y talleres presenciales en la Oficina Nacional del Bitcoin en San Salvador, impartidos por constructores de la comunidad global de Bitcoin.",
 q3:"Agosto 2026",q4:"Fundamentos",q5:"Los orígenes de Bitcoin y la prueba de trabajo con Jake Scalan, criptografía asimétrica con Adam Gibson y cómo correr tu propio nodo con Scott Meehan.",
 q6:"21 – 29 de agosto",q7:"Talleres prácticos",q8:"Intensivos de dos días de Git y GitHub, y luego Python, para preparar a los estudiantes para el trabajo de código abierto en Bitcoin.",
 q9:"Septiembre 2026",r8:"Seguridad, código abierto y Lightning",r9:"Almacenamiento en frío y seguridad de hardware, licencias de software libre con Cathia Badiere, flujos de trabajo de Bitcoin Core con Jon Atack y pagos Lightning en vivo en clase.",
