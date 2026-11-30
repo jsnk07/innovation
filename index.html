@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANIA Education Programs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Work+Sans:wght@400;500&display=swap">
+<style>
+@font-face{font-family:Satoshi;src:url(fonts/Satoshi-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/Satoshi-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:dark;--ink:#f4f4f2;--dim:#8a8a8a;--line:#262626;--bg:#0a0a0a;--paper:#f4f4f2;--pink:#111;--blue:#2f62ff;--sky:#7aa2ff;--orange:#f08a2c;--disp:Satoshi,"Work Sans",system-ui,sans-serif;--mono:"Roboto Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(72px,10vw,140px)}
+.light{background:var(--paper);color:#111}
+.light .muted{color:#6b6b6b}
+.label{font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 20px}
+.light .label{color:#7a7a7a}
+h1,h2,h3{font-family:var(--disp);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,6.6vw,92px);line-height:1;letter-spacing:-.04em}
+h2{font-size:clamp(36px,5vw,72px);line-height:1.02;letter-spacing:-.04em}
+h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
+.muted{color:var(--dim)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 26px;border-radius:999px;font:500 14px "Work Sans",sans-serif;text-decoration:none;border:1px solid transparent;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.solid{background:var(--ink);color:#111}
+.ghost{border-color:#3d3d3d;color:var(--ink)}
+.ghost:hover{background:#1a1a1a}
+/* nav */
+.nav{position:fixed;top:14px;left:max(2vw,10px);right:max(2vw,10px);z-index:20;display:flex;align-items:center;gap:16px;height:58px;padding:0 10px 0 22px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.06)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:19px;width:auto}
+.brand span{font:500 10px var(--mono);letter-spacing:.14em;color:var(--dim)}
+.links{display:flex;gap:2px;margin:0 auto}
+.links a{font-size:13px;text-decoration:none;padding:8px 13px;border-radius:999px;color:#d6d6d4}
+.links a:hover{background:rgba(255,255,255,.08)}
+.nav .btn{height:40px;padding:0 20px}
+/* hero */
+.hero{position:relative;min-height:min(100svh,980px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:24px;padding-top:110px;padding-bottom:90px}
+.hero p.lead{font-size:clamp(17px,1.4vw,19px);color:#bdbdbb;max-width:34em;margin:28px 0 34px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.stats div{display:grid;gap:4px}
+.stats b{font:500 clamp(24px,2.4vw,32px)/1 var(--disp);letter-spacing:-.02em;white-space:nowrap}
+.stats span{font:400 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:640px;justify-self:end}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.orbit{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);text-align:center;font:400 10px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6d6d6d;white-space:nowrap}
+.corner{position:absolute;width:14px;height:14px;border-color:#333;border-style:solid}
+/* coming soon */
+.soon-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.soon p.lead{font-size:clamp(17px,1.4vw,19px);color:#bdbdbb;max-width:34em;margin:24px 0 28px}
+.chips{list-style:none;margin:0 0 36px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#cfcfcd;border:1px solid #333;border-radius:999px;padding:9px 14px}
+.yr27{margin:0;justify-self:end;font:500 clamp(110px,17vw,250px)/.85 var(--disp);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px #2f62ff;background:linear-gradient(100deg,transparent 40%,rgba(240,138,44,.95) 50%,transparent 60%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@media(max-width:800px){.soon-grid{grid-template-columns:1fr}.yr27{justify-self:start}}
+@media(prefers-reduced-motion:reduce){.yr27{animation:none}}
+/* manifesto */
+.manifesto p.big{font:500 clamp(32px,4.6vw,66px)/1.08 var(--disp);letter-spacing:-.035em;margin:0;max-width:22em}
+.manifesto .w{color:#b9b9b6;transition:color .5s}
+.manifesto .w.on{color:#111}
+/* pillars */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.sticky{position:sticky;top:120px}
+.chrome{position:relative;aspect-ratio:1;width:min(100%,440px);margin-top:48px}
+.chrome canvas{position:absolute;inset:0;width:100%;height:100%}
+.mcap{position:absolute;left:0;right:0;bottom:-8px;margin:0;text-align:center;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6d6d6d}
+.plist article{padding:36px 0 40px;border-top:1px solid var(--line)}
+.plist .num{font:400 11px var(--mono);letter-spacing:.1em;color:var(--dim)}
+.plist h3{margin:20px 0 12px}
+.plist p{color:#a3a3a1;max-width:30em;margin:0}
+.plist .fig{display:flex;align-items:baseline;gap:10px;margin-top:22px;font:500 28px/1 var(--disp);letter-spacing:-.02em}
+.plist .fig small{font:400 13px "Work Sans",sans-serif;color:var(--dim);letter-spacing:0}
+/* steps */
+.steps{margin-top:64px;position:relative}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid #dcdcd8;position:relative}
+.step .dot{width:40px;height:40px;border-radius:50%;border:1px solid #cfcfcb;display:grid;place-items:center;font:500 11px var(--mono);background:var(--paper);position:relative;z-index:1}
+.step p{margin:0;color:#5e5e5c;max-width:30em}
+.steps::before{content:"";position:absolute;left:20px;top:50px;bottom:50px;width:1px;background:#cfcfcb}
+/* cinema */
+.cinema{position:relative;overflow:hidden;min-height:min(92svh,820px);display:grid;align-items:end;background:radial-gradient(60% 55% at 50% 38%,#0f2147 0%,#070b16 55%,#050505 100%)}
+.kinetic{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 16px 180px;pointer-events:none}
+.kinetic .agency{font:500 12px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:#7d8aa8;margin-bottom:28px}
+.kinetic .line{font:500 clamp(40px,7.4vw,112px)/1.02 var(--disp);letter-spacing:-.04em;background:linear-gradient(100deg,#5f7194 0%,#e9edf6 40%,#7aa2ff 55%,#5f7194 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s linear infinite}
+.kinetic .line:nth-child(3){animation-delay:-2.4s}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-130% 0}}
+.cinema .wrap{position:relative;padding-bottom:clamp(48px,7vw,96px);width:100%}
+.cinema h2{max-width:13em}
+/* results */
+.results{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px)}
+.bars{display:grid;gap:30px}
+.bar .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.bar .row b{font:500 15px "Work Sans",sans-serif}
+.bar .row span{font:400 12px var(--mono);color:var(--dim);white-space:nowrap}
+.track{position:relative;height:48px;border-radius:8px;background:#141414;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font:500 22px var(--disp);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.fill.pilot{background:linear-gradient(90deg,#1b2f6b,var(--blue));color:#fff}
+.fill.nat{background:#2a2a2a;color:#cfcfcd;height:16px;top:auto;bottom:0;font:500 11px var(--mono);border-radius:0 6px 6px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:24px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.facts b{display:block;font:500 clamp(30px,3vw,42px)/1 var(--disp);letter-spacing:-.03em;margin-bottom:8px;white-space:nowrap}
+.facts span{font-size:14px;color:var(--dim)}
+.note{font-size:13px;color:#7c7c7a;margin-top:28px;max-width:46em}
+/* programs */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
+.card .thumb{position:relative;aspect-ratio:4/3.4;border-radius:14px;overflow:hidden;background:radial-gradient(80% 70% at 50% 35%,#13284f 0%,#0a1224 55%,#06080e 100%);display:grid;place-content:center;text-align:center;padding:20px;border:1px solid #16203a}
+.thumb .ag{font:500 8px var(--mono);letter-spacing:.24em;color:#6f7d9c;text-transform:uppercase;margin-bottom:14px}
+.thumb .hl{font:500 clamp(20px,1.9vw,27px)/1.08 var(--disp);letter-spacing:-.03em;color:#eef1f7}
+.thumb .hl em{font-style:normal;color:var(--sky)}
+.thumb .yr{position:absolute;top:14px;left:16px;font:400 10px var(--mono);color:#8a97b3}
+.card .tag{font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:18px 0 6px}
+.card h3{font-size:21px;letter-spacing:-.01em;margin-bottom:8px}
+.card p{margin:0;color:#9a9a98;font-size:14.5px}
+/* impact */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:56px}
+.grid3 article{padding:28px 0 34px;border-top:1px solid #d6d6d2}
+.grid3 .who{font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8a8a86}
+.grid3 h3{font-size:24px;margin:14px 0 10px}
+.grid3 p{margin:0;color:#5e5e5c;font-size:15px}
+.dark .grid3 article{border-color:var(--line)}
+.dark .grid3 p{color:#a3a3a1}
+/* cta + footer */
+.cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
+.cta h2{max-width:12em}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px 40px;border-top:1px solid var(--line)}
+footer small{font:400 10px var(--mono);letter-spacing:.08em;color:#777}
+@media(max-width:1000px){.links{display:none}.nav .btn{margin-left:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:100px}.globe{justify-self:center;max-width:480px;order:2}.orbit{position:static;transform:none;order:3;margin-top:8px}.split,.results{grid-template-columns:1fr}.sticky{position:static}.chrome{width:min(100%,320px);margin-top:28px}.grid3{grid-template-columns:1fr}.step{grid-template-columns:44px minmax(0,1fr)}.step p{grid-column:2}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.brand span{display:none}.stats{gap:20px 28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.chead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.chead p.muted{margin:0;max-width:30em}
+.chead.tl2{margin-top:104px;padding-top:72px;border-top:1px solid #e2e2de}
+.tl{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;position:relative}
+.tl li{position:relative;padding:34px 18px 0 0;border-top:2px solid #d6d6d2}
+.tl li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid #b5b5b0}
+.tl li.done{border-top-color:#111}
+.tl li.done::before{background:#111;border-color:#111}
+.tl li.next::before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 6px rgba(240,138,44,.22);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 11px rgba(240,138,44,0)}}
+.tl time{display:block;font:500 11px var(--mono);letter-spacing:.06em;color:#7a7a7a;text-transform:uppercase}
+.tl .st{display:inline-block;margin-top:8px;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#9a9a96}
+.tl li.next .st{color:#b45f12}
+.tl h3{font-size:21px;letter-spacing:-.01em;margin:10px 0 8px}
+.tl p{margin:0;color:#5e5e5c;font-size:14px}
+.tl{counter-reset:stp}
+.tl li{counter-increment:stp;border-top-color:#111}
+.tl li::before{background:#111;border-color:#111}
+.tl li:last-child{border-top-color:#d6d6d2}
+.tl li:last-child::before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 6px rgba(240,138,44,.22);animation:pulse 2s ease-in-out infinite}
+.tl .stp::before{content:"Step " counter(stp,decimal-leading-zero)}
+html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)}
+.tl .stp{display:block;font:500 11px var(--mono);letter-spacing:.08em;color:#7a7a7a;text-transform:uppercase}
+.tl li:last-child .stp{color:#b45f12}
+@media(max-width:1100px){.tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:40px}}
+@media(max-width:800px){.chead{grid-template-columns:1fr}.tl{grid-template-columns:1fr;row-gap:0}.tl li{border-top:0;border-left:2px solid #d6d6d2;padding:0 0 30px 26px}.tl li{border-left-color:#111}.tl li:last-child{border-left-color:transparent}.tl li::before{top:0;left:-8px}}
+.lang{display:flex;align-items:center;gap:2px;font:500 11px var(--mono);letter-spacing:.08em;color:#5e5e5e}
+.lang button{background:none;border:0;color:#7a7a7a;font:inherit;letter-spacing:inherit;padding:10px 6px;cursor:pointer;border-radius:8px}
+.lang button[aria-pressed=true]{color:var(--ink)}
+.lang button:focus-visible{outline:2px solid var(--sky)}
+.mail{display:block;margin-top:12px;font:400 12px var(--mono);letter-spacing:.06em;color:var(--dim);text-align:right}
+@media(max-width:520px){.mail{text-align:left}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+<a class="brand" href="#top"><img src="img/ania-logo-white.png" alt="ANIA" width="100" height="19"><span data-i="brand">INNOVATION</span></a>
+<div class="links"><a href="#programs" data-i="n1">Programs</a><a href="#model" data-i="n2">Model</a><a href="#results" data-i="n3">Results</a><a href="#cohort" data-i="n7">Pathway to success</a><a href="#impact" data-i="n4">Impact</a><a href="#replicate" data-i="n5">Replicate</a></div>
+<div class="lang" role="group" aria-label="Language"><button type="button" id="l-es" aria-pressed="false">ES</button>/<button type="button" id="l-en" aria-pressed="true">EN</button></div>
+<a class="btn solid" href="#contact" data-i="n6">Contact</a>
+</nav>
+
+<header id="top" class="wrap hero">
+<div>
+<p class="label" data-i="h0">Education and innovation · San Salvador</p>
+<h1 data-i="h1">Talent built in El Salvador.</h1>
+<p class="lead" data-i="h2">Four public programs take a student from an AI tutor in first grade to a career in artificial intelligence or Bitcoin, without leaving the country.</p>
+<div class="ctas"><a class="btn solid" href="#programs" data-i="h3">Explore programs</a><a class="btn ghost" href="#results" data-i="h4">See results</a></div>
+<div class="stats">
+<div><b data-count="4">4</b><span data-i="s1">Programs</span></div>
+<div><b data-count="1000" data-suffix="+">1,000+</b><span data-i="s2">Schools with AI tutor</span></div>
+<div><b>1M+</b><span data-i="s3">Students, two-year goal</span></div>
+</div>
+</div>
+<div class="globe" role="img" aria-label="A cube built from smaller cubes that light up, break apart and reassemble"><canvas id="cubes"></canvas></div>
+<p class="orbit"><span data-i="o1">Educating from Central America</span><br><span style="color:#4d4d4d" data-i="o2">scroll to explore</span></p>
+</header>
+
+<section class="band light manifesto" aria-label="Manifesto">
+<div class="wrap">
+<p class="label" data-i="m0">Our manifesto</p>
+<p class="big" id="manifesto" data-i="m1">Technology matters in education when every student has a tutor, every teacher has the tools and every graduate has a future here.</p>
+</div>
+</section>
+
+<section class="band" id="programs">
+<div class="wrap split">
+<div class="sticky">
+<p class="label" data-i="p0">Pillars of the pipeline</p>
+<h2 data-i="p1">A pipeline that turns classrooms into careers.</h2>
+<div class="chrome" aria-hidden="true"><canvas id="morph"></canvas><p class="mcap" id="mcap">01 / 04 · Grok</p></div>
+</div>
+<div class="plist">
+<article><span class="num" data-i="a1">01 / 04 · Every student</span><h3 data-i="a2">Grok AI tutoring</h3><p data-i="a3">A personal AI tutor for every public school student, anchored to the national curriculum. ANIA designed and negotiated the partnership with xAI; the Ministry of Education runs it in schools.</p><div class="fig">1,000+ <small data-i="a4">schools active, aiming for 5,000+</small></div></article>
+<article><span class="num" data-i="b1">02 / 04 · Every classroom</span><h3>ARK Educate</h3><p data-i="b3">Innovation, robotics and AI for grades 1 to 9, built around the teacher, with local coaches who visit classrooms every week.</p><div class="fig">~600 <small data-i="b4">teachers trained in 2026</small></div></article>
+<article><span class="num" data-i="c1">03 / 04 · Bitcoin talent</span><h3>CUBO+</h3><p data-i="c3">Founded in 2023 by Stacy Herbert at the National Bitcoin Office. Developers and business students learn Bitcoin and Lightning together, then build and defend real projects in mixed teams.</p><div class="fig">Lugano <small data-i="c4">two-week bootcamp with Plan ₿ Academy</small></div></article>
+<article><span class="num" data-i="d1">04 / 04 · Applied AI</span><h3>CUBO_ai</h3><p data-i="d3">ANIA's applied AI program, built on the CUBO model: agents, language models and AI infrastructure, with a three-week AI Challenge as its filter. Students join industry bootcamps with companies such as BoxLang, and certificates are anchored on Bitcoin through SimpleProof. CUBO_robotics follows in 2027.</p><div class="fig">2 <small data-i="d4">cohorts a year, four months each</small></div></article>
+</div>
+</div>
+</section>
+
+<section class="band light" id="model">
+<div class="wrap">
+<p class="label" data-i="w0">How it works</p>
+<h2 data-i="w1">From the classroom to industry.</h2>
+<div class="steps">
+<div class="step"><span class="dot">01</span><h3 data-i="w2">Tutor every student</h3><p data-i="w3">An AI tutor that answers from the official textbooks, with daily, monthly and annual assessment feeding one national education data platform.</p></div>
+<div class="step"><span class="dot">02</span><h3 data-i="w4">Train every teacher</h3><p data-i="w5">Teachers become facilitators. Local coaches follow up in the classroom, so the programs keep running without depending on an outside partner.</p></div>
+<div class="step"><span class="dot">03</span><h3 data-i="w6">Turn talent into careers</h3><p data-i="w7">Mixed teams of developers and business students build real projects, pass a practical filter and earn certificates anyone can verify on Bitcoin.</p></div>
+</div>
+</div>
+</section>
+
+<section class="cinema" aria-label="In motion">
+<div class="kinetic" aria-hidden="true"><div class="agency" data-i="k0">National Artificial Intelligence Agency</div><div class="line" data-i="k1">Every student.</div><div class="line" data-i="k2">Every teacher.</div><div class="line" data-i="k3">Every talent.</div></div>
+<div class="wrap">
+<p class="label" style="color:#8090b0" data-i="k4">In motion</p>
+<h2 data-i="k5">One pipeline, from first grade to first job.</h2>
+</div>
+</section>
+
+<section class="band" id="results">
+<div class="wrap results">
+<div>
+<p class="label" data-i="r0">By the numbers</p>
+<h2 data-i="r1">What the first results show.</h2>
+<p class="muted" style="margin-top:24px;max-width:28em" data-i="r2">PISA for Schools 2026, run by the OECD in 171 pilot schools with the AI tutor, compared with El Salvador's PISA 2025 national average.</p>
+</div>
+<div>
+<div class="bars" id="bars"></div>
+<div class="facts">
+<div><b>9.03/10</b><span data-i="r3">Student satisfaction with their school</span></div>
+<div><b data-i="r4">Parity</b><span data-i="r5">Girls and boys use the computer for learning equally</span></div>
+<div><b>1,198</b><span data-i="r6">Students tested in June 2026</span></div>
+</div>
+<p class="note" data-i="r7">Pilot schools had infrastructure and connectivity in place, and the OECD and World Bank credit the devices and the new teaching approach together. A comparable national measure comes with PISA 2029.</p>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<p class="label" data-i="c0">Programs in action</p>
+<h2 data-i="cc">What we are building.</h2>
+<div class="cards">
+<div class="card"><div class="thumb"><span class="yr" data-i="t1">Since 2025</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="t2">A personal tutor for <em>every student.</em></div></div><p class="tag" data-i="t3">Tutoring</p><h3 data-i="a2">Grok AI tutoring</h3><p data-i="t4">1.2 million devices from the Enlaces program carry a tutor anchored to the national curriculum.</p></div>
+<div class="card"><div class="thumb"><span class="yr" data-i="t5">Since 2025</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="t6">Innovation from <em>grade one.</em></div></div><p class="tag" data-i="t7">Classroom</p><h3>ARK Educate</h3><p data-i="t8">Drones, Edison robots and machine learning, with 36 student projects presented in the first months.</p></div>
+<div class="card"><div class="thumb"><span class="yr" data-i="t9">Since 2023</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="u1">Bitcoin talent, <em>trained here.</em></div></div><p class="tag">Bitcoin</p><h3>CUBO+</h3><p data-i="u2">With Plan ₿ Academy, students travel to Lugano, Switzerland, for a two-week specialized bootcamp for developers and business students.</p></div>
+<div class="card"><div class="thumb"><span class="yr" data-i="t5">Since 2025</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="u3">Applied AI <em>talent.</em></div></div><p class="tag" data-i="u4">Artificial intelligence</p><h3>CUBO_ai</h3><p data-i="u5">Students have joined bootcamps with companies such as BoxLang, and 25 competed in the LeRobot Worldwide Hackathon with teams from more than 80 cities.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band light" id="cohort">
+<div class="wrap">
+<div class="chead"><div><p class="label" data-i="q0">CUBO+ · Pathway to success</p><h2 data-i="q1">From first class to graduation.</h2></div><p class="muted" data-i="q2">In-person classes and workshops at the National Bitcoin Office in San Salvador, taught by builders from the global Bitcoin community.</p></div>
+<ol class="tl">
+<li><span class="stp"></span><h3 data-i="q4">Foundations</h3><p data-i="q5">Bitcoin’s roots and proof of work with Jake Scalan, asymmetric cryptography with Adam Gibson, and running your own node with Scott Meehan.</p></li>
+<li><span class="stp"></span><h3 data-i="q7">Hands-on workshops</h3><p data-i="q8">Two-day intensives on Git and GitHub, then Python, to prepare students for open-source work on Bitcoin.</p></li>
+<li><span class="stp"></span><h3 data-i="r8">Security, open source and Lightning</h3><p data-i="r9">Cold storage and hardware security, free software licensing with Cathia Badiere, Bitcoin Core workflows with Jon Atack, and Lightning payments live in class.</p></li>
+<li><span class="stp"></span><h3>The Build Sprint</h3><p data-i="v2">Mixed teams of developers and business students build a working project around a real problem.</p></li>
+<li><span class="stp"></span><h3 data-i="v4">Project presentations</h3><p data-i="v5">Teams present and defend their projects, and the results are announced.</p></li>
+<li><span class="stp"></span><h3>CUBO+ Bootcamp</h3><p data-i="v7">An intensive week at the National Bitcoin Office for the students who pass the Build Sprint.</p></li>
+<li><span class="stp"></span><h3 data-i="v9">Graduation</h3><p data-i="w8">Certificates stamped on Bitcoin, verifiable by anyone.</p></li>
+</ol>
+<div class="chead tl2"><div><p class="label" data-i="e0">CUBO_ai · Pathway to success</p><h2 data-i="e1">Applied AI, from the cluster to the hackathon.</h2></div><p class="muted" data-i="e2">Classes at ANIA with hands-on time on a DGX Spark cluster, a three-week AI Challenge, and bootcamps with industry partners.</p></div>
+<ol class="tl">
+<li><span class="stp"></span><h3 data-i="e4">Foundations</h3><p data-i="e5">DGX Spark cluster lessons with Marc Seal, ethics and responsibility, data as a system, prompt engineering with Moisés Iglesias, and how LLMs work with Scott Meehan.</p></li>
+<li><span class="stp"></span><h3 data-i="e7">Workshops and machine learning</h3><p data-i="e8">Git and GitHub, then Python, followed by machine learning from first principles.</p></li>
+<li><span class="stp"></span><h3>AI Challenge</h3><p data-i="g1">Three weeks to build an AI solution to a real problem, closing with Demo Day.</p></li>
+<li><span class="stp"></span><h3 data-i="g3">Industry bootcamps</h3><p data-i="g4">Neural networks and computer vision with Dr. Lovo, a Fluso workshop, BoxLang AI and hackathon with Ortus Solutions, the OpenClaw Bootcamp, and workshops at SARA Robotics with Dr. Cardona.</p></li>
+<li><span class="stp"></span><h3 data-i="g6">Claude Bootcamp and hackathons</h3><p data-i="g7">A vibecoding lecture, the Claude Bootcamp, and two hackathons: “The Game Studio” and “AI in Action.”</p></li>
+<li><span class="stp"></span><h3 data-i="g9">CUBO_ai Bootcamp</h3><p data-i="h5">Assignments and agents: an intensive week to turn what students learned into working AI agents.</p></li>
+<li><span class="stp"></span><h3 data-i="v9">Graduation</h3><p data-i="h6">Certificates anchored on Bitcoin through SimpleProof, verifiable by anyone.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="band soon" id="soon">
+<div class="wrap soon-grid">
+<div>
+<p class="label" data-i="k6">Coming soon · 2027</p>
+<h2>CUBO_robotics</h2>
+<p class="lead" data-i="k7">The next CUBO program brings robotics to El Salvador's talent pipeline. Its curriculum is designed and taught by Dr. Manuel Cardona.</p>
+<ul class="chips"><li data-i="k8">Fundamentals</li><li data-i="k9">Legal frameworks</li><li data-i="l1">Safety</li><li data-i="l2">Technical build</li><li data-i="l3">Certification levels I · II · III</li></ul>
+<div class="ctas"><a class="btn solid" href="https://mcardona.com/cuborobotics.html" target="_blank" rel="noopener" data-i="l4">View the curriculum →</a></div>
+</div>
+<p class="yr27" aria-hidden="true">2027</p>
+</div>
+</section>
+
+<section class="band light" id="impact">
+<div class="wrap">
+<p class="label" data-i="i0">Social impact</p>
+<h2 data-i="i1">What changes in communities.</h2>
+<div class="grid3">
+<article><span class="who">Grok</span><h3 data-i="i2">Geographic equity</h3><p data-i="i3">The same personalized tutor in a rural school in Morazán and in a school in the capital.</p></article>
+<article><span class="who">Grok</span><h3 data-i="i4">Gender parity</h3><p data-i="i5">Girls and boys use the computer for learning to the same degree.</p></article>
+<article><span class="who">ARK Educate</span><h3 data-i="i6">Rural teachers</h3><p data-i="i7">Many teachers trained in 2026 worked with robotics and AI for the first time.</p></article>
+<article><span class="who">ARK Educate</span><h3 data-i="i8">Local solutions</h3><p data-i="i9">Water filtration, smart farming and mobile mental health care, designed by students.</p></article>
+<article><span class="who">CUBO+ · CUBO_ai</span><h3 data-i="j1">CUBO communities</h3><p data-i="j2">Scholarships at community centers, including in neighborhoods once affected by violence.</p></article>
+<article><span class="who">CUBO+ · CUBO_ai</span><h3 data-i="j3">Skills the world can verify</h3><p data-i="j4">Certificates anchored on Bitcoin let graduates prove what they can do to employers anywhere, from El Salvador.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="replicate">
+<div class="wrap">
+<p class="label" data-i="x0">Keys to replication</p>
+<h2 data-i="x1">Six conditions that make it possible.</h2>
+<div class="grid3">
+<article><span class="who" data-i="x2">Governance</span><h3 data-i="x3">One agency in charge</h3><p data-i="x4">One institution designs, negotiates and coordinates before deploying.</p></article>
+<article><span class="who" data-i="x5">Infrastructure</span><h3 data-i="x6">Installed base first</h3><p data-i="x7">Devices, connectivity and digital classrooms come before the software.</p></article>
+<article><span class="who" data-i="x8">Teaching</span><h3 data-i="x9">Teachers at the center</h3><p data-i="y1">Training with local follow-up. AI supports the teacher; it does not replace them.</p></article>
+<article><span class="who" data-i="y2">Partnerships</span><h3 data-i="y3">Co-development</h3><p data-i="y4">Partners bring the technology; the country sets the curriculum, the data and the rules.</p></article>
+<article><span class="who" data-i="y5">Evidence</span><h3 data-i="y6">Measure from the start</h3><p data-i="y7">Comparison schools and learning goals, not just coverage goals.</p></article>
+<article><span class="who" data-i="y8">Talent</span><h3 data-i="y9">A talent pathway</h3><p data-i="z1">Standout students in the classroom are connected with scholarships and careers.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="contact" style="padding-top:0">
+<div class="wrap cta">
+<h2 data-i="z2">Want to bring these programs to your country?</h2>
+<div><a class="btn solid" href="mailto:ania@ania.gob.sv" data-i="z3">Write to us →</a><span class="mail">ania@ania.gob.sv</span></div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<a class="brand" href="#top"><img src="img/ania-logo-white.png" alt="ANIA" width="100" height="19"><span data-i="brand">INNOVATION</span></a>
+<small data-i="f1">© 2026 ANIA · National Agency for Artificial Intelligence · El Salvador</small>
+</div>
+</footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ES={brand:"INNOVACIÓN",n1:"Programas",n2:"Modelo",n3:"Resultados",n4:"Impacto",n5:"Replicar",n6:"Contacto",n7:"Camino al éxito",
+h0:"Educación e innovación · San Salvador",h1:"Talento formado en El Salvador.",h2:"Cuatro programas públicos llevan a un estudiante desde un tutor de IA en primer grado hasta una carrera en inteligencia artificial o Bitcoin, sin salir del país.",h3:"Explorar programas",h4:"Ver resultados",
+s1:"Programas",s2:"Escuelas con tutor de IA",s3:"Estudiantes, meta a dos años",o1:"Educando desde Centroamérica",o2:"desliza para explorar",
+m0:"Nuestro manifiesto",m1:"La tecnología importa en la educación cuando cada estudiante tiene un tutor, cada docente tiene las herramientas y cada graduado tiene un futuro aquí.",
+p0:"Pilares de la cadena",p1:"Una cadena que convierte aulas en carreras.",
+a1:"01 / 04 · Cada estudiante",a2:"Tutoría con IA Grok",a3:"Un tutor personal de IA para cada estudiante del sistema público, anclado al currículo nacional. ANIA diseñó y negoció la alianza con xAI; el Ministerio de Educación la implementa en las escuelas.",a4:"escuelas activas, con meta de 5,000+",
+b1:"02 / 04 · Cada aula",b3:"Innovación, robótica e IA de 1.° a 9.° grado, centrada en el docente, con coaches locales que visitan las aulas cada semana.",b4:"docentes capacitados en 2026",
+c1:"03 / 04 · Talento Bitcoin",c3:"Fundado en 2023 por Stacy Herbert en la Oficina Nacional del Bitcoin. Desarrolladores y estudiantes de negocios aprenden Bitcoin y Lightning juntos, y luego construyen y defienden proyectos reales en equipos mixtos.",c4:"bootcamp de dos semanas con Plan ₿ Academy",
+d1:"04 / 04 · IA aplicada",d3:"El programa de IA aplicada de ANIA, sobre el modelo CUBO: agentes, modelos de lenguaje e infraestructura de IA, con un AI Challenge de tres semanas como filtro. Sus estudiantes participan en bootcamps con empresas como BoxLang, y los certificados se anclan en Bitcoin mediante SimpleProof. En 2027 sigue CUBO_robotics.",d4:"cohortes al año, de cuatro meses cada una",
+w0:"Cómo funciona",w1:"Del aula a la industria.",w2:"Un tutor para cada estudiante",w3:"Un tutor de IA que responde desde los libros de texto oficiales, con evaluación diaria, mensual y anual que alimenta una plataforma nacional de datos educativos.",w4:"Formación para cada docente",w5:"Los docentes pasan a ser facilitadores. Coaches locales dan seguimiento en el aula, para que los programas sigan sin depender de un socio externo.",w6:"Talento convertido en carreras",w7:"Equipos mixtos de desarrolladores y estudiantes de negocios construyen proyectos reales, superan un filtro práctico y obtienen certificados que cualquiera puede verificar en Bitcoin.",
+k0:"Agencia Nacional de Inteligencia Artificial",k1:"Cada estudiante.",k2:"Cada docente.",k3:"Cada talento.",k4:"En movimiento",k5:"Una sola cadena, del primer grado al primer empleo.",
+r0:"En cifras",r1:"Lo que muestran los primeros resultados.",r2:"PISA for Schools 2026, aplicada por la OCDE en 171 escuelas piloto con el tutor de IA, frente al promedio nacional de El Salvador en PISA 2025.",r3:"Satisfacción estudiantil con su escuela",r4:"Paridad",r5:"Niñas y niños usan la computadora para aprender por igual",r6:"Estudiantes evaluados en junio de 2026",r7:"Las escuelas piloto ya contaban con infraestructura y conectividad, y la OCDE y el Banco Mundial atribuyen el resultado a los equipos y a la nueva pedagogía en conjunto. La medición nacional comparable llegará con PISA 2029.",
+c0:"Programas en acción",cc:"Lo que estamos construyendo.",ag:"Agencia Nacional de Inteligencia Artificial",t1:"Desde 2025",t2:"Un tutor personal para <em>cada estudiante.</em>",t3:"Tutoría",t4:"1.2 millones de equipos del programa Enlaces llevan un tutor anclado al currículo nacional.",t5:"Desde 2025",t6:"Innovación desde <em>primer grado.</em>",t7:"Aula",t8:"Drones, robots Edison y aprendizaje automático, con 36 proyectos estudiantiles presentados en los primeros meses.",t9:"Desde 2023",u1:"Talento Bitcoin, <em>formado aquí.</em>",u2:"Con Plan ₿ Academy, los estudiantes viajan a Lugano, Suiza, a un bootcamp especializado de dos semanas para desarrolladores y estudiantes de negocios.",u3:"Talento en <em>IA aplicada.</em>",u4:"Inteligencia artificial",u5:"Sus estudiantes han participado en bootcamps con empresas como BoxLang, y 25 compitieron en el LeRobot Worldwide Hackathon junto a equipos de más de 80 ciudades.",
+i0:"Impacto social",i1:"Lo que cambia en las comunidades.",i2:"Equidad territorial",i3:"El mismo tutor personalizado en una escuela rural de Morazán y en una de la capital.",i4:"Paridad de género",i5:"Niñas y niños usan la computadora para aprender en la misma medida.",i6:"Docentes rurales",i7:"Muchos docentes formados en 2026 trabajaron por primera vez con robótica e IA.",i8:"Soluciones locales",i9:"Filtración de agua, agricultura inteligente y salud mental móvil, diseñadas por estudiantes.",j1:"Comunidades CUBO",j2:"Becas en los centros comunitarios CUBO, incluso en barrios antes afectados por la violencia.",j3:"Habilidades que el mundo puede verificar",j4:"Los certificados anclados en Bitcoin permiten a los graduados demostrar lo que saben a empleadores de cualquier parte, desde El Salvador.",
+x0:"Claves para replicar",x1:"Seis condiciones que lo hacen posible.",x2:"Gobernanza",x3:"Una agencia a cargo",x4:"Una institución diseña, negocia y coordina antes de implementar.",x5:"Infraestructura",x6:"Primero la base instalada",x7:"Equipos, conectividad y aula digital antes que el software.",x8:"Docencia",x9:"El docente al centro",y1:"Formación con acompañamiento local. La IA apoya al docente; no lo reemplaza.",y2:"Alianzas",y3:"Codesarrollo",y4:"Los socios aportan la tecnología; el país define el currículo, los datos y las reglas.",y5:"Evidencia",y6:"Medir desde el inicio",y7:"Escuelas de comparación y metas de aprendizaje, no solo de cobertura.",y8:"Talento",y9:"Una ruta de talento",z1:"Los estudiantes destacados del aula se conectan con becas y carreras.",
+e0:"CUBO_ai · Camino al éxito",e1:"IA aplicada, del clúster al hackathon.",e2:"Clases en ANIA con práctica en un clúster DGX Spark, un AI Challenge de tres semanas y bootcamps con socios de la industria.",e3:"19 ago – 17 sep",e4:"Fundamentos",e5:"Clases en el clúster DGX Spark con Marc Seal, ética y responsabilidad, los datos como sistema, ingeniería de prompts con Moisés Iglesias y cómo funcionan los LLM con Scott Meehan.",e6:"25 sep – 4 oct",e7:"Talleres y aprendizaje automático",e8:"Git y GitHub, luego Python, seguidos de aprendizaje automático desde primeros principios.",e9:"1 – 25 oct",g1:"Tres semanas para construir una solución de IA a un problema real, con un Demo Day al cierre.",g2:"8 – 22 oct",g3:"Bootcamps con la industria",g4:"Redes neuronales y visión por computadora con el Dr. Lovo, un taller de Fluso, BoxLang AI y hackathon con Ortus Solutions, el OpenClaw Bootcamp y talleres en SARA Robotics con el Dr. Cardona.",g5:"29 oct – 22 nov",g6:"Claude Bootcamp y hackathons",g7:"Una charla de vibecoding, el Claude Bootcamp y dos hackathons: “The Game Studio” y “AI in Action”.",g8:"24 – 29 de enero de 2027",g9:"CUBO_ai Bootcamp",h5:"Tareas y agentes: una semana intensiva para convertir lo aprendido en agentes de IA funcionales.",h6:"Certificados anclados en Bitcoin mediante SimpleProof, verificables por cualquiera.",
+k6:"Próximamente · 2027",k7:"El próximo programa CUBO lleva la robótica a la cantera de talento de El Salvador. Su currículo lo diseña e imparte el Dr. Manuel Cardona.",k8:"Fundamentos",k9:"Marco legal",l1:"Seguridad",l2:"Desarrollo técnico",l3:"Niveles de certificación I · II · III",l4:"Ver el currículo →",
+q0:"CUBO+ · Camino al éxito",q1:"De la primera clase a la graduación.",q2:"Clases y talleres presenciales en la Oficina Nacional del Bitcoin en San Salvador, impartidos por constructores de la comunidad global de Bitcoin.",
+q3:"Agosto 2026",q4:"Fundamentos",q5:"Los orígenes de Bitcoin y la prueba de trabajo con Jake Scalan, criptografía asimétrica con Adam Gibson y cómo correr tu propio nodo con Scott Meehan.",
+q6:"21 – 29 de agosto",q7:"Talleres prácticos",q8:"Intensivos de dos días de Git y GitHub, y luego Python, para preparar a los estudiantes para el trabajo de código abierto en Bitcoin.",
+q9:"Septiembre 2026",r8:"Seguridad, código abierto y Lightning",r9:"Almacenamiento en frío y seguridad de hardware, licencias de software libre con Cathia Badiere, flujos de trabajo de Bitcoin Core con Jon Atack y pagos Lightning en vivo en clase.",
+v1:"1 oct – 3 nov",v2:"Equipos mixtos de desarrolladores y estudiantes de negocios construyen un proyecto funcional sobre un problema real.",v3:"8 y 14 de noviembre",v4:"Presentación de proyectos",v5:"Los equipos presentan y defienden sus proyectos y se anuncian los resultados.",
+v6:"17 – 22 de enero de 2027",v7:"Una semana intensiva en la Oficina Nacional del Bitcoin para quienes superan el Build Sprint.",v8:"30 de enero de 2027",v9:"Graduación",w8:"Certificados sellados en Bitcoin, verificables por cualquiera.",
+z2:"¿Quiere llevar estos programas a su país?",z3:"Escríbanos →",f1:"© 2026 ANIA · Agencia Nacional de Inteligencia Artificial · El Salvador"};
+const BARS={en:{n:["Reading","Science","Math"],pts:"points",nat:"National"},es:{n:["Lectura","Ciencias","Matemática"],pts:"puntos",nat:"Nacional"}};
+const els=[...document.querySelectorAll('[data-i]')];
+els.forEach(e=>e.dataset.en=e.innerHTML);
+let lang='en';
+
+/* results bars */
+const data=[[494,366],[494,385],[417,346]];
+const max=520;
+const bars=document.getElementById('bars');
+const drawBars=()=>{const L=BARS[lang];bars.innerHTML=data.map(([p,v],i)=>`<div class="bar"><div class="row"><b>${L.n[i]}</b><span>+${p-v} ${L.pts}</span></div><div class="track"><div class="fill pilot" data-w="${p/max*100}" style="width:${p/max*100}%">${p}</div><div class="fill nat" data-w="${v/max*100}" style="width:${v/max*100}%">${L.nat} ${v}</div></div></div>`).join('');};
+
+/* manifesto words darken as you read */
+const mp=document.getElementById('manifesto');
+let words=[];
+const splitM=()=>{mp.innerHTML=mp.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');words=[...mp.querySelectorAll('.w')];paint();};
+const paint=()=>{const r=mp.getBoundingClientRect(),vh=innerHeight;const k=reduce?1:Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));};
+addEventListener('scroll',paint,{passive:true});
+
+const setLang=l=>{lang=l;document.documentElement.lang=l;
+ els.forEach(e=>{const k=e.dataset.i;e.innerHTML=l==='es'&&ES[k]?ES[k]:e.dataset.en;});
+ document.getElementById('l-es').setAttribute('aria-pressed',l==='es');document.getElementById('l-en').setAttribute('aria-pressed',l==='en');
+ document.title=l==='es'?'ANIA Programas Educativos':'ANIA Education Programs';
+ drawBars();splitM();try{localStorage.setItem('ania-lang',l)}catch(e){}};
+document.getElementById('l-es').addEventListener('click',()=>setLang('es'));
+document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
+let start='en';try{start=localStorage.getItem('ania-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+setLang(start);
+
+/* count-ups and bars grow when seen */
+const fmt=n=>n.toLocaleString('en-US');
+const seen=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting||reduce)continue;seen.unobserve(e.target);
+ if(e.target.id==='bars'){for(const f of e.target.querySelectorAll('.fill')){const w=f.dataset.w;f.style.transition='none';f.style.width='0%';f.offsetWidth;f.style.transition='';f.style.width=w+'%';}continue;}
+ const el=e.target,to=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/1200),v=Math.round(to*(1-(1-k)**3));el.textContent=fmt(v)+suf;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}},{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(el=>seen.observe(el));seen.observe(bars);
+/* hero: a cube built from cubes, breaking apart and reassembling */
+const hc=document.getElementById('cubes'),hx=hc.getContext('2d'),hero=document.querySelector('.hero');
+const CB=[];{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)CB.push({g:[i-1.5,j-1.5,k-1.5],ph:r()*6.283,f:.35+r()*.5,or:r()<.16,w:[r()*6.283,r()*6.283,r()*6.283]});}
+const FACES=[[0,1,3,2,[-1,0,0]],[4,6,7,5,[1,0,0]],[0,4,5,1,[0,-1,0]],[2,3,7,6,[0,1,0]],[0,2,6,4,[0,0,-1]],[1,5,7,3,[0,0,1]]];
+const LV=(()=>{const v=[-.35,.75,-.55],l=Math.hypot(...v);return v.map(x=>x/l);})();
+let hOn=false,hraf=0,pmx=0,pmy=0,smx=0,smy=0;const ht0=performance.now();
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();pmx=(e.clientX-r.left)/r.width*2-1;pmy=(e.clientY-r.top)/r.height*2-1;});
+const sst=(a,b,x)=>{const k=Math.min(1,Math.max(0,(x-a)/(b-a)));return k*k*(3-2*k);};
+const hframe=()=>{const d=Math.min(devicePixelRatio||1,2),W=Math.round(hc.clientWidth*d),H=Math.round(hc.clientHeight*d);if(hc.width!==W||hc.height!==H){hc.width=W;hc.height=H;}
+ const t=reduce?3:(performance.now()-ht0)/1000,u=(t%11)/11,E=reduce?.35:sst(.28,.42,u)-sst(.72,.88,u);
+ smx+=(pmx-smx)*.05;smy+=(pmy-smy)*.05;
+ const ay=t*.22+smx*.5+.6,ax=-.5+smy*.18,cy_=Math.cos(ay),sy_=Math.sin(ay),cx_=Math.cos(ax),sx_=Math.sin(ax);
+ const rot=(x,y,z)=>{const x1=x*cy_+z*sy_,z1=-x*sy_+z*cy_;return[x1,y*cx_-z1*sx_,y*sx_+z1*cx_];};
+ const S=Math.min(W,H)/12.5,ox=W/2,oy=H/2,proj=p=>{const k=16/(16+p[2]);return[ox+p[0]*S*k,oy-p[1]*S*k];};
+ hx.clearRect(0,0,W,H);
+ let g=hx.createRadialGradient(ox,oy,0,ox,oy,Math.min(W,H)*.5);g.addColorStop(0,'rgba(47,98,255,.30)');g.addColorStop(.55,'rgba(47,98,255,.08)');g.addColorStop(1,'rgba(47,98,255,0)');hx.fillStyle=g;hx.fillRect(0,0,W,H);
+ const sp=1.1+.9*E,list=[];
+ for(const c of CB){const w=E*.35;const cx=c.g[0]*sp+w*Math.sin(t*.9+c.w[0]),cy=c.g[1]*sp+w*Math.sin(t*.8+c.w[1]),cz=c.g[2]*sp+w*Math.sin(t*.7+c.w[2]);
+  const cr=rot(cx,cy,cz);const fl=reduce?0:Math.max(0,Math.sin(t*c.f+c.ph))**14;list.push({c,cx,cy,cz,z:cr[2],fl});}
+ list.sort((a,b)=>b.z-a.z);
+ hx.lineJoin='round';hx.lineWidth=Math.max(1,S/60);
+ for(const o of list){const V=[];for(let n=0;n<8;n++){const p=rot(o.cx+(n&4?.5:-.5),o.cy+(n&2?.5:-.5),o.cz+(n&1?.5:-.5));V.push(proj(p));}
+  for(const F of FACES){const nr=rot(...F[4]);if(nr[2]>=0)continue;const lam=Math.max(0,nr[0]*LV[0]+nr[1]*LV[1]+nr[2]*LV[2]);
+   let r=14+30*lam,gg=20+44*lam,b=40+88*lam;const f=o.fl;
+   if(f>.01){const tc=o.c.or?[240,138,44]:[47,98,255];const k=Math.min(1,f*1.2);r+=(tc[0]*(.7+.5*lam)-r)*k;gg+=(tc[1]*(.7+.5*lam)-gg)*k;b+=(tc[2]*(.7+.5*lam)-b)*k;}
+   hx.beginPath();hx.moveTo(...V[F[0]]);hx.lineTo(...V[F[1]]);hx.lineTo(...V[F[2]]);hx.lineTo(...V[F[3]]);hx.closePath();
+   hx.fillStyle=`rgb(${r|0},${gg|0},${b|0})`;hx.fill();
+   hx.strokeStyle=f>.2?(o.c.or?'rgba(255,200,150,.9)':'rgba(190,210,255,.9)'):`rgba(122,162,255,${(.18+.3*lam).toFixed(3)})`;hx.stroke();}}
+ if(hOn&&!reduce)hraf=requestAnimationFrame(hframe);};
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!hOn){hOn=true;hframe();}else if(!v){hOn=false;cancelAnimationFrame(hraf);}}).observe(hc);
+hframe();
+
+/* programs: particles that take a new form for each program */
+const mc=document.getElementById('morph'),mx=mc.getContext('2d'),cap=document.getElementById('mcap');
+const NP=1500;let ms=3;const mr=()=>(ms=ms*16807%2147483647)/2147483647;
+const sphere=()=>{const a=[];for(let i=0;i<NP;i++){const y=1-2*(i+.5)/NP,r=Math.sqrt(1-y*y),th=i*2.39996;a.push([r*Math.cos(th)*.95,y*.95,r*Math.sin(th)*.95]);}return a;};
+const atom=()=>{const a=[],R=[[0,0],[1.047,1.15],[2.094,1.15]];for(let i=0;i<NP;i++){if(i<NP*.16){const u=mr()*6.283,v=Math.acos(2*mr()-1),q=.2*Math.cbrt(mr());a.push([q*Math.sin(v)*Math.cos(u),q*Math.cos(v),q*Math.sin(v)*Math.sin(u)]);continue;}
+ const [ry,rx]=R[i%3],t=mr()*6.283,j=(mr()-.5)*.04;let x=Math.cos(t)*(1+j),y=Math.sin(t)*(1+j)*.38,z=0;let y1=y*Math.cos(rx),z1=y*Math.sin(rx);a.push([x*Math.cos(ry)+z1*Math.sin(ry),y1,-x*Math.sin(ry)+z1*Math.cos(ry)]);}return a;};
+const glyph=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d');x.fillStyle='#000';x.font='bold 132px Arial, Helvetica, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('B',84,84);
+ const m=x.measureText('B'),l=84-m.width/2,tp=84-m.actualBoundingBoxAscent,bt=84+m.actualBoundingBoxDescent;x.fillRect(l+m.width*.22,tp-18,9,24);x.fillRect(l+m.width*.46,tp-18,9,24);x.fillRect(l+m.width*.22,bt-6,9,24);x.fillRect(l+m.width*.46,bt-6,9,24);
+ const d=x.getImageData(0,0,160,160).data,px=[];for(let j=0;j<160;j+=2)for(let i=0;i<160;i+=2)if(d[(j*160+i)*4+3]>128)px.push([i,j]);
+ const a=[];for(let n=0;n<NP;n++){const p=px[(mr()*px.length)|0]||[80,80];a.push([(p[0]-80)/72+(mr()-.5)*.02,-(p[1]-80)/72+(mr()-.5)*.02,(mr()-.5)*.34]);}return a;};
+const net=()=>{const L=[4,6,6,3],N=L.map((n,l)=>Array.from({length:n},(_,k)=>{const th=k/n*6.283+l*.4,r=n>4?.62:.45;return[-1+l*2/3,r*Math.cos(th),r*Math.sin(th)];}));
+ const E=[];for(let l=0;l<3;l++)for(const p of N[l])for(const q of N[l+1])E.push([p,q]);const a=[];
+ for(let i=0;i<NP;i++){if(i<NP*.4){const ly=N[(mr()*4)|0],p=ly[(mr()*ly.length)|0];a.push(p.map(v=>v+(mr()-.5)*.09));}else{const [p,q]=E[(mr()*E.length)|0],k=mr();a.push([p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k,p[2]+(q[2]-p[2])*k]);}}return a;};
+const SH=[sphere(),atom(),glyph(),net()],NAMES=['Grok','ARK Educate','CUBO+','CUBO_ai'];
+const P=SH[0].map(p=>[...p]),SPD=P.map(()=>.035+mr()*.05),OR=P.map((_,i)=>i%13===0);
+let cur=0,mOn=false,mraf=0,lastSwap=performance.now();const mt0=performance.now();
+const setShape=i=>{if(i===cur)return;cur=i;cap.textContent=`0${i+1} / 04 · ${NAMES[i]}`;};
+const arts=[...document.querySelectorAll('.plist article')];
+const pick=()=>{if(innerWidth<=800)return;const m=innerHeight*.5;let best=0,bd=1e9;arts.forEach((a,i)=>{const r=a.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-m);if(d<bd){bd=d;best=i;}});setShape(best);};
+addEventListener('scroll',pick,{passive:true});
+const mframe=()=>{const d=Math.min(devicePixelRatio||1,2),W=Math.round(mc.clientWidth*d),H=Math.round(mc.clientHeight*d);if(mc.width!==W||mc.height!==H){mc.width=W;mc.height=H;}
+ const now=performance.now(),t=reduce?1:(now-mt0)/1000;if(innerWidth<=800&&!reduce&&now-lastSwap>3800){lastSwap=now;setShape((cur+1)%4);}
+ const T=SH[cur],ay=t*.35,ax=.28*Math.sin(t*.3),ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(ax),sb=Math.sin(ax),S=Math.min(W,H)*.38,ox=W/2,oy=H/2,ds=Math.max(1,S/150);
+ mx.clearRect(0,0,W,H);mx.globalCompositeOperation='lighter';
+ for(let i=0;i<NP;i++){const p=P[i],q=T[i],k=reduce?1:SPD[i];p[0]+=(q[0]-p[0])*k;p[1]+=(q[1]-p[1])*k;p[2]+=(q[2]-p[2])*k;
+  const x1=p[0]*ca+p[2]*sa,z1=-p[0]*sa+p[2]*ca,y2=p[1]*cb-z1*sb,z2=p[1]*sb+z1*cb,pk=3/(3+z2),X=ox+x1*S*pk,Y=oy-y2*S*pk;
+  const a=Math.max(.08,Math.min(1,.55-z2*.45)),z=ds*(1.25-z2*.4);
+  mx.fillStyle=OR[i]?`rgba(240,138,44,${a.toFixed(3)})`:`rgba(122,162,255,${(a*.85).toFixed(3)})`;mx.fillRect(X-z,Y-z,z*2,z*2);}
+ mx.globalCompositeOperation='source-over';
+ if(mOn&&!reduce)mraf=requestAnimationFrame(mframe);};
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!mOn){mOn=true;mframe();}else if(!v){mOn=false;cancelAnimationFrame(mraf);}}).observe(mc);
+mframe();
+}
+</script>
+</body>
+</html>
