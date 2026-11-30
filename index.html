@@ -9,8 +9,9 @@
 <style>
 @font-face{font-family:Satoshi;src:url(fonts/Satoshi-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Satoshi;src:url(fonts/Satoshi-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(fonts/brand/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(fonts/brand/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Lilita One";src:url(fonts/brand/lilita-one-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(fonts/brand/open-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(fonts/brand/open-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Tektur";src:url(fonts/brand/tektur-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Geist";src:url(fonts/brand/geist-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Geist";src:url(fonts/brand/geist-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
@@ -108,25 +109,38 @@ h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
 .dc-pills span{border:1px solid #28B24C;border-radius:999px;padding:7px 14px}
 .dc-pills li:first-child span{background:#B6F54A;border-color:#B6F54A;color:#050807}
 .dc-cert{display:inline-block;margin:6px 0 0;font:500 11px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#B6F54A;border-top:1px solid #145320;padding-top:16px}
-/* classroom project */
-.cp{background:#F5EFE3;color:#2A241C}
-.cp-lab{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#9A6B3F;margin:0 0 26px}
-.cp-h{font:400 clamp(48px,6.4vw,96px)/1 "Instrument Serif",serif;letter-spacing:-.01em;margin:0;color:#2A241C}
-.cp-h em{font-style:italic;color:#9A6B3F}
-.cp-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;margin-top:48px;align-items:start}
-.cp-lead{font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:#4A4136;margin:0}
-.cp-q{margin:0;padding:0 0 0 28px;border-left:1px solid #CDBFA6}
-.cp-q p{font:italic 400 clamp(26px,2.4vw,36px)/1.2 "Instrument Serif",serif;margin:0 0 16px;color:#2A241C}
-.cp-q cite{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#8A7A62}
-.cp-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:72px}
-.cp-feats div{border-top:1px solid #CDBFA6;padding-top:26px}
-.cp-feats b{display:block;font:400 clamp(30px,2.6vw,40px)/1.05 "Instrument Serif",serif;margin-bottom:12px;color:#2A241C;font-weight:400}
-.cp-feats span{font-size:15px;line-height:1.6;color:#5C5246}
-.cp-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:64px;padding-top:28px;border-top:1px solid #CDBFA6}
-.cp-foot p{margin:0;font-size:14px;color:#6E6354}
-.cp-btn{display:inline-flex;align-items:center;height:46px;padding:0 24px;border:1px solid #2A241C;border-radius:999px;color:#2A241C;text-decoration:none;font:500 14px "Work Sans",sans-serif;transition:background .2s,color .2s}
-.cp-btn:hover{background:#2A241C;color:#F5EFE3}
-@media(max-width:900px){.cp-grid,.cp-feats{grid-template-columns:1fr;gap:28px}.cp-foot{flex-direction:column;align-items:flex-start}}
+/* classroom project · The Little HODLer */
+.cp{background:#FFFEFB;color:#363650;font-family:"Open Sans",sans-serif}
+.cp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.cp-lab{font:600 12px "Open Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F48909;margin:0 0 18px}
+.cp-h{font:400 clamp(42px,5vw,72px)/1 "Lilita One",sans-serif;letter-spacing:.005em;margin:0;color:#363650}
+.cp-h em{font-style:normal;color:#F48909}
+.cp-lead{font-size:clamp(16px,1.25vw,18px);line-height:1.65;color:#444;margin:24px 0 0}
+.cp-q{margin:28px 0 0;padding:20px 24px;background:#FFF3E3;border-radius:18px}
+.cp-q p{font:400 clamp(20px,1.7vw,25px)/1.25 "Lilita One",sans-serif;margin:0 0 10px;color:#363650}
+.cp-q cite{font:600 12px "Open Sans",sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#F48909}
+.cp-hero{position:relative;margin:0;border-radius:24px;overflow:visible}
+.cp-hero>img:first-child{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;box-shadow:0 18px 40px rgba(54,54,80,.18)}
+.cp-badge{position:absolute;left:-22px;bottom:-26px;width:min(46%,260px);border-radius:6px;box-shadow:0 10px 24px rgba(54,54,80,.22)}
+.cp-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:88px}
+.cp-ba figure{position:relative;margin:0}
+.cp-ba img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px}
+.cp-ba figcaption{position:absolute;left:16px;top:16px;font:400 18px "Lilita One",sans-serif;letter-spacing:.03em;background:#363650;color:#fff;padding:6px 16px;border-radius:999px}
+.cp-ba figcaption.aft{background:#F48909}
+.cp-cap{grid-column:1/-1;margin:4px 0 0;font-size:13px;color:#7a7a8c}
+.cp-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
+.cp-feats article{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 22px rgba(54,54,80,.08);padding-bottom:22px}
+.cp-feats img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px}
+.cp-feats b{display:block;font:400 clamp(24px,2vw,30px)/1.1 "Lilita One",sans-serif;color:#F48909;margin:0 22px 8px}
+.cp-feats span{display:block;font-size:15px;line-height:1.6;color:#555;margin:0 22px}
+.cp-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:2px dashed #F2D7B2}
+.cp-logos{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.cp-logos span{font:600 12px "Open Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a7a8c}
+.cp-logos img{height:40px;width:auto;display:block}
+.cp-logos img+img{height:28px}
+.cp-btn{display:inline-flex;align-items:center;height:48px;padding:0 26px;border-radius:999px;background:#F48909;color:#fff;text-decoration:none;font:400 18px "Lilita One",sans-serif;letter-spacing:.03em;transition:background .2s,transform .2s}
+.cp-btn:hover{background:#e07a00;transform:translateY(-1px)}
+@media(max-width:900px){.cp-top,.cp-ba,.cp-feats{grid-template-columns:1fr}.cp-top{gap:40px}.cp-badge{left:12px;bottom:-22px}.cp-ba{margin-top:64px}.cp-foot{flex-direction:column;align-items:flex-start}}
 /* deploy theme */
 .dp{position:relative;overflow:hidden;background:#0b1a18;color:#e6ece6;padding:140px 0 120px}
 #dpc{position:absolute;inset:0;width:100%;height:100%}
@@ -543,18 +557,29 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 
 <section class="band cp" id="classroom">
 <div class="wrap">
+<div class="cp-top">
+<div>
 <p class="cp-lab" data-i="H1">Beyond technology · The Classroom Project</p>
 <h2 class="cp-h" data-i="H2">Spaces that invite <em>imagination.</em></h2>
-<div class="cp-grid">
 <p class="cp-lead" data-i="H3">Not every part of an innovation mindset is high tech. The Classroom Project is turning 500 classrooms in El Salvador into fully stocked self-study rooms, where students discover and hone their own talents, inspired by beauty and excellence.</p>
 <blockquote class="cp-q"><p data-i="H4">“We want El Salvador to have the most beautiful classrooms in the world.”</p><cite>Lina Seiche · The Little HODLer</cite></blockquote>
 </div>
-<div class="cp-feats">
-<div><b>500</b><span data-i="H5">Classrooms becoming self-study rooms, as part of the Dos escuelas por día program.</span></div>
-<div><b data-i="H6">No-shoe zone</b><span data-i="H7">Students enter in socks: a calmer pace, a sense of home, and lessons in respect and care.</span></div>
-<div><b data-i="H8">A library of their own</b><span data-i="H9">A curated collection that students look after: classics, science, philosophy, history, fantasy and more.</span></div>
+<figure class="cp-hero"><img src="img/classroom/after-main.jpg" alt="A renovated classroom with bookshelves, bean bags, an orange rug and murals of San Salvador" loading="lazy"><img class="cp-badge" src="img/classroom/classroom-project-logo.png" alt="The Classroom Project"></figure>
 </div>
-<div class="cp-foot"><p data-i="K1">Championed by the National Bitcoin Office and The Little HODLer.</p><a class="cp-btn" href="https://thelittlehodler.com/the-classroom-project/" target="_blank" rel="noopener" data-i="K2">Learn more →</a></div>
+<div class="cp-ba">
+<figure><img src="img/classroom/before.jpg" alt="The classroom before: empty shelves and bare white walls" loading="lazy"><figcaption data-i="K3">Before</figcaption></figure>
+<figure><img src="img/classroom/after.jpg" alt="The classroom after: full bookshelves, color, plants and reading space" loading="lazy"><figcaption class="aft" data-i="K4">After</figcaption></figure>
+<p class="cp-cap" data-i="K5">Classroom #1 · Centro Escolar Cantón El Molino</p>
+</div>
+<div class="cp-feats">
+<article><img src="img/classroom/after-reading.jpg" alt="" loading="lazy"><b>500</b><span data-i="H5">Classrooms becoming self-study rooms, as part of the Dos escuelas por día program.</span></article>
+<article><img src="img/classroom/plants.jpg" alt="" loading="lazy"><b data-i="H6">No-shoe zone</b><span data-i="H7">Students enter in socks: a calmer pace, a sense of home, and lessons in respect and care.</span></article>
+<article><img src="img/classroom/library.jpg" alt="" loading="lazy"><b data-i="H8">A library of their own</b><span data-i="H9">A curated collection that students look after: classics, science, philosophy, history, fantasy and more.</span></article>
+</div>
+<div class="cp-foot">
+<div class="cp-logos"><span data-i="K6">Championed by</span><img src="img/classroom/bitcoin-office-logo.png" alt="Bitcoin Office"><img src="img/classroom/little-hodler-logo.png" alt="The Little HODLer"></div>
+<a class="cp-btn" href="https://thelittlehodler.com/the-classroom-project/" target="_blank" rel="noopener" data-i="K2">Learn more →</a>
+</div>
 </div>
 </section>
 
@@ -596,7 +621,7 @@ P0:"Con el BID · Sector público",P1:"Formando a quienes dirigen el Estado.",P2
 U3:"Más hallazgos del informe de la UNESCO",U4:"Puntaje perfecto en marco legal de IA en el Índice Latinoamericano de Inteligencia Artificial (ILIA 2025), gracias a la Ley de Fomento a la IA.",U5:"Máximo puntaje",U6:"El puntaje regional más alto en estrategia nacional, autoridad de coordinación y gobernanza de la IA.",U9:"De la población tiene acceso a internet.",V0:"Hasta 3.9%",V1:"Del PIB: el valor económico anual que la IA podría generar para El Salvador.",
 C1:"Técnicos de centros de datos",C6:"Dos nuevos programas CUBO.",C7:"IA física · Robótica",C2:"Un programa de técnicos de centros de datos, para formar a quienes construyen y operan la infraestructura que hace funcionar la inteligencia artificial.",C3:"Los estudiantes obtienen certificaciones internacionales en centros de datos a través de EPI, líder global en certificación y formación para centros de datos.",C4:"Energía",C8:"Enfriamiento",C9:"Cableado",W1:"Operación",C5:"Certificación EPI",
 U0:"UNESCO · Código abierto",U1:"Primer lugar en América Latina por la calidad de sus repositorios de código abierto.",U2:"La evaluación de preparación para la IA de la UNESCO sobre El Salvador, con datos del Índice Latinoamericano de Inteligencia Artificial (ILIA 2025), ubica al país en el primer lugar entre 19 naciones, con un promedio de 5.01 estrellas por repositorio. Es resultado directo de CUBO+ y CUBO_ai, donde los estudiantes deben contribuir a proyectos de código abierto.",D0:"Aceleradora de IA y robótica — San Salvador",D1:"Del talento a las empresas.",D2:"Deploy es la aceleradora tecnológica de ANIA para startups que construyen con inteligencia artificial y robótica. Completa el ecosistema: el talento formado en CUBO+ y CUBO_ai necesita empresas donde construir, y los fundadores necesitan capital y un lugar para crecer.",D3:"Startups en etapa temprana en la primera cohorte, salvadoreñas e internacionales",D4:"Socio fundador, que invierte en las startups seleccionadas",D5:"La primera firma de capital de riesgo de El Salvador, como socio independiente",D6:"Visitar Deploy",
-H1:"Más allá de la tecnología · The Classroom Project",H2:"Espacios que invitan a la <em>imaginación.</em>",H3:"No todo en una mentalidad de innovación es alta tecnología. The Classroom Project está convirtiendo 500 aulas de El Salvador en salas de estudio autónomo totalmente equipadas, donde los estudiantes descubren y desarrollan sus propios talentos, inspirados por la belleza y la excelencia.",H4:"“Queremos que El Salvador tenga las aulas más bonitas del mundo.”",H5:"Aulas que se convierten en salas de estudio autónomo, como parte del programa Dos escuelas por día.",H6:"Zona sin zapatos",H7:"Los estudiantes entran en calcetines: un ritmo más tranquilo, la sensación de estar en casa y lecciones de respeto y cuidado.",H8:"Una biblioteca propia",H9:"Una colección curada que cuidan los mismos estudiantes: clásicos, ciencia, filosofía, historia, fantasía y más.",K1:"Impulsado por la Oficina Nacional del Bitcoin y The Little HODLer.",K2:"Conocer más →",
+H1:"Más allá de la tecnología · The Classroom Project",H2:"Espacios que invitan a la <em>imaginación.</em>",H3:"No todo en una mentalidad de innovación es alta tecnología. The Classroom Project está convirtiendo 500 aulas de El Salvador en salas de estudio autónomo totalmente equipadas, donde los estudiantes descubren y desarrollan sus propios talentos, inspirados por la belleza y la excelencia.",H4:"“Queremos que El Salvador tenga las aulas más bonitas del mundo.”",H5:"Aulas que se convierten en salas de estudio autónomo, como parte del programa Dos escuelas por día.",H6:"Zona sin zapatos",H7:"Los estudiantes entran en calcetines: un ritmo más tranquilo, la sensación de estar en casa y lecciones de respeto y cuidado.",H8:"Una biblioteca propia",H9:"Una colección curada que cuidan los mismos estudiantes: clásicos, ciencia, filosofía, historia, fantasía y más.",K2:"Conocer más →",K3:"Antes",K4:"Después",K5:"Aula #1 · Centro Escolar Cantón El Molino",K6:"Impulsado por",
 q0:"CUBO+ · Camino al éxito",q1:"De la primera clase a la graduación.",q2:"Clases y talleres presenciales en la Oficina Nacional del Bitcoin en San Salvador, impartidos por constructores de la comunidad global de Bitcoin.",
 q3:"Agosto 2026",q4:"Fundamentos",q5:"Los orígenes de Bitcoin y la prueba de trabajo con Jake Scalan, criptografía asimétrica con Adam Gibson y cómo correr tu propio nodo con Scott Meehan.",
 q6:"21 – 29 de agosto",q7:"Talleres prácticos",q8:"Intensivos de dos días de Git y GitHub, y luego Python, para preparar a los estudiantes para el trabajo de código abierto en Bitcoin.",
