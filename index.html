@@ -126,23 +126,23 @@ h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
 /* coming soon: robotics + dc */
 .soon-progs{gap:24px!important}
 .soon-progs article.br-rob,.soon-progs article.br-dc{position:relative;overflow:hidden;padding:48px 44px 52px;border-top:0}
-.br-rob{background:#0C0A17;border:1px solid #22133F!important;font-family:"Geist",sans-serif}
-.br-rob::after{content:"";position:absolute;right:-340px;top:-340px;width:560px;height:560px;border-radius:50%;border:2px solid #8B6BFF;box-shadow:0 0 40px rgba(91,46,255,.55),inset 0 0 60px rgba(91,46,255,.35);pointer-events:none;opacity:.75}
+.br-rob{background:#0D0C06;border:1px solid #26220B!important;font-family:"Geist",sans-serif}
+.br-rob::after{content:"";position:absolute;right:-340px;top:-340px;width:560px;height:560px;border-radius:50%;border:2px solid #FFD60A;box-shadow:0 0 40px rgba(255,214,10,.45),inset 0 0 60px rgba(255,214,10,.25);pointer-events:none;opacity:.8}
 .br-rob>*{position:relative;z-index:1}
 @media(max-width:700px){.br-rob::after{right:-430px;top:-430px}.soon-progs article.br-rob,.soon-progs article.br-dc{padding:40px 24px 44px}}
-.rb-lab{font:500 11px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8B6BFF;margin:0 0 26px}
-.rb-wm{display:flex;align-items:center;gap:14px;color:#F1EDFF}
+.rb-lab{font:500 11px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#E0B800;margin:0 0 26px}
+.rb-wm{display:flex;align-items:center;gap:14px;color:#FFFBEA}
 .rb-wm span{font:700 clamp(46px,5vw,72px)/.9 "Tektur",sans-serif;letter-spacing:.01em}
-.ic-arm{width:clamp(46px,4.6vw,64px);height:auto;color:#F1EDFF}
-.rb-sub{font:400 clamp(26px,2.6vw,38px)/1 "Geist Mono",monospace;color:#C9B8FF;margin:8px 0 26px}
-.rb-tag{font:700 clamp(20px,1.8vw,26px)/1.2 "Tektur",sans-serif;color:#F1EDFF;margin:0 0 18px}.rb-tag span{color:#8B6BFF}
-.br-rob p.lead{color:#e4defa!important;font-family:"Geist",sans-serif}
-.br-rob p.bio{color:#a99fc9!important;font-family:"Geist",sans-serif}
+.ic-arm{width:clamp(46px,4.6vw,64px);height:auto;color:#FFFBEA}
+.rb-sub{font:400 clamp(26px,2.6vw,38px)/1 "Geist Mono",monospace;color:#FFEB85;margin:8px 0 26px}
+.rb-tag{font:700 clamp(20px,1.8vw,26px)/1.2 "Tektur",sans-serif;color:#FFFBEA;margin:0 0 18px}.rb-tag span{color:#FFEB85}
+.br-rob p.lead{color:#f3efd9!important;font-family:"Geist",sans-serif}
+.br-rob p.bio{color:#b1aa86!important;font-family:"Geist",sans-serif}
 .rb-tags{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.rb-tags li{font:500 11px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#C9B8FF;border:1px solid #3b2d6e;padding:9px 12px;border-radius:2px}
-.rb-tags li:first-child{background:#5B2EFF;border-color:#5B2EFF;color:#F1EDFF}
-.rb-btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;background:#F1EDFF;color:#0C0A17;font:500 12px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px}
-.rb-btn:hover{background:#fff}
+.rb-tags li{font:500 11px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#FFEB85;border:1px solid #4a4219;padding:9px 12px;border-radius:2px}
+.rb-tags li:first-child{background:#FFD60A;border-color:#FFD60A;color:#0D0C06}
+.rb-btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;background:#FFFBEA;color:#0D0C06;font:500 12px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.rb-btn:hover{background:#FFEB85}
 .br-dc{background:#0C2716;border:1px solid #145320!important;font-family:"Geist",sans-serif}
 .dc-sq{position:absolute;top:0;right:0;width:84px;height:84px;background:#145320}
 .dc-sq::before{content:"";position:absolute;left:-30px;top:0;width:30px;height:30px;background:#B6F54A}
@@ -526,7 +526,7 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <div class="wrap soon-progs">
 <article class="br-rob">
 <p class="rb-lab" data-i="C7">Physical AI · Robotics</p>
-<div class="rb-wm"><span>CUBO</span><svg class="ic-arm" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="52" width="28" height="6" rx="2"/><path d="M15 52V24"/><circle cx="15" cy="18" r="5.5"/><path d="M20.5 18H44"/><path d="M44 18v6M35 24h18M35 24v5M53 24v5"/></g><path d="M44 31l8 4.5-8 4.5-8-4.5z" fill="#8B6BFF"/><path d="M36 35.5l8 4.5v9l-8-4.5z" fill="#5B2EFF"/><path d="M52 35.5l-8 4.5v9l8-4.5z" fill="#3B1EB8"/></svg></div>
+<div class="rb-wm"><span>CUBO</span><svg class="ic-arm" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="52" width="28" height="6" rx="2"/><path d="M15 52V24"/><circle cx="15" cy="18" r="5.5"/><path d="M20.5 18H44"/><path d="M44 18v6M35 24h18M35 24v5M53 24v5"/></g><path d="M44 31l8 4.5-8 4.5-8-4.5z" fill="#FFEB85"/><path d="M36 35.5l8 4.5v9l-8-4.5z" fill="#FFD60A"/><path d="M52 35.5l-8 4.5v9l8-4.5z" fill="#E0B800"/></svg></div>
 <p class="rb-sub">_robotics</p>
 <p class="rb-tag">From first principles to <span>Physical AI.</span></p>
 <p class="lead" data-i="k7">A new CUBO program brings robotics to El Salvador's talent pipeline. Its curriculum is designed and taught by Dr. Manuel Cardona, a leading authority on robotics in El Salvador.</p>
