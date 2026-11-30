@@ -53,6 +53,19 @@ h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
 .globe canvas{position:absolute;inset:0;width:100%;height:100%}
 .orbit{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);text-align:center;font:400 10px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6d6d6d;white-space:nowrap}
 .corner{position:absolute;width:14px;height:14px;border-color:#333;border-style:solid}
+.links a{white-space:nowrap}
+@media(max-width:1200px){.links{display:none}}
+/* unesco, deploy, bio */
+.unesco{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center;margin-top:96px;padding-top:64px;border-top:1px solid var(--line)}
+.big1{margin:0;font:500 clamp(120px,15vw,210px)/.8 var(--disp);letter-spacing:-.06em;color:var(--orange)}
+.unesco h3{font:500 clamp(26px,2.6vw,36px)/1.15 var(--disp);letter-spacing:-.02em;margin:14px 0 18px;max-width:22em}
+.unesco p:not(.label):not(.big1){color:#a3a3a1;max-width:44em;margin:0}
+.soon p.bio{color:#8f8f8d;font-size:15px;max-width:40em;margin:-8px 0 28px}
+.light .facts{border-top-color:#d6d6d2}
+.light .facts span{color:#6b6b6b}
+.light .facts b{color:#111;font-size:clamp(26px,2.4vw,36px)}
+.light .solid{background:#111;color:#fff}
+@media(max-width:800px){.unesco{grid-template-columns:1fr;gap:16px}}
 /* public sector */
 .pub-lead{color:#a3a3a1!important}
 #public .chead p.muted{max-width:34em}
@@ -61,7 +74,6 @@ h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
 .pub-survey small{font-size:.45em;letter-spacing:0;margin-left:2px;color:#a3a3a1}
 .pub-survey b{color:var(--orange)}
 .pub-note{margin:24px 0 0;font-size:13px;color:#6d6d6b;max-width:52em}
-#soon{border-top:1px solid var(--line)}
 /* coming soon */
 .soon-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
 .soon p.lead{font-size:clamp(17px,1.4vw,19px);color:#bdbdbb;max-width:34em;margin:24px 0 28px}
@@ -180,7 +192,7 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <body>
 <nav class="nav" aria-label="Main">
 <a class="brand" href="#top"><img src="img/ania-logo-white.png" alt="ANIA" width="100" height="19"><span data-i="brand">INNOVATION</span></a>
-<div class="links"><a href="#programs" data-i="n1">Programs</a><a href="#model" data-i="n2">Model</a><a href="#results" data-i="n3">Results</a><a href="#cohort" data-i="n7">Pathway to success</a><a href="#public" data-i="n8">Public sector</a><a href="#impact" data-i="n4">Impact</a><a href="#replicate" data-i="n5">Replicate</a></div>
+<div class="links"><a href="#programs" data-i="n1">Programs</a><a href="#model" data-i="n2">Model</a><a href="#results" data-i="n3">Results</a><a href="#cohort" data-i="n7">Pathway to success</a><a href="#public" data-i="n8">Public sector</a><a href="#deploy">Deploy</a><a href="#impact" data-i="n4">Impact</a><a href="#replicate" data-i="n5">Replicate</a></div>
 <div class="lang" role="group" aria-label="Language"><button type="button" id="l-es" aria-pressed="false">ES</button>/<button type="button" id="l-en" aria-pressed="true">EN</button></div>
 <a class="btn solid" href="#contact" data-i="n6">Contact</a>
 </nav>
@@ -261,6 +273,14 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <p class="note" data-i="r7">Pilot schools had infrastructure and connectivity in place, and the OECD and World Bank credit the devices and the new teaching approach together. A comparable national measure comes with PISA 2029.</p>
 </div>
 </div>
+<div class="wrap unesco">
+<p class="big1" aria-hidden="true">#1</p>
+<div>
+<p class="label" data-i="U0">UNESCO · Open source</p>
+<h3 data-i="U1">First in Latin America for the quality of open source repositories.</h3>
+<p data-i="U2">UNESCO's AI readiness assessment of El Salvador, drawing on the Latin American AI Index (ILIA 2025), ranks the country first among 19 nations, with an average of 5.01 stars per repository. It is a direct result of CUBO+ and CUBO_ai, where students are required to contribute to open source projects.</p>
+</div>
+</div>
 </section>
 
 <section class="band" style="padding-top:0">
@@ -326,12 +346,25 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 </div>
 </section>
 
+<section class="band light" id="deploy">
+<div class="wrap">
+<div class="chead"><div><p class="label" data-i="D0">Deploy · Accelerator</p><h2 data-i="D1">From talent to companies.</h2></div><p class="muted" data-i="D2">Deploy is ANIA's technology accelerator for startups building with artificial intelligence and robotics. It completes the ecosystem: the talent trained in CUBO+ and CUBO_ai needs companies to build, and founders need capital and a place to grow.</p></div>
+<div class="facts">
+<div><b>8–12</b><span data-i="D3">Early-stage startups in the first cohort, Salvadoran and international</span></div>
+<div><b>Savior Ventures</b><span data-i="D4">Founding partner, investing in the startups selected</span></div>
+<div><b>Innogen Capital</b><span data-i="D5">El Salvador's first venture capital firm, as independent partner</span></div>
+</div>
+<div class="ctas" style="margin-top:40px"><a class="btn solid" href="https://deploy.ania.gob.sv" target="_blank" rel="noopener" data-i="D6">Visit Deploy →</a></div>
+</div>
+</section>
+
 <section class="band soon" id="soon">
 <div class="wrap soon-grid">
 <div>
 <p class="label" data-i="k6">Coming soon · 2027</p>
 <h2>CUBO_robotics</h2>
-<p class="lead" data-i="k7">The next CUBO program brings robotics to El Salvador's talent pipeline. Its curriculum is designed and taught by Dr. Manuel Cardona.</p>
+<p class="lead" data-i="k7">The next CUBO program brings robotics to El Salvador's talent pipeline. Its curriculum is designed and taught by Dr. Manuel Cardona, a leading authority on robotics in El Salvador.</p>
+<p class="bio" data-i="M1">Dr. Cardona is the country's first PhD in Automation and Robotics, from the Polytechnic University of Madrid. He founded SARA Robotics and co-founded STEAM Robotics Academy, served as Vice-Rector of Science and Technology at Universidad Don Bosco, and is a strategic advisor to ANIA.</p>
 <ul class="chips"><li data-i="k8">Fundamentals</li><li data-i="k9">Legal frameworks</li><li data-i="l1">Safety</li><li data-i="l2">Technical build</li><li data-i="l3">Certification levels I · II · III</li></ul>
 <div class="ctas"><a class="btn solid" href="https://mcardona.com/cuborobotics.html" target="_blank" rel="noopener" data-i="l4">View the curriculum →</a></div>
 </div>
@@ -402,8 +435,9 @@ c0:"Programas en acción",cc:"Lo que estamos construyendo.",ag:"Agencia Nacional
 i0:"Impacto social",i1:"Lo que cambia en las comunidades.",i2:"Equidad territorial",i3:"El mismo tutor personalizado en una escuela rural de Morazán y en una de la capital.",i4:"Paridad de género",i5:"Niñas y niños usan la computadora para aprender en la misma medida.",i6:"Docentes rurales",i7:"Muchos docentes formados en 2026 trabajaron por primera vez con robótica e IA.",i8:"Soluciones locales",i9:"Filtración de agua, agricultura inteligente y salud mental móvil, diseñadas por estudiantes.",j1:"Comunidades CUBO",j2:"Becas en los centros comunitarios CUBO, incluso en barrios antes afectados por la violencia.",j3:"Habilidades que el mundo puede verificar",j4:"Los certificados anclados en Bitcoin permiten a los graduados demostrar lo que saben a empleadores de cualquier parte, desde El Salvador.",
 x0:"Claves para replicar",x1:"Seis condiciones que lo hacen posible.",x2:"Gobernanza",x3:"Una agencia a cargo",x4:"Una institución diseña, negocia y coordina antes de implementar.",x5:"Infraestructura",x6:"Primero la base instalada",x7:"Equipos, conectividad y aula digital antes que el software.",x8:"Docencia",x9:"El docente al centro",y1:"Formación con acompañamiento local. La IA apoya al docente; no lo reemplaza.",y2:"Alianzas",y3:"Codesarrollo",y4:"Los socios aportan la tecnología; el país define el currículo, los datos y las reglas.",y5:"Evidencia",y6:"Medir desde el inicio",y7:"Escuelas de comparación y metas de aprendizaje, no solo de cobertura.",y8:"Talento",y9:"Una ruta de talento",z1:"Los estudiantes destacados del aula se conectan con becas y carreras.",
 e0:"CUBO_ai · Camino al éxito",e1:"IA aplicada, del clúster al hackathon.",e2:"Clases en ANIA con práctica en un clúster DGX Spark, un AI Challenge de tres semanas y bootcamps con socios de la industria.",e3:"19 ago – 17 sep",e4:"Fundamentos",e5:"Clases en el clúster DGX Spark con Marc Seal, ética y responsabilidad, los datos como sistema, ingeniería de prompts con Moisés Iglesias y cómo funcionan los LLM con Scott Meehan.",e6:"25 sep – 4 oct",e7:"Talleres y aprendizaje automático",e8:"Git y GitHub, luego Python, seguidos de aprendizaje automático desde primeros principios.",e9:"1 – 25 oct",g1:"Tres semanas para construir una solución de IA a un problema real, con un Demo Day al cierre.",g2:"8 – 22 oct",g3:"Bootcamps con la industria",g4:"Redes neuronales y visión por computadora con el Dr. Lovo, un taller de Fluso, BoxLang AI y hackathon con Ortus Solutions, el OpenClaw Bootcamp y talleres en SARA Robotics con el Dr. Cardona.",g5:"29 oct – 22 nov",g6:"Claude Bootcamp y hackathons",g7:"Una charla de vibecoding, el Claude Bootcamp y dos hackathons: “The Game Studio” y “AI in Action”.",g8:"24 – 29 de enero de 2027",g9:"CUBO_ai Bootcamp",h5:"Tareas y agentes: una semana intensiva para convertir lo aprendido en agentes de IA funcionales.",h6:"Certificados anclados en Bitcoin mediante SimpleProof, verificables por cualquiera.",
-k6:"Próximamente · 2027",k7:"El próximo programa CUBO lleva la robótica a la cantera de talento de El Salvador. Su currículo lo diseña e imparte el Dr. Manuel Cardona.",k8:"Fundamentos",k9:"Marco legal",l1:"Seguridad",l2:"Desarrollo técnico",l3:"Niveles de certificación I · II · III",l4:"Ver el currículo →",
+k6:"Próximamente · 2027",k7:"El próximo programa CUBO lleva la robótica a la cantera de talento de El Salvador. Su currículo lo diseña e imparte el Dr. Manuel Cardona, referente de la robótica en El Salvador.",M1:"El Dr. Cardona es el primer doctor en Automática y Robótica del país, por la Universidad Politécnica de Madrid. Fundó SARA Robotics y cofundó STEAM Robotics Academy, fue vicerrector de Ciencia y Tecnología de la Universidad Don Bosco y es asesor estratégico de ANIA.",k8:"Fundamentos",k9:"Marco legal",l1:"Seguridad",l2:"Desarrollo técnico",l3:"Niveles de certificación I · II · III",l4:"Ver el currículo →",
 P0:"Con el BID · Sector público",P1:"Formando a quienes dirigen el Estado.",P2:"Junto al Banco Interamericano de Desarrollo, ANIA llevó a la administración pública salvadoreña un taller ejecutivo sobre liderazgo y adopción responsable de la IA, como parte del esfuerzo regional del BID para acelerar la adopción de IA en América Latina y el Caribe, y en el marco del mandato de ANIA de optimizar los servicios públicos mediante el uso responsable de la inteligencia artificial.",P3:"Sesión 1 · Ministros y titulares",P4:"IA para decisiones estratégicas",P5:"Qué es y qué no es la IA, tendencias en los gobiernos del mundo, riesgos institucionales y liderazgo político de la IA, con un conversatorio de alto nivel sobre cómo acelerar la transformación digital del Estado.",P6:"Sesión 2 · Directores y equipos técnicos",P7:"Aplicaciones, gobernanza y adquisición",P8:"La IA en la gestión pública, ética y transparencia, la infraestructura necesaria, cómo adquirir soluciones de IA y un ejercicio guiado para identificar oportunidades en cada institución.",P9:"Sesión 3 · Directores y equipos técnicos",Q1:"Diseño e implementación responsable",Q2:"Diseño centrado en las personas, calidad de datos, equidad algorítmica y supervisión humana, escalamiento de proyectos públicos de IA y un taller práctico sobre el uso responsable de modelos de lenguaje.",Q4:"Jornadas en la Escuela Metropolitana de OPAMSS",Q5:"Sesiones para tres niveles de dirección",Q6:"Instituciones públicas participantes",Q7:"Uniandes",Q8:"Impartido por Juan David Gutiérrez y Paula Méndez",Q9:"Lo que nos dijeron los servidores públicos",R1:"ha usado chatbots de IA en su trabajo",R2:"los usa a diario",R3:"de quienes la usan, investiga temas con ella",R4:"impacto positivo esperado de la IA en la sociedad",R5:"Sondeo a 33 servidores públicos salvadoreños de Juan David Gutiérrez, Universidad de los Andes.",
+U0:"UNESCO · Código abierto",U1:"Primer lugar en América Latina por la calidad de sus repositorios de código abierto.",U2:"La evaluación de preparación para la IA de la UNESCO sobre El Salvador, con datos del Índice Latinoamericano de Inteligencia Artificial (ILIA 2025), ubica al país en el primer lugar entre 19 naciones, con un promedio de 5.01 estrellas por repositorio. Es resultado directo de CUBO+ y CUBO_ai, donde los estudiantes deben contribuir a proyectos de código abierto.",D0:"Deploy · Aceleradora",D1:"Del talento a las empresas.",D2:"Deploy es la aceleradora tecnológica de ANIA para startups que construyen con inteligencia artificial y robótica. Completa el ecosistema: el talento formado en CUBO+ y CUBO_ai necesita empresas donde construir, y los fundadores necesitan capital y un lugar para crecer.",D3:"Startups en etapa temprana en la primera cohorte, salvadoreñas e internacionales",D4:"Socio fundador, que invierte en las startups seleccionadas",D5:"La primera firma de capital de riesgo de El Salvador, como socio independiente",D6:"Visitar Deploy →",
 q0:"CUBO+ · Camino al éxito",q1:"De la primera clase a la graduación.",q2:"Clases y talleres presenciales en la Oficina Nacional del Bitcoin en San Salvador, impartidos por constructores de la comunidad global de Bitcoin.",
 q3:"Agosto 2026",q4:"Fundamentos",q5:"Los orígenes de Bitcoin y la prueba de trabajo con Jake Scalan, criptografía asimétrica con Adam Gibson y cómo correr tu propio nodo con Scott Meehan.",
 q6:"21 – 29 de agosto",q7:"Talleres prácticos",q8:"Intensivos de dos días de Git y GitHub, y luego Python, para preparar a los estudiantes para el trabajo de código abierto en Bitcoin.",
