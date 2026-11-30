@@ -55,6 +55,28 @@ h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
 .corner{position:absolute;width:14px;height:14px;border-color:#333;border-style:solid}
 .links a{white-space:nowrap}
 @media(max-width:1200px){.links{display:none}}
+/* deploy theme */
+.dp{position:relative;overflow:hidden;background:#0b1a18;color:#e6ece6;padding:140px 0 120px}
+#dpc{position:absolute;inset:0;width:100%;height:100%}
+.dp::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0b1a18 0%,rgba(11,26,24,.92) 30%,rgba(11,26,24,.6) 64%,rgba(11,26,24,0) 82%),linear-gradient(0deg,rgba(120,220,140,.28) 0%,rgba(11,26,24,0) 22%)}
+.dp-grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dp-in{position:relative;z-index:3}
+.dp-label{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#c5de6e;margin:0 0 28px}
+.dp-word{margin:0 0 18px;font:500 clamp(30px,3vw,40px)/1 var(--disp);letter-spacing:-.02em;color:#dfe7df;display:flex;align-items:center;gap:.18em}
+.dp-word sup{font-size:.32em;margin:-1.1em .1em 0 -.05em;opacity:.8}
+.dp-h{font:500 clamp(48px,6.4vw,96px)/.98 var(--disp);letter-spacing:-.04em;margin:0;max-width:9.5em;background:linear-gradient(90deg,#dfe7df 0%,#dfe7df 22%,#c5de6e 38%,#5fcf8f 54%,#9fd8c0 68%,#dfe7df 84%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:dpsh 9s ease-in-out infinite alternate}
+@keyframes dpsh{to{background-position:100% 0}}
+.dp-lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:#c9d3cc;max-width:32em;margin:32px 0 0}
+.dp-row{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:72px}
+.dp-facts{margin-top:0;flex:1;max-width:820px;border-top-color:rgba(197,222,110,.25)!important}
+#deploy .dp-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+#deploy .dp-facts b{color:#e6ece6;font-size:clamp(22px,2vw,30px);white-space:normal;line-height:1.1}
+.dp-facts span{color:#9fb5ab}
+.dp-btn{flex:none;display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 30px;border-radius:999px;background:#c5de6e;color:#0d1f1c;font:600 17px "Work Sans",sans-serif;text-decoration:none;transition:transform .2s,background .2s}
+.dp-btn:hover{transform:translateY(-1px);background:#d3ea7f}
+.dp-btn:focus-visible{outline:2px solid #c5de6e;outline-offset:4px}
+@media(max-width:900px){#deploy .dp-facts{grid-template-columns:1fr}.dp-row{flex-direction:column;align-items:flex-start}.dp::before{background:linear-gradient(90deg,rgba(11,26,24,.94),rgba(11,26,24,.7)),linear-gradient(0deg,rgba(120,220,140,.28) 0%,rgba(11,26,24,0) 22%)}}
+@media(prefers-reduced-motion:reduce){.dp-h{animation:none}}
 /* unesco, deploy, bio */
 .unesco{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center;margin-top:96px;padding-top:64px;border-top:1px solid var(--line)}
 .big1{margin:0;font:500 clamp(120px,15vw,210px)/.8 var(--disp);letter-spacing:-.06em;color:var(--orange)}
@@ -346,15 +368,21 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 </div>
 </section>
 
-<section class="band light" id="deploy">
-<div class="wrap">
-<div class="chead"><div><p class="label" data-i="D0">Deploy · Accelerator</p><h2 data-i="D1">From talent to companies.</h2></div><p class="muted" data-i="D2">Deploy is ANIA's technology accelerator for startups building with artificial intelligence and robotics. It completes the ecosystem: the talent trained in CUBO+ and CUBO_ai needs companies to build, and founders need capital and a place to grow.</p></div>
-<div class="facts">
+<section class="band dp" id="deploy">
+<canvas id="dpc" aria-hidden="true"></canvas><div class="dp-grain" aria-hidden="true"></div>
+<div class="wrap dp-in">
+<p class="dp-label" data-i="D0">AI &amp; Robotics Accelerator — San Salvador</p>
+<p class="dp-word" aria-hidden="true">deploy<sup>®</sup><svg viewBox="0 0 30 36" width="0.62em" height="0.74em"><rect x="0" y="3" width="5" height="30" rx="1.5" fill="currentColor"/><path d="M12 4 L27 18 L12 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></p>
+<h2 class="dp-h" data-i="D1">From talent to companies.</h2>
+<p class="dp-lead" data-i="D2">Deploy is ANIA's technology accelerator for startups building with artificial intelligence and robotics. It completes the ecosystem: the talent trained in CUBO+ and CUBO_ai needs companies to build, and founders need capital and a place to grow.</p>
+<div class="dp-row">
+<div class="facts dp-facts">
 <div><b>8–12</b><span data-i="D3">Early-stage startups in the first cohort, Salvadoran and international</span></div>
 <div><b>Savior Ventures</b><span data-i="D4">Founding partner, investing in the startups selected</span></div>
 <div><b>Innogen Capital</b><span data-i="D5">El Salvador's first venture capital firm, as independent partner</span></div>
 </div>
-<div class="ctas" style="margin-top:40px"><a class="btn solid" href="https://deploy.ania.gob.sv" target="_blank" rel="noopener" data-i="D6">Visit Deploy →</a></div>
+<a class="dp-btn" href="https://deploy.ania.gob.sv" target="_blank" rel="noopener"><span data-i="D6">Visit Deploy</span><svg viewBox="0 0 30 36" width="16" height="19" aria-hidden="true"><rect x="0" y="3" width="5" height="30" rx="1.5" fill="currentColor"/><path d="M12 4 L27 18 L12 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
+</div>
 </div>
 </section>
 
@@ -437,7 +465,7 @@ x0:"Claves para replicar",x1:"Seis condiciones que lo hacen posible.",x2:"Gobern
 e0:"CUBO_ai · Camino al éxito",e1:"IA aplicada, del clúster al hackathon.",e2:"Clases en ANIA con práctica en un clúster DGX Spark, un AI Challenge de tres semanas y bootcamps con socios de la industria.",e3:"19 ago – 17 sep",e4:"Fundamentos",e5:"Clases en el clúster DGX Spark con Marc Seal, ética y responsabilidad, los datos como sistema, ingeniería de prompts con Moisés Iglesias y cómo funcionan los LLM con Scott Meehan.",e6:"25 sep – 4 oct",e7:"Talleres y aprendizaje automático",e8:"Git y GitHub, luego Python, seguidos de aprendizaje automático desde primeros principios.",e9:"1 – 25 oct",g1:"Tres semanas para construir una solución de IA a un problema real, con un Demo Day al cierre.",g2:"8 – 22 oct",g3:"Bootcamps con la industria",g4:"Redes neuronales y visión por computadora con el Dr. Lovo, un taller de Fluso, BoxLang AI y hackathon con Ortus Solutions, el OpenClaw Bootcamp y talleres en SARA Robotics con el Dr. Cardona.",g5:"29 oct – 22 nov",g6:"Claude Bootcamp y hackathons",g7:"Una charla de vibecoding, el Claude Bootcamp y dos hackathons: “The Game Studio” y “AI in Action”.",g8:"24 – 29 de enero de 2027",g9:"CUBO_ai Bootcamp",h5:"Tareas y agentes: una semana intensiva para convertir lo aprendido en agentes de IA funcionales.",h6:"Certificados anclados en Bitcoin mediante SimpleProof, verificables por cualquiera.",
 k6:"Próximamente · 2027",k7:"El próximo programa CUBO lleva la robótica a la cantera de talento de El Salvador. Su currículo lo diseña e imparte el Dr. Manuel Cardona, referente de la robótica en El Salvador.",M1:"El Dr. Cardona es el primer doctor en Automática y Robótica del país, por la Universidad Politécnica de Madrid. Fundó SARA Robotics y cofundó STEAM Robotics Academy, fue vicerrector de Ciencia y Tecnología de la Universidad Don Bosco y es asesor estratégico de ANIA.",k8:"Fundamentos",k9:"Marco legal",l1:"Seguridad",l2:"Desarrollo técnico",l3:"Niveles de certificación I · II · III",l4:"Ver el currículo →",
 P0:"Con el BID · Sector público",P1:"Formando a quienes dirigen el Estado.",P2:"Junto al Banco Interamericano de Desarrollo, ANIA llevó a la administración pública salvadoreña un taller ejecutivo sobre liderazgo y adopción responsable de la IA, como parte del esfuerzo regional del BID para acelerar la adopción de IA en América Latina y el Caribe, y en el marco del mandato de ANIA de optimizar los servicios públicos mediante el uso responsable de la inteligencia artificial.",P3:"Sesión 1 · Ministros y titulares",P4:"IA para decisiones estratégicas",P5:"Qué es y qué no es la IA, tendencias en los gobiernos del mundo, riesgos institucionales y liderazgo político de la IA, con un conversatorio de alto nivel sobre cómo acelerar la transformación digital del Estado.",P6:"Sesión 2 · Directores y equipos técnicos",P7:"Aplicaciones, gobernanza y adquisición",P8:"La IA en la gestión pública, ética y transparencia, la infraestructura necesaria, cómo adquirir soluciones de IA y un ejercicio guiado para identificar oportunidades en cada institución.",P9:"Sesión 3 · Directores y equipos técnicos",Q1:"Diseño e implementación responsable",Q2:"Diseño centrado en las personas, calidad de datos, equidad algorítmica y supervisión humana, escalamiento de proyectos públicos de IA y un taller práctico sobre el uso responsable de modelos de lenguaje.",Q4:"Jornadas en la Escuela Metropolitana de OPAMSS",Q5:"Sesiones para tres niveles de dirección",Q6:"Instituciones públicas participantes",Q7:"Uniandes",Q8:"Impartido por Juan David Gutiérrez y Paula Méndez",Q9:"Lo que nos dijeron los servidores públicos",R1:"ha usado chatbots de IA en su trabajo",R2:"los usa a diario",R3:"de quienes la usan, investiga temas con ella",R4:"impacto positivo esperado de la IA en la sociedad",R5:"Sondeo a 33 servidores públicos salvadoreños de Juan David Gutiérrez, Universidad de los Andes.",
-U0:"UNESCO · Código abierto",U1:"Primer lugar en América Latina por la calidad de sus repositorios de código abierto.",U2:"La evaluación de preparación para la IA de la UNESCO sobre El Salvador, con datos del Índice Latinoamericano de Inteligencia Artificial (ILIA 2025), ubica al país en el primer lugar entre 19 naciones, con un promedio de 5.01 estrellas por repositorio. Es resultado directo de CUBO+ y CUBO_ai, donde los estudiantes deben contribuir a proyectos de código abierto.",D0:"Deploy · Aceleradora",D1:"Del talento a las empresas.",D2:"Deploy es la aceleradora tecnológica de ANIA para startups que construyen con inteligencia artificial y robótica. Completa el ecosistema: el talento formado en CUBO+ y CUBO_ai necesita empresas donde construir, y los fundadores necesitan capital y un lugar para crecer.",D3:"Startups en etapa temprana en la primera cohorte, salvadoreñas e internacionales",D4:"Socio fundador, que invierte en las startups seleccionadas",D5:"La primera firma de capital de riesgo de El Salvador, como socio independiente",D6:"Visitar Deploy →",
+U0:"UNESCO · Código abierto",U1:"Primer lugar en América Latina por la calidad de sus repositorios de código abierto.",U2:"La evaluación de preparación para la IA de la UNESCO sobre El Salvador, con datos del Índice Latinoamericano de Inteligencia Artificial (ILIA 2025), ubica al país en el primer lugar entre 19 naciones, con un promedio de 5.01 estrellas por repositorio. Es resultado directo de CUBO+ y CUBO_ai, donde los estudiantes deben contribuir a proyectos de código abierto.",D0:"Aceleradora de IA y robótica — San Salvador",D1:"Del talento a las empresas.",D2:"Deploy es la aceleradora tecnológica de ANIA para startups que construyen con inteligencia artificial y robótica. Completa el ecosistema: el talento formado en CUBO+ y CUBO_ai necesita empresas donde construir, y los fundadores necesitan capital y un lugar para crecer.",D3:"Startups en etapa temprana en la primera cohorte, salvadoreñas e internacionales",D4:"Socio fundador, que invierte en las startups seleccionadas",D5:"La primera firma de capital de riesgo de El Salvador, como socio independiente",D6:"Visitar Deploy",
 q0:"CUBO+ · Camino al éxito",q1:"De la primera clase a la graduación.",q2:"Clases y talleres presenciales en la Oficina Nacional del Bitcoin en San Salvador, impartidos por constructores de la comunidad global de Bitcoin.",
 q3:"Agosto 2026",q4:"Fundamentos",q5:"Los orígenes de Bitcoin y la prueba de trabajo con Jake Scalan, criptografía asimétrica con Adam Gibson y cómo correr tu propio nodo con Scott Meehan.",
 q6:"21 – 29 de agosto",q7:"Talleres prácticos",q8:"Intensivos de dos días de Git y GitHub, y luego Python, para preparar a los estudiantes para el trabajo de código abierto en Bitcoin.",
@@ -513,6 +541,20 @@ const hframe=()=>{const d=Math.min(devicePixelRatio||1,2),W=Math.round(hc.client
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!hOn){hOn=true;hframe();}else if(!v){hOn=false;cancelAnimationFrame(hraf);}}).observe(hc);
 hframe();
 
+
+/* deploy: glowing vertical light bands */
+(()=>{const c=document.getElementById('dpc');if(!c)return;const x=c.getContext('2d');let on=false,raf=0;const t0=performance.now();
+ let sd=11;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+ const B=Array.from({length:46},()=>{const p=r();return{p:.38+Math.pow(p,.8)*.66,w:.003+r()*r()*.03,h:r()<.12?195:r()<.5?128+r()*18:96+r()*20,l:52+r()*22,a:.18+r()*.55,s:.2+r()*.7,ph:r()*6.28,d:(r()-.5)*.012};});
+ const fr=()=>{const d=Math.min(devicePixelRatio||1,2),W=Math.round(c.clientWidth*d),H=Math.round(c.clientHeight*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H;}
+  const t=reduce?2:(performance.now()-t0)/1000;x.fillStyle='#0b1a18';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  for(const b of B){const cx=(b.p+b.d*Math.sin(t*b.s*.6+b.ph))*W,bw=Math.max(2,b.w*W),al=b.a*(.55+.45*Math.sin(t*b.s+b.ph));
+   const g=x.createLinearGradient(cx-bw*2,0,cx+bw*2,0),col=`hsla(${b.h},70%,${b.l}%,`;
+   g.addColorStop(0,col+'0)');g.addColorStop(.35,col+(al*.5).toFixed(3)+')');g.addColorStop(.5,col+al.toFixed(3)+')');g.addColorStop(.65,col+(al*.5).toFixed(3)+')');g.addColorStop(1,col+'0)');
+   x.fillStyle=g;x.fillRect(cx-bw*2,0,bw*4,H);}
+  x.globalCompositeOperation='source-over';const v=x.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(11,26,24,.55)');v.addColorStop(.35,'rgba(11,26,24,0)');x.fillStyle=v;x.fillRect(0,0,W,H);
+  if(on&&!reduce)raf=requestAnimationFrame(fr);};
+ new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;fr();}else if(!v){on=false;cancelAnimationFrame(raf);}}).observe(c);fr();})();
 /* programs: particles that take a new form for each program */
 const mc=document.getElementById('morph'),mx=mc.getContext('2d'),cap=document.getElementById('mcap');
 const NP=1500;let ms=3;const mr=()=>(ms=ms*16807%2147483647)/2147483647;
