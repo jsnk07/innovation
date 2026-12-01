@@ -186,6 +186,26 @@ h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
 .light .facts b{color:#111;font-size:clamp(26px,2.4vw,36px)}
 .light .solid{background:#111;color:#fff}
 @media(max-width:800px){.unesco{grid-template-columns:1fr;gap:16px}}
+/* how to apply + cardona */
+.dotlab::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:12px;vertical-align:1px}
+.ap-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.ap-lead{font-size:clamp(17px,1.4vw,20px);color:#a3a3a1;margin:20px 0 0;max-width:28em}
+.ap-card{border:1.5px solid var(--orange);border-radius:24px;background:#141414;padding:40px 40px 44px}
+.ap-tag{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin:0 0 18px}
+.ap-card h3{font-size:clamp(40px,4vw,56px);line-height:1;margin:0 0 20px;color:#f4f4f2}
+.ap-card>p:not(.ap-tag){color:#a3a3a1;font-size:16px;line-height:1.7;margin:0 0 30px;max-width:30em}
+.ap-btns{display:flex;flex-wrap:wrap;gap:12px}
+.ap-btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:999px;border:1px solid #3a3a3a;background:linear-gradient(#2a2a2a,#1c1c1c);color:#f4f4f2;text-decoration:none;font-size:16px;transition:border-color .2s,transform .2s}
+.ap-btn.ghost{background:transparent}
+.ap-btn:hover{border-color:var(--orange);transform:translateY(-1px)}
+.ap-btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+#cardona{border-top:1px solid var(--line)}
+.cd-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.cd-photo{margin:0;position:relative}
+.cd-photo img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 42%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 70% at 50% 42%,#000 62%,transparent 100%)}
+#cardona h2{margin:0 0 28px}
+.cd-p{color:#a3a3a1;font-size:clamp(16px,1.3vw,18px);line-height:1.75;margin:0 0 20px;max-width:36em}
+@media(max-width:900px){.ap-grid,.cd-grid{grid-template-columns:1fr;gap:36px}.ap-card{padding:32px 24px 36px}}
 /* public sector */
 .pub-lead{color:#a3a3a1!important}
 #public .chead p.muted{max-width:34em}
@@ -450,6 +470,22 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 </div>
 </section>
 
+<section class="band dark" id="apply">
+<div class="wrap ap-grid">
+<div>
+<p class="label dotlab" data-i="Y1">How to apply</p>
+<h2 data-i="Y2">Take the next step.</h2>
+<p class="ap-lead" data-i="Y3">Explore CUBO+ and complete the form to apply.</p>
+</div>
+<article class="ap-card">
+<p class="ap-tag" data-i="Y4">Bitcoin talent</p>
+<h3 class="wm-cplus">CUBO<b>+</b></h3>
+<p data-i="Y5">For developers and business students. Complete the application form; the program’s website explains the selection process.</p>
+<div class="ap-btns"><a class="ap-btn" href="https://cuboplus.academy" target="_blank" rel="noopener"><span data-i="Y6">Apply to CUBO+</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ap-btn ghost" href="https://cuboplus.academy" target="_blank" rel="noopener"><span data-i="Y7">Explore CUBO+</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</article>
+</div>
+</section>
+
 <section class="band dark" id="public">
 <div class="wrap">
 <div class="chead"><div><p class="label" data-i="P0">With the IDB · Public sector</p><h2 data-i="P1">Training the leaders who run the State.</h2></div><p class="muted pub-lead" data-i="P2">With the Inter-American Development Bank, ANIA brought an executive workshop on leadership and responsible AI adoption to El Salvador's public administration, as part of the IDB's regional effort to accelerate AI adoption in Latin America and the Caribbean, and in line with ANIA's mandate to improve public services through the responsible use of artificial intelligence.</p></div>
@@ -521,6 +557,18 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <ul class="dc-pills"><li><b>01</b><span data-i="C4">Power</span></li><li><b>02</b><span data-i="C8">Cooling</span></li><li><b>03</b><span data-i="C9">Cabling</span></li><li><b>04</b><span data-i="W1">Operations</span></li></ul>
 <p class="dc-cert" data-i="C5">EPI certification</p>
 </article>
+</div>
+</section>
+
+<section class="band dark" id="cardona">
+<div class="wrap cd-grid">
+<figure class="cd-photo"><img src="img/cardona.jpg" alt="Dr. Manuel Cardona" loading="lazy"></figure>
+<div>
+<p class="label dotlab">Dr. Manuel Cardona</p>
+<h2 data-i="Z1">CUBO Robotics will be led by a pioneer in Salvadoran robotics</h2>
+<p class="cd-p" data-i="Z2">Dr. Manuel Cardona will lead CUBO Robotics. He was the first Salvadoran to earn a PhD in Automation and Robotics, graduating cum laude from Universidad Politécnica de Madrid. He went on to found SARA Robotics, co-found STEAM Robotics Academy, and publish more than 180 Scopus-indexed research papers. Today, he serves as a Strategic Advisor to ANIA.</p>
+<p class="cd-p" data-i="Z3">He brings more than 20 years of experience researching, building, and teaching robotics. At CUBO Robotics, El Salvador’s next generation of engineers will learn directly from one of the country’s best.</p>
+</div>
 </div>
 </section>
 
@@ -619,6 +667,7 @@ k6:"Próximamente · 2027",k7:"Un nuevo programa CUBO lleva la robótica a la ca
 P0:"Con el BID · Sector público",P1:"Formando a quienes dirigen el Estado.",P2:"Junto al Banco Interamericano de Desarrollo, ANIA llevó a la administración pública salvadoreña un taller ejecutivo sobre liderazgo y adopción responsable de la IA, como parte del esfuerzo regional del BID para acelerar la adopción de IA en América Latina y el Caribe, y en el marco del mandato de ANIA de optimizar los servicios públicos mediante el uso responsable de la inteligencia artificial.",P3:"Sesión 1 · Ministros y titulares",P4:"IA para decisiones estratégicas",P5:"Qué es y qué no es la IA, tendencias en los gobiernos del mundo, riesgos institucionales y liderazgo político de la IA, con un conversatorio de alto nivel sobre cómo acelerar la transformación digital del Estado.",P6:"Sesión 2 · Directores y equipos técnicos",P7:"Aplicaciones, gobernanza y adquisición",P8:"La IA en la gestión pública, ética y transparencia, la infraestructura necesaria, cómo adquirir soluciones de IA y un ejercicio guiado para identificar oportunidades en cada institución.",P9:"Sesión 3 · Directores y equipos técnicos",Q1:"Diseño e implementación responsable",Q2:"Diseño centrado en las personas, calidad de datos, equidad algorítmica y supervisión humana, escalamiento de proyectos públicos de IA y un taller práctico sobre el uso responsable de modelos de lenguaje.",Q4:"Jornadas en la Escuela Metropolitana de OPAMSS",Q5:"Sesiones para tres niveles de dirección",Q6:"Instituciones públicas participantes",Q7:"Uniandes",Q8:"Impartido por Juan David Gutiérrez y Paula Méndez",Q9:"Lo que nos dijeron los servidores públicos",R1:"ha usado chatbots de IA en su trabajo",R2:"los usa a diario",R3:"de quienes la usan, investiga temas con ella",R4:"impacto positivo esperado de la IA en la sociedad",R5:"Sondeo a 33 servidores públicos salvadoreños de Juan David Gutiérrez, Universidad de los Andes.",
 U3:"Más hallazgos del informe de la UNESCO",U4:"Puntaje perfecto en marco legal de IA en el Índice Latinoamericano de Inteligencia Artificial (ILIA 2025), gracias a la Ley de Fomento a la IA.",U5:"Máximo puntaje",U6:"El puntaje regional más alto en estrategia nacional, autoridad de coordinación y gobernanza de la IA.",U9:"De la población tiene acceso a internet.",V0:"Hasta 3.9%",V1:"Del PIB: el valor económico anual que la IA podría generar para El Salvador.",
 C1:"Técnicos de centros de datos",C6:"Dos nuevos programas CUBO.",C7:"IA física · Robótica",C2:"Un programa de técnicos de centros de datos gestionado por ANIA, para formar a quienes construyen y operan la infraestructura que hace funcionar la inteligencia artificial.",C3:"Los estudiantes obtienen certificaciones internacionales en centros de datos a través de EPI, líder global en certificación y formación para centros de datos.",C4:"Energía",C8:"Enfriamiento",C9:"Cableado",W1:"Operación",C5:"Certificación EPI",
+Y1:"Cómo aplicar",Y2:"Da el siguiente paso.",Y3:"Conoce CUBO+ y completa el formulario para aplicar.",Y4:"Talento Bitcoin",Y5:"Para estudiantes de desarrollo y de negocios. Completa el formulario de aplicación; el sitio del programa explica el proceso de selección.",Y6:"Aplicar a CUBO+",Y7:"Conocer CUBO+",Z1:"CUBO Robotics será dirigido por un pionero de la robótica salvadoreña",Z2:"El Dr. Manuel Cardona dirigirá CUBO Robotics. Fue el primer salvadoreño en obtener un doctorado en Automática y Robótica, graduado cum laude de la Universidad Politécnica de Madrid. Después fundó SARA Robotics, cofundó STEAM Robotics Academy y ha publicado más de 180 artículos de investigación indexados en Scopus. Hoy es asesor estratégico de ANIA.",Z3:"Tiene más de 20 años de experiencia investigando, construyendo y enseñando robótica. En CUBO Robotics, la próxima generación de ingenieros de El Salvador aprenderá directamente de uno de los mejores del país.",
 U0:"UNESCO · Código abierto",U1:"Primer lugar en América Latina por la calidad de sus repositorios de código abierto.",U2:"La evaluación de preparación para la IA de la UNESCO sobre El Salvador, con datos del Índice Latinoamericano de Inteligencia Artificial (ILIA 2025), ubica al país en el primer lugar entre 19 naciones, con un promedio de 5.01 estrellas por repositorio. Es resultado directo de CUBO+ y CUBO_ai, donde los estudiantes deben contribuir a proyectos de código abierto.",D0:"Aceleradora de IA y robótica — San Salvador",D1:"Del talento a las empresas.",D2:"Deploy es la aceleradora tecnológica de ANIA para startups que construyen con inteligencia artificial y robótica. Completa el ecosistema: el talento formado en CUBO+ y CUBO_ai necesita empresas donde construir, y los fundadores necesitan capital y un lugar para crecer.",D3:"Startups en etapa temprana en la primera cohorte, salvadoreñas e internacionales",D4:"Socio fundador, que invierte en las startups seleccionadas",D5:"La primera firma de capital de riesgo de El Salvador, como socio independiente",D6:"Visitar Deploy",
 H1:"Más allá de la tecnología · The Classroom Project",H2:"Espacios que invitan a la <em>imaginación.</em>",H3:"No todo en una mentalidad de innovación es alta tecnología. The Classroom Project está convirtiendo 500 aulas de El Salvador en salas de estudio autónomo totalmente equipadas, donde los estudiantes descubren y desarrollan sus propios talentos, inspirados por la belleza y la excelencia.",H4:"“Queremos que El Salvador tenga las aulas más bonitas del mundo.”",H5:"Aulas que se convierten en salas de estudio autónomo, como parte del programa Dos escuelas por día.",H6:"Zona sin zapatos",H7:"Los estudiantes entran en calcetines: un ritmo más tranquilo, la sensación de estar en casa y lecciones de respeto y cuidado.",H8:"Una biblioteca propia",H9:"Una colección curada que cuidan los mismos estudiantes: clásicos, ciencia, filosofía, historia, fantasía y más.",K2:"Conocer más →",K3:"Antes",K4:"Después",K5:"Aula #1 · Centro Escolar Cantón El Molino",K6:"Impulsado por",
 q0:"CUBO+ · Camino al éxito",q1:"De la primera clase a la graduación.",q2:"Clases y talleres presenciales en la Oficina Nacional del Bitcoin en San Salvador, impartidos por constructores de la comunidad global de Bitcoin.",
