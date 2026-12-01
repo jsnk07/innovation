@@ -202,7 +202,7 @@ h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
 #cardona{border-top:1px solid var(--line)}
 .cd-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
 .cd-photo{margin:0;position:relative}
-.cd-photo img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 42%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 70% at 50% 42%,#000 62%,transparent 100%)}
+.cd-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;border:1px solid var(--line)}
 #cardona h2{margin:0 0 28px}
 .cd-p{color:#a3a3a1;font-size:clamp(16px,1.3vw,18px);line-height:1.75;margin:0 0 20px;max-width:36em}
 @media(max-width:900px){.ap-grid,.cd-grid{grid-template-columns:1fr;gap:36px}.ap-card{padding:32px 24px 36px}}
@@ -562,7 +562,7 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 
 <section class="band dark" id="cardona">
 <div class="wrap cd-grid">
-<figure class="cd-photo"><img src="img/cardona.jpg" alt="Dr. Manuel Cardona" loading="lazy"></figure>
+<figure class="cd-photo"><img src="img/robotics-arm.jpg" alt="A collaborative robot arm used for robotics training" loading="lazy"></figure>
 <div>
 <p class="label dotlab">Dr. Manuel Cardona</p>
 <h2 data-i="Z1">CUBO Robotics will be led by a pioneer in Salvadoran robotics</h2>
