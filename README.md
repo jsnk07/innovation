@@ -4,7 +4,9 @@ Landing page for ANIA's education and innovation programs: Grok AI tutoring, ARK
 
 ## View it
 
-Open `index.html` in a browser, or visit the GitHub Pages site once it's enabled.
+Live site: **https://innovacion.ania.gob.sv**
+
+Preview: https://jsnk07.github.io/innovation/
 
 ## Feedback
 
