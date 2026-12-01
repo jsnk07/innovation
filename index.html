@@ -120,27 +120,19 @@ h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
 .cp-q p{font:400 clamp(20px,1.7vw,25px)/1.25 "Lilita One",sans-serif;margin:0 0 10px;color:#363650}
 .cp-q cite{font:600 12px "Open Sans",sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#F48909}
 .cp-hero{position:relative;margin:0;border-radius:24px;overflow:visible}
-.cp-hero>img:first-child{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;box-shadow:0 18px 40px rgba(54,54,80,.18)}
-.cp-badge{position:absolute;left:-22px;bottom:-26px;width:min(46%,260px);border-radius:6px;box-shadow:0 10px 24px rgba(54,54,80,.22)}
-.cp-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:88px}
-.cp-ba figure{position:relative;margin:0}
-.cp-ba img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px}
-.cp-ba figcaption{position:absolute;left:16px;top:16px;font:400 18px "Lilita One",sans-serif;letter-spacing:.03em;background:#363650;color:#fff;padding:6px 16px;border-radius:999px}
-.cp-ba figcaption.aft{background:#F48909}
-.cp-cap{grid-column:1/-1;margin:4px 0 0;font-size:13px;color:#7a7a8c}
-.cp-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
-.cp-feats article{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 22px rgba(54,54,80,.08);padding-bottom:22px}
-.cp-feats img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px}
-.cp-feats b{display:block;font:400 clamp(24px,2vw,30px)/1.1 "Lilita One",sans-serif;color:#F48909;margin:0 22px 8px}
-.cp-feats span{display:block;font-size:15px;line-height:1.6;color:#555;margin:0 22px}
-.cp-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:2px dashed #F2D7B2}
-.cp-logos{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.cp-logos span{font:600 12px "Open Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a7a8c}
-.cp-logos img{height:40px;width:auto;display:block}
-.cp-logos img+img{height:28px}
-.cp-btn{display:inline-flex;align-items:center;height:48px;padding:0 26px;border-radius:999px;background:#F48909;color:#fff;text-decoration:none;font:400 18px "Lilita One",sans-serif;letter-spacing:.03em;transition:background .2s,transform .2s}
-.cp-btn:hover{background:#e07a00;transform:translateY(-1px)}
-@media(max-width:900px){.cp-top,.cp-ba,.cp-feats{grid-template-columns:1fr}.cp-top{gap:40px}.cp-badge{left:12px;bottom:-22px}.cp-ba{margin-top:64px}.cp-foot{flex-direction:column;align-items:flex-start}}
+.cp-car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:24px;box-shadow:0 18px 40px rgba(54,54,80,.18);scrollbar-width:none;outline:none}
+.cp-car::-webkit-scrollbar{display:none}
+.cp-car:focus-visible{box-shadow:0 0 0 3px #F48909}
+.cp-car img{flex:0 0 100%;width:100%;aspect-ratio:16/10;object-fit:cover;scroll-snap-align:start;display:block}
+.cp-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,254,251,.92);color:#363650;font:400 26px/1 "Lilita One",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(54,54,80,.2);display:grid;place-items:center;padding:0 0 3px}
+.cp-nav:hover{background:#F48909;color:#fff}
+.cp-nav:focus-visible{outline:2px solid #F48909;outline-offset:2px}
+.cp-nav.prev{left:14px}.cp-nav.next{right:14px}
+.cp-badge{position:absolute;left:-22px;bottom:-26px;width:min(46%,260px);border-radius:6px;box-shadow:0 10px 24px rgba(54,54,80,.22);z-index:2}
+.cp-dots{position:absolute;right:18px;bottom:16px;display:flex;gap:7px}
+.cp-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);transition:background .2s,width .2s}
+.cp-dots i.on{background:#F48909;width:22px;border-radius:999px}
+@media(max-width:900px){.cp-top{grid-template-columns:1fr;gap:40px}.cp-badge{left:12px;bottom:-22px}.cp-nav{width:38px;height:38px;font-size:22px}}
 /* deploy theme */
 .dp{position:relative;overflow:hidden;background:#0b1a18;color:#e6ece6;padding:140px 0 120px}
 #dpc{position:absolute;inset:0;width:100%;height:100%}
@@ -611,21 +603,18 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <p class="cp-lead" data-i="H3">Not every part of an innovation mindset is high tech. The Classroom Project is turning 500 classrooms in El Salvador into fully stocked self-study rooms, where students discover and hone their own talents, inspired by beauty and excellence.</p>
 <blockquote class="cp-q"><p data-i="H4">“We want El Salvador to have the most beautiful classrooms in the world.”</p><cite>Lina Seiche · The Little HODLer</cite></blockquote>
 </div>
-<figure class="cp-hero"><img src="img/classroom/after-main.jpg" alt="A renovated classroom with bookshelves, bean bags, an orange rug and murals of San Salvador" loading="lazy"><img class="cp-badge" src="img/classroom/classroom-project-logo.png" alt="The Classroom Project"></figure>
+<figure class="cp-hero">
+<div class="cp-car" id="cpCar" tabindex="0" role="region" aria-roledescription="carousel" aria-label="The Classroom Project photos">
+<img src="img/classroom/after-main.jpg" alt="A renovated classroom with bookshelves, bean bags, an orange rug and murals of San Salvador">
+<img src="img/classroom/after.jpg" alt="Classroom #1 after the renovation: full bookshelves, plants and reading space" loading="lazy">
+<img src="img/classroom/after-reading.jpg" alt="A reading corner with bean bags, plants and a world map mural" loading="lazy">
+<img src="img/classroom/library.jpg" alt="A classroom library with books, games and a globe" loading="lazy">
+<img src="img/classroom/plants.jpg" alt="Potted plants cared for by students, with a sign for this week’s gardener" loading="lazy">
 </div>
-<div class="cp-ba">
-<figure><img src="img/classroom/before.jpg" alt="The classroom before: empty shelves and bare white walls" loading="lazy"><figcaption data-i="K3">Before</figcaption></figure>
-<figure><img src="img/classroom/after.jpg" alt="The classroom after: full bookshelves, color, plants and reading space" loading="lazy"><figcaption class="aft" data-i="K4">After</figcaption></figure>
-<p class="cp-cap" data-i="K5">Classroom #1 · Centro Escolar Cantón El Molino</p>
-</div>
-<div class="cp-feats">
-<article><img src="img/classroom/after-reading.jpg" alt="" loading="lazy"><b>500</b><span data-i="H5">Classrooms becoming self-study rooms, as part of the Dos escuelas por día program.</span></article>
-<article><img src="img/classroom/plants.jpg" alt="" loading="lazy"><b data-i="H6">No-shoe zone</b><span data-i="H7">Students enter in socks: a calmer pace, a sense of home, and lessons in respect and care.</span></article>
-<article><img src="img/classroom/library.jpg" alt="" loading="lazy"><b data-i="H8">A library of their own</b><span data-i="H9">A curated collection that students look after: classics, science, philosophy, history, fantasy and more.</span></article>
-</div>
-<div class="cp-foot">
-<div class="cp-logos"><span data-i="K6">Championed by</span><img src="img/classroom/bitcoin-office-logo.png" alt="Bitcoin Office"><img src="img/classroom/little-hodler-logo.png" alt="The Little HODLer"></div>
-<a class="cp-btn" href="https://thelittlehodler.com/the-classroom-project/" target="_blank" rel="noopener" data-i="K2">Learn more →</a>
+<button class="cp-nav prev" type="button" aria-label="Previous photo">‹</button><button class="cp-nav next" type="button" aria-label="Next photo">›</button>
+<div class="cp-dots" aria-hidden="true"></div>
+<img class="cp-badge" src="img/classroom/classroom-project-logo.png" alt="The Classroom Project">
+</figure>
 </div>
 </div>
 </section>
@@ -745,6 +734,17 @@ const hframe=()=>{const d=Math.min(devicePixelRatio||1,2),W=Math.round(hc.client
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!hOn){hOn=true;hframe();}else if(!v){hOn=false;cancelAnimationFrame(hraf);}}).observe(hc);
 hframe();
 
+
+/* classroom project carousel */
+(()=>{const c=document.getElementById('cpCar');if(!c)return;const f=c.parentElement,n=c.children.length,d=f.querySelector('.cp-dots');d.innerHTML=Array.from({length:n},()=>'<i></i>').join('');
+ const cur=()=>Math.round(c.scrollLeft/c.clientWidth),go=i=>c.scrollTo({left:((i+n)%n)*c.clientWidth,behavior:reduce?'auto':'smooth'});
+ const mark=()=>{const k=cur();[...d.children].forEach((e,j)=>e.classList.toggle('on',j===k));};
+ c.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
+ f.querySelector('.prev').addEventListener('click',()=>go(cur()-1));f.querySelector('.next').addEventListener('click',()=>go(cur()+1));
+ c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+ let t=0,vis=false,hold=false;const tick=()=>{clearInterval(t);if(!reduce&&vis&&!hold)t=setInterval(()=>go(cur()+1),4500);};
+ f.addEventListener('pointerenter',()=>{hold=true;tick()});f.addEventListener('pointerleave',()=>{hold=false;tick()});f.addEventListener('focusin',()=>{hold=true;tick()});f.addEventListener('focusout',()=>{hold=false;tick()});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;tick()}).observe(f);})();
 
 /* deploy: glowing vertical light bands */
 (()=>{const c=document.getElementById('dpc');if(!c)return;const x=c.getContext('2d');let on=false,raf=0;const t0=performance.now();
