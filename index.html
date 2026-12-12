@@ -337,6 +337,56 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 @media (prefers-reduced-motion: reduce) {
   .jjb.jjb-ready .jjb-d { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; animation: none !important; }
 }
+/* ARK Educate window */
+.ark{--ak:#E8611A;--ak-ink:#1c1915;--ak-dim:#6f675c;--ak-paper:#F5EFE4;background:var(--ak-paper);color:var(--ak-ink)}
+.ark .ark-lab{color:var(--ak);display:flex;align-items:center;gap:12px}
+.ark .ark-lab::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ak);flex:none}
+.ark-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
+.ark h2 em{font-style:normal;color:var(--ak)}
+.ark-lead{margin:0;color:var(--ak-dim);font-size:clamp(16px,1.3vw,18px);line-height:1.7;max-width:34em}
+.ark .ark-facts{border-top-color:#ddd3c3;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ark .ark-facts b{color:var(--ak-ink);font-size:clamp(26px,2.4vw,36px)}
+.ark .ark-facts span{color:var(--ak-dim)}
+.ark-mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(110px,12.5vw,176px);gap:12px;margin-top:64px}
+.ark-mosaic figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#e6dccb}
+.ark-mosaic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ark-mosaic figure:hover img{transform:scale(1.035)}
+.ark-mosaic figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:999px;background:rgba(28,25,21,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f7f2ea;font:500 11px/1.3 var(--mono);letter-spacing:.02em}
+.ark-mosaic .m1{grid-column:span 4;grid-row:span 2}.ark-mosaic .m2{grid-column:span 2;grid-row:span 2}
+.ark-mosaic .m3{grid-column:span 2;grid-row:span 2}.ark-mosaic .m4{grid-column:span 2}.ark-mosaic .m6{grid-column:span 2;grid-row:span 2}
+.ark-mosaic .m5{grid-column:3/span 2;grid-row:4}
+.ark-mosaic .m7,.ark-mosaic .m8,.ark-mosaic .m9{grid-column:span 2;grid-row:span 2}
+.ark-letter{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start;margin-top:clamp(72px,9vw,120px)}
+.ark-saying{position:sticky;top:110px}
+.ark-dicho{font:500 clamp(34px,4.2vw,60px)/1.04 var(--disp);letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance}
+.ark-gloss{margin:0;color:var(--ak-dim);max-width:26em}
+.ark-paper{background:#FFFCF6;border:1px solid #e7dccb;border-radius:22px;padding:clamp(28px,4vw,56px);box-shadow:0 24px 60px -30px rgba(60,40,10,.35);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.ark-paper h3{font:500 clamp(20px,1.8vw,26px)/1.2 var(--disp);letter-spacing:-.02em;margin:0 0 26px;padding-bottom:22px;border-bottom:1px solid #eadfcd}
+.ark-paper p{font-size:clamp(16px,1.25vw,18.5px);line-height:1.72;margin:0 0 18px;color:#2b261f}
+.ark-sign{display:flex;flex-direction:column;gap:2px;margin:30px 0 0!important;font-style:italic}
+.ark-sign b{font:500 17px var(--disp);font-style:normal;color:var(--ak-ink);margin-top:6px}
+.ark-sign span:last-child{font:500 11px var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--ak)}
+.ark-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;margin-top:clamp(72px,9vw,120px);align-items:start}
+.ark-press ol{list-style:none;margin:0;padding:0;border-top:1px solid #ddd3c3}
+.ark-press a{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:17px 4px;border-bottom:1px solid #ddd3c3;text-decoration:none;transition:background .2s,padding .2s}
+.ark-press a:hover,.ark-press a:focus-visible{background:#efe6d6;padding-inline:12px;outline:none}
+.ark-press time{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak)}
+.ark-press span{font:500 16.5px/1.35 var(--disp);letter-spacing:-.01em}
+.ark-press i{font-style:normal;color:var(--ak-dim)}
+.ark-vlist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ark-v{margin:0}.ark-v.big{grid-column:1/-1}
+.ark-play{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;background:#1c1915}
+.ark-play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.86;transition:opacity .25s,transform .6s}
+.ark-play:hover img{opacity:1;transform:scale(1.03)}
+.ark-play:focus-visible{outline:3px solid var(--ak);outline-offset:3px}
+.ark-pi{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--ak);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ark-pi::after{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
+.ark-v iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+.ark-v figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.ark-v figcaption b{font:500 15px var(--disp)}
+.ark-v figcaption span{font:400 12px var(--mono);color:var(--ak-dim)}
+@media(max-width:1000px){.ark-head,.ark-letter,.ark-media{grid-template-columns:1fr;gap:32px}.ark-saying{position:static}.ark .ark-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ark-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px;grid-auto-flow:row dense}.ark-mosaic figcaption{font-size:10px;padding:5px 9px;left:8px;bottom:8px}.ark-mosaic figure{grid-column:span 1!important;grid-row:span 1!important}.ark-mosaic .m1{grid-column:1/-1!important;grid-row:span 2!important}.ark-mosaic .m5,.ark-mosaic .m9{grid-column:1/-1!important}.ark-vlist{grid-template-columns:1fr}.ark-press a{grid-template-columns:4.8em minmax(0,1fr) auto;gap:12px}}
 </style>
 <meta name="author" content="Juan José Barrera Montano">
 <meta name="designer" content="jsnk07">
@@ -450,9 +500,88 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <h2 data-i="cc">What we are building.</h2>
 <div class="cards">
 <div class="card"><div class="thumb"><span class="yr" data-i="t1">Since 2025</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="t2">A personal tutor for <em>every student.</em></div></div><p class="tag" data-i="t3">Tutoring</p><h3 data-i="a2">Grok AI tutoring</h3><p data-i="t4">1.2 million devices from the Enlaces program carry a tutor anchored to the national curriculum.</p></div>
-<div class="card"><div class="thumb"><span class="yr" data-i="t5">Since 2025</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="t6">Innovation from <em>grade one.</em></div></div><p class="tag" data-i="t7">Classroom</p><h3>ARK Educate</h3><p data-i="t8">Drones, Edison robots and machine learning, with 36 student projects presented in the first months.</p></div>
+<div class="card"><div class="thumb"><span class="yr" data-i="t5">Since 2025</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="t6">Innovation from <em>grade one.</em></div></div><p class="tag" data-i="t7">Classroom</p><h3>ARK Educate</h3><p data-i="t8">Drones, Edison robots and machine learning, with 41 student projects presented at the Innovation Exhibition.</p></div>
 <div class="card"><div class="thumb"><span class="yr" data-i="t9">Since 2023</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="u1">Bitcoin talent, <em>trained here.</em></div></div><p class="tag">Bitcoin</p><h3>CUBO+</h3><p data-i="u2">With Plan ₿ Academy, students travel to Lugano, Switzerland, for a two-week specialized bootcamp for developers and business students.</p></div>
 <div class="card"><div class="thumb"><span class="yr" data-i="t5">Since 2025</span><div class="ag" data-i="ag">National Artificial Intelligence Agency</div><div class="hl" data-i="u3">Applied AI <em>talent.</em></div></div><p class="tag" data-i="u4">Artificial intelligence</p><h3>CUBO_ai</h3><p data-i="u5">Students have joined bootcamps with companies such as BoxLang, and 25 competed in the LeRobot Worldwide Hackathon with teams from more than 80 cities.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band ark" id="ark">
+<div class="wrap">
+<div class="ark-head">
+<div>
+<p class="label ark-lab" data-i="ak1">ARK Educate · Since 2025</p>
+<h2 data-i="ak2">A partnership in <em>what is possible.</em></h2>
+</div>
+<p class="ark-lead" data-i="ak3">ARK Educate brings innovation, robotics and AI to public school classrooms from first grade, with teachers at the center and local coaches who visit every week. A partnership delivered by ANIA and administered by the Ministry of Education.</p>
+</div>
+<div class="facts ark-facts">
+<div><b>~600</b><span data-i="ak4">teachers trained in 2026</span></div>
+<div><b>41</b><span data-i="ak5">student projects at the Innovation Exhibition</span></div>
+<div><b data-i="ak6">1st–9th</b><span data-i="ak7">grade, in public schools</span></div>
+<div><b data-i="ak8">Weekly</b><span data-i="ak9">coach visits to the classroom</span></div>
+</div>
+
+<div class="ark-mosaic">
+<figure class="m1"><img src="img/ark/robots-group.webp" alt="Students in school uniforms hold up robots they built from cardboard" loading="lazy" width="1600" height="1200"><figcaption data-i="ak10">Robots built in class</figcaption></figure>
+<figure class="m2"><img src="img/ark/robot-parts.webp" alt="A student shows a model robot labeled with its parts: sensors, battery, actuators" loading="lazy" width="1200" height="1600"><figcaption data-i="ak11">The parts of a robot</figcaption></figure>
+<figure class="m3"><img src="img/ark/expo-drone.webp" alt="Two students stand beside their autonomous livestock feeder drone and a Scratch program on screen" loading="lazy" width="1600" height="1200"><figcaption data-i="ak12">Autonomous livestock feeder · Innovation Exhibition</figcaption></figure>
+<figure class="m4"><img src="img/ark/expo-wind.webp" alt="Four students with a wind energy model on a table" loading="lazy" width="1280" height="854"><figcaption data-i="ak13">Wind energy model</figcaption></figure>
+<figure class="m5"><img src="img/ark/drones-class.webp" alt="An eighth-grade class holds up the drones and robots they built" loading="lazy" width="1280" height="591"><figcaption data-i="ak14">Eighth grade and their drones</figcaption></figure>
+<figure class="m6"><img src="img/ark/teacher-smile.webp" alt="A smiling teacher holds up a drawing during a training session" loading="lazy" width="1200" height="1600"><figcaption data-i="ak15">Teacher training</figcaption></figure>
+<figure class="m7"><img src="img/ark/expo-signs.webp" alt="Two students show their medals in front of a project on Salvadoran Sign Language" loading="lazy" width="1600" height="1200"><figcaption data-i="ak16">A project on Salvadoran Sign Language</figcaption></figure>
+<figure class="m8"><img src="img/ark/first-grade.webp" alt="First graders and their teacher around a table of local produce" loading="lazy" width="1600" height="1200"><figcaption data-i="ak17">It starts in first grade</figcaption></figure>
+<figure class="m9"><img src="img/ark/teachers-sovai.webp" alt="Teachers raise their arms during an outdoor training activity" loading="lazy" width="1600" height="1067"><figcaption data-i="ak18">Teachers learning by doing</figcaption></figure>
+</div>
+
+<div class="ark-letter">
+<div class="ark-saying">
+<p class="label ark-lab" data-i="ak19">A letter from ARK Educate</p>
+<p class="ark-dicho" lang="es">“Más vale enseñar a pescar que dar pescado.”</p>
+<p class="ark-gloss" data-i="ak20">Better to teach someone to fish than to give them a fish. The principle ARK Educate has followed in El Salvador from the beginning.</p>
+</div>
+<article class="ark-paper">
+<h3 data-i="ak21">El Salvador and ARK Educate: a partnership in what is possible</h3>
+<p data-i="ak22">ARK Educate eagerly anticipates our third year in El Salvador with gratitude and admiration for the great and mutual work of our growing partnership.</p>
+<p data-i="ak23">What began as an ambitious vision has become a working model for the transformation of educational approaches and the development of innovation curriculum in both urban and rural schools.</p>
+<p data-i="ak24">From the beginning, we have embraced the guiding principle, “Más vale enseñar a pescar que dar pescado,” to reflect our commitment to relevance and active student participation in creative solutions to real-world problems. From first grade to high school, ARK Educate students are encouraged to engage in ARK’s hands-on modules with curiosity and agency.</p>
+<p data-i="ak25">We offer gratitude and admiration to all teachers, school leaders, ARK Educate coaches, and families who embrace Innovation Mindset as a fundamental tool for creativity and thought leadership.</p>
+<p data-i="ak26">As we look to the future, we are profoundly aware that El Salvador’s students and educators do not only set the context for the work of innovation: they are partners in helping shape it.</p>
+<p data-i="ak27">We rejoice in this partnership and our shared vision for “What is Possible” as our young people become ever more confident learners and purposeful contributors to the world.</p>
+<p class="ark-sign"><span data-i="ak28">With great respect,</span><b data-i="ak29">The ARK Educate Team</b><span data-i="ak30">USA and El Salvador</span></p>
+</article>
+</div>
+
+<div class="ark-media">
+<div class="ark-press">
+<p class="label ark-lab" data-i="ak31">In the press · Diario El Salvador</p>
+<ol>
+<li><a href="https://diarioelsalvador.com/dedinero/maestros-salvadorenos-son-capacitados-en-innovacion-ia-y-robotica-por-ark-educate/613033" target="_blank" rel="noopener"><time data-i="ak32">Jan 2025</time><span data-i="ak33">Salvadoran teachers trained in innovation, AI and robotics</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://diarioelsalvador.com/dedinero/programa-de-ia-y-robotica-de-el-salvador-comienza-a-dar-frutos-en-las-escuelas-publicas/655199" target="_blank" rel="noopener"><time data-i="ak34">May 2025</time><span data-i="ak35">The AI and robotics program starts to bear fruit in public schools</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://diarioelsalvador.com/dedinero/estudiantes-salvadorenos-innovan-con-ia-y-robotica-junto-a-ark-educate/782653" target="_blank" rel="noopener"><time data-i="ak36">Apr 2026</time><span data-i="ak37">Students present their AI and robotics projects at SOVAI</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://diarioelsalvador.com/dedinero/ark-educate-capacita-a-cerca-de-600-maestros-en-morazan-y-la-libertad/834561" target="_blank" rel="noopener"><time data-i="ak38">Jul 2026</time><span data-i="ak39">Close to 600 teachers trained in Morazán and La Libertad</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://diarioelsalvador.com/dedinero/tres-estudiantes-de-octavo-grado-viajan-a-cumbre-de-ia-en-panama/868169" target="_blank" rel="noopener"><time data-i="ak40">Oct 2026</time><span data-i="ak41">Three eighth graders travel to an AI summit in Panamá</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://diarioelsalvador.com/dedinero/jovenes-presentan-proyectos-en-cumbre-de-panama/873674" target="_blank" rel="noopener"><time data-i="ak42">Oct 2026</time><span data-i="ak43">Salvadoran students present their projects at The Next Human Summit</span><i aria-hidden="true">↗</i></a></li>
+</ol>
+</div>
+<div class="ark-videos">
+<p class="label ark-lab" data-i="ak44">Watch</p>
+<div class="ark-vlist">
+<figure class="ark-v big">
+<button type="button" class="ark-play" data-src="https://drive.google.com/file/d/1Au3eOvwivGAInVH2fzyRKdmtMpRJbeM9/preview" aria-label="Play: Teacher training, July 2026"><img src="img/ark/teachers-group.webp" alt="" loading="lazy" width="1600" height="1200"><span class="ark-pi" aria-hidden="true"></span></button>
+<figcaption><b data-i="ak45">Teacher training, July 2026</b><span data-i="ak46">A video by ARK Educate</span></figcaption>
+</figure>
+<figure class="ark-v">
+<button type="button" class="ark-play" data-src="https://www.youtube-nocookie.com/embed/_V8djN8NG14?start=21945&amp;end=22980&amp;autoplay=1" aria-label="Play: Ruby Romero on a panel in Panamá"><img src="https://i.ytimg.com/vi/_V8djN8NG14/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="ark-pi" aria-hidden="true"></span></button>
+<figcaption><b data-i="ak47">Ruby Romero on a panel</b><span data-i="ak48">The Next Human Summit, Panamá · Oct 2026</span></figcaption>
+</figure>
+<figure class="ark-v">
+<button type="button" class="ark-play" data-src="https://www.youtube-nocookie.com/embed/2DNUa-oV6NI?autoplay=1" aria-label="Play: Matthew Deleón interview"><img src="img/ark/panama-matthew.webp" alt="" loading="lazy" width="1065" height="1600"><span class="ark-pi" aria-hidden="true"></span></button>
+<figcaption><b data-i="ak49">Matthew Deleón, interviewed</b><span data-i="ak50">Innova Talks · Panamá</span></figcaption>
+</figure>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -604,7 +733,7 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <p class="label" data-i="x0">Keys to replication</p>
 <h2 data-i="x1">Six conditions that make it possible.</h2>
 <div class="grid3">
-<article><span class="who" data-i="x2">Governance</span><h3 data-i="x3">Clear roles</h3><p data-i="x4">Each institution does what it does best: the Ministry of Education runs the programs in schools, ANIA designs and delivers AI and innovation programs, and the National Bitcoin Office leads CUBO+.</p></article>
+<article><span class="who" data-i="x2">Governance</span><h3 data-i="x3">Clear roles</h3><p data-i="x4">The Ministry of Education runs the programs in public schools, ANIA delivers ARK and runs CUBO_ai and CUBO_dc, and the National Bitcoin Office hosts CUBO+.</p></article>
 <article><span class="who" data-i="x5">Infrastructure</span><h3 data-i="x6">Installed base first</h3><p data-i="x7">Devices, connectivity and digital classrooms come before the software.</p></article>
 <article><span class="who" data-i="x8">Teaching</span><h3 data-i="x9">Teachers at the center</h3><p data-i="y1">Training with local follow-up. AI supports the teacher; it does not replace them.</p></article>
 <article><span class="who" data-i="y2">Partnerships</span><h3 data-i="y3">Co-development</h3><p data-i="y4">Partners bring the technology; the country sets the curriculum, the data and the rules.</p></article>
@@ -673,9 +802,14 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ES={brand:"INNOVACIÓN",n1:"Programas",n2:"Modelo",n3:"Resultados",n4:"Impacto",n5:"Replicar",n6:"Contacto",n7:"Camino al éxito",n8:"Sector público",
-h0:"Educación e innovación · San Salvador",h1:"Talento formado en El Salvador.",h2:"Cuatro programas en marcha llevan a un estudiante desde un tutor de IA en primer grado hasta una carrera en inteligencia artificial o Bitcoin, construida aquí en El Salvador.",h3:"Explorar programas",h4:"Ver resultados",
-s1:"Programas en marcha",s2:"Escuelas con tutor de IA",s3:"Estudiantes, meta a dos años",o1:"Educando desde Centroamérica",o2:"desliza para explorar",
+const ES={ak1:"ARK Educate · Desde 2025",ak2:"Una alianza en <em>lo que es posible.</em>",ak3:"ARK Educate lleva innovación, robótica e IA a las aulas públicas desde primer grado, con el docente al centro y coaches locales que visitan cada semana. Una alianza impulsada por ANIA y administrada por el Ministerio de Educación.",ak4:"docentes capacitados en 2026",ak5:"proyectos estudiantiles en la Exposición de Innovación",ak6:"1.°–9.°",ak7:"grado, en escuelas públicas",ak8:"Semanal",ak9:"visita de coaches al aula",
+ak10:"Robots hechos en clase",ak11:"Las partes de un robot",ak12:"Alimentador autónomo de ganado · Exposición de Innovación",ak13:"Maqueta de energía eólica",ak14:"Octavo grado y sus drones",ak15:"Formación docente",ak16:"Un proyecto sobre la Lengua de Señas Salvadoreña",ak17:"Empieza en primer grado",ak18:"Docentes que aprenden haciendo",
+ak19:"Una carta de ARK Educate",ak20:"El principio que ARK Educate ha seguido en El Salvador desde el inicio.",ak21:"El Salvador y ARK Educate: una alianza en lo que es posible",ak22:"En ARK Educate esperamos con entusiasmo nuestro tercer año en El Salvador, con gratitud y admiración por el gran trabajo compartido de una alianza que sigue creciendo.",ak23:"Lo que comenzó como una visión ambiciosa se ha convertido en un modelo que funciona para transformar la forma de enseñar y desarrollar un currículo de innovación en escuelas urbanas y rurales.",ak24:"Desde el inicio adoptamos un principio guía, «Más vale enseñar a pescar que dar pescado», que refleja nuestro compromiso con la pertinencia y con la participación activa de los estudiantes en soluciones creativas a problemas reales. Desde primer grado hasta bachillerato, animamos a los estudiantes de ARK Educate a trabajar en los módulos prácticos de ARK con curiosidad y autonomía.",ak25:"Agradecemos y admiramos a todos los docentes, directores, coaches de ARK Educate y familias que adoptan la mentalidad de innovación como una herramienta fundamental para la creatividad y el liderazgo de pensamiento.",ak26:"Al mirar hacia el futuro, somos profundamente conscientes de que los estudiantes y educadores de El Salvador no solo son el contexto del trabajo de innovación: son socios que ayudan a darle forma.",ak27:"Nos alegra esta alianza y nuestra visión compartida de «Lo que es posible», mientras nuestros jóvenes se convierten en aprendices cada vez más seguros y en personas que aportan al mundo con propósito.",ak28:"Con gran respeto,",ak29:"El equipo de ARK Educate",ak30:"Estados Unidos y El Salvador",
+ak31:"En la prensa · Diario El Salvador",ak32:"Ene 2025",ak33:"Docentes salvadoreños se capacitan en innovación, IA y robótica",ak34:"May 2025",ak35:"El programa de IA y robótica comienza a dar frutos en las escuelas públicas",ak36:"Abr 2026",ak37:"Estudiantes presentan sus proyectos de IA y robótica en SOVAI",ak38:"Jul 2026",ak39:"Cerca de 600 docentes capacitados en Morazán y La Libertad",ak40:"Oct 2026",ak41:"Tres estudiantes de octavo grado viajan a una cumbre de IA en Panamá",ak42:"Oct 2026",ak43:"Estudiantes salvadoreños presentan sus proyectos en The Next Human Summit",
+ak44:"Mira",ak45:"Formación docente, julio 2026",ak46:"Un video de ARK Educate",ak47:"Ruby Romero en un panel",ak48:"The Next Human Summit, Panamá · oct 2026",ak49:"Matthew Deleón, entrevistado",ak50:"Innova Talks · Panamá",
+brand:"INNOVACIÓN",n1:"Programas",n2:"Modelo",n3:"Resultados",n4:"Impacto",n5:"Replicar",n6:"Contacto",n7:"Camino al éxito",n8:"Sector público",
+h0:"Educación e innovación · San Salvador",h1:"Talento formado en El Salvador.",h2:"Cuatro programas que funcionan hoy, creados aquí en El Salvador, llevan a un estudiante desde un tutor de IA en primer grado hasta una carrera en inteligencia artificial o Bitcoin.",h3:"Explorar programas",h4:"Ver resultados",
+s1:"Programas funcionando hoy",s2:"Escuelas con tutor de IA",s3:"Estudiantes, meta a dos años",o1:"Educando desde Centroamérica",o2:"desliza para explorar",
 m0:"Nuestro manifiesto",m1:"La tecnología importa en la educación cuando cada estudiante tiene un tutor, cada docente tiene las herramientas y cada graduado tiene un futuro aquí.",
 p0:"Pilares de la cadena",p1:"Una cadena que convierte aulas en carreras.",
 a1:"01 / 04 · Cada estudiante",a2:"Tutoría con IA Grok",a3:"Un tutor personal de IA para cada estudiante del sistema público, anclado al currículo nacional. El Ministerio de Educación co-desarrolla el programa con SpaceXAI y lo implementa en las escuelas.",a4:"escuelas activas, con meta de 5,000+",
@@ -685,9 +819,9 @@ d1:"04 / 04 · IA aplicada",d3:"El programa de IA aplicada de ANIA, sobre el mod
 w0:"Cómo funciona",w1:"Del aula a la industria.",w2:"Un tutor para cada estudiante",w3:"Un tutor de IA que responde desde los libros de texto oficiales, con evaluación diaria, mensual y anual que alimenta una plataforma nacional de datos educativos.",w4:"Formación para cada docente",w5:"Los docentes pasan a ser facilitadores. Coaches locales dan seguimiento en el aula, para que lo aprendido se quede en la escuela.",w6:"Talento convertido en carreras",w7:"Equipos mixtos de desarrolladores y estudiantes de negocios construyen proyectos reales, superan un filtro práctico y obtienen certificados que cualquiera puede verificar en Bitcoin.",
 k0:"Agencia Nacional de Inteligencia Artificial",k1:"Cada estudiante.",k2:"Cada docente.",k3:"Cada talento.",k4:"En movimiento",k5:"Una sola cadena, del primer grado al primer empleo.",
 r0:"En cifras",r1:"Lo que muestran los primeros resultados.",r2:"PISA for Schools 2026, aplicada por la OCDE en 171 escuelas piloto con el tutor de IA, frente al promedio nacional de El Salvador en PISA 2025.",r3:"Satisfacción estudiantil con su escuela",r4:"Paridad",r5:"Niñas y niños usan la computadora para aprender por igual",r6:"Estudiantes evaluados en junio de 2026",r7:"Las escuelas piloto ya contaban con infraestructura y conectividad, y la OCDE y el Banco Mundial atribuyen el resultado a los equipos y a la nueva pedagogía en conjunto. La medición nacional comparable llegará con PISA 2029.",
-c0:"Programas en acción",cc:"Lo que estamos construyendo.",ag:"Agencia Nacional de Inteligencia Artificial",t1:"Desde 2025",t2:"Un tutor personal para <em>cada estudiante.</em>",t3:"Tutoría",t4:"1.2 millones de equipos del programa Enlaces llevan un tutor anclado al currículo nacional.",t5:"Desde 2025",t6:"Innovación desde <em>primer grado.</em>",t7:"Aula",t8:"Drones, robots Edison y aprendizaje automático, con 36 proyectos estudiantiles presentados en los primeros meses.",t9:"Desde 2023",u1:"Talento Bitcoin, <em>formado aquí.</em>",u2:"Con Plan ₿ Academy, los estudiantes viajan a Lugano, Suiza, a un bootcamp especializado de dos semanas para desarrolladores y estudiantes de negocios.",u3:"Talento en <em>IA aplicada.</em>",u4:"Inteligencia artificial",u5:"Sus estudiantes han participado en bootcamps con empresas como BoxLang, y 25 compitieron en el LeRobot Worldwide Hackathon junto a equipos de más de 80 ciudades.",
+c0:"Programas en acción",cc:"Lo que estamos construyendo.",ag:"Agencia Nacional de Inteligencia Artificial",t1:"Desde 2025",t2:"Un tutor personal para <em>cada estudiante.</em>",t3:"Tutoría",t4:"1.2 millones de equipos del programa Enlaces llevan un tutor anclado al currículo nacional.",t5:"Desde 2025",t6:"Innovación desde <em>primer grado.</em>",t7:"Aula",t8:"Drones, robots Edison y aprendizaje automático, con 41 proyectos estudiantiles presentados en la Exposición de Innovación.",t9:"Desde 2023",u1:"Talento Bitcoin, <em>formado aquí.</em>",u2:"Con Plan ₿ Academy, los estudiantes viajan a Lugano, Suiza, a un bootcamp especializado de dos semanas para desarrolladores y estudiantes de negocios.",u3:"Talento en <em>IA aplicada.</em>",u4:"Inteligencia artificial",u5:"Sus estudiantes han participado en bootcamps con empresas como BoxLang, y 25 compitieron en el LeRobot Worldwide Hackathon junto a equipos de más de 80 ciudades.",
 i0:"Impacto social",i1:"Lo que cambia en las comunidades.",i2:"Equidad territorial",i3:"El mismo tutor personalizado en una escuela rural de Morazán y en una de la capital.",i4:"Paridad de género",i5:"Niñas y niños usan la computadora para aprender en la misma medida.",i6:"Docentes rurales",i7:"Muchos docentes formados en 2026 trabajaron por primera vez con robótica e IA.",i8:"Soluciones locales",i9:"Filtración de agua, agricultura inteligente y salud mental móvil, diseñadas por estudiantes.",j1:"Comunidades CUBO",j2:"Becas en los centros comunitarios CUBO, incluso en barrios antes afectados por la violencia.",j3:"Habilidades que el mundo puede verificar",j4:"Los certificados anclados en Bitcoin permiten a los graduados demostrar lo que saben a empleadores de cualquier parte, desde El Salvador.",
-x0:"Claves para replicar",x1:"Seis condiciones que lo hacen posible.",x2:"Gobernanza",x3:"Roles claros",x4:"Cada institución hace lo que mejor sabe hacer: el Ministerio de Educación lleva los programas a las escuelas, ANIA diseña y ejecuta los programas de IA e innovación, y la Oficina Nacional del Bitcoin lidera CUBO+.",x5:"Infraestructura",x6:"Primero la base instalada",x7:"Equipos, conectividad y aula digital antes que el software.",x8:"Docencia",x9:"El docente al centro",y1:"Formación con acompañamiento local. La IA apoya al docente; no lo reemplaza.",y2:"Alianzas",y3:"Codesarrollo",y4:"Los socios aportan la tecnología; el país define el currículo, los datos y las reglas.",y5:"Evidencia",y6:"Medir desde el inicio",y7:"Escuelas de comparación y metas de aprendizaje, no solo de cobertura.",y8:"Talento",y9:"Una ruta de talento",z1:"Los estudiantes destacados del aula se conectan con becas y carreras.",
+x0:"Claves para replicar",x1:"Seis condiciones que lo hacen posible.",x2:"Gobernanza",x3:"Roles claros",x4:"El Ministerio de Educación opera los programas en las escuelas públicas, ANIA implementa ARK y dirige CUBO_ai y CUBO_dc, y la Oficina Nacional del Bitcoin acoge CUBO+.",x5:"Infraestructura",x6:"Primero la base instalada",x7:"Equipos, conectividad y aula digital antes que el software.",x8:"Docencia",x9:"El docente al centro",y1:"Formación con acompañamiento local. La IA apoya al docente; no lo reemplaza.",y2:"Alianzas",y3:"Codesarrollo",y4:"Los socios aportan la tecnología; el país define el currículo, los datos y las reglas.",y5:"Evidencia",y6:"Medir desde el inicio",y7:"Escuelas de comparación y metas de aprendizaje, no solo de cobertura.",y8:"Talento",y9:"Una ruta de talento",z1:"Los estudiantes destacados del aula se conectan con becas y carreras.",
 e0:"CUBO_ai · Camino al éxito",e1:"IA aplicada, del clúster al hackathon.",e2:"Clases en ANIA con práctica en un clúster DGX Spark, un AI Challenge de tres semanas y bootcamps con socios de la industria.",e3:"19 ago – 17 sep",e4:"Fundamentos",e5:"Clases en el clúster DGX Spark con Marc Seal, ética y responsabilidad, los datos como sistema, ingeniería de prompts con Moisés Iglesias y cómo funcionan los LLM con Scott Meehan.",e6:"25 sep – 4 oct",e7:"Talleres y aprendizaje automático",e8:"Git y GitHub, luego Python, seguidos de aprendizaje automático desde primeros principios.",e9:"1 – 25 oct",g1:"Tres semanas para construir una solución de IA a un problema real, con un Demo Day al cierre.",g2:"8 – 22 oct",g3:"Bootcamps con la industria",g4:"Redes neuronales y visión por computadora con el Dr. Lovo, un taller de Fluso, BoxLang AI y hackathon con Ortus Solutions, el OpenClaw Bootcamp y talleres en SARA Robotics con el Dr. Cardona.",g5:"29 oct – 22 nov",g6:"Claude Bootcamp y hackathons",g7:"Una charla de vibecoding, el Claude Bootcamp y dos hackathons: “The Game Studio” y “AI in Action”.",g8:"24 – 29 de enero de 2027",g9:"CUBO_ai Bootcamp",h5:"Tareas y agentes: una semana intensiva para convertir lo aprendido en agentes de IA funcionales.",h6:"Certificados anclados en Bitcoin mediante SimpleProof, verificables por cualquiera.",
 k6:"Próximamente · 2027",k7:"Un nuevo programa CUBO lleva la robótica a la cantera de talento de El Salvador. Su currículo lo diseña e imparte el Dr. Manuel Cardona.",k8:"Fundamentos",k9:"Marco legal",l1:"Seguridad",l2:"Desarrollo técnico",l3:"Niveles de certificación I · II · III",l4:"Ver el currículo →",
 P0:"Con el BID · Sector público",P1:"Formando a quienes dirigen el Estado.",P2:"Junto al Banco Interamericano de Desarrollo, ANIA llevó a la administración pública salvadoreña un taller ejecutivo sobre liderazgo y adopción responsable de la IA, como parte del esfuerzo regional del BID para acelerar la adopción de IA en América Latina y el Caribe, y en el marco del mandato de ANIA de optimizar los servicios públicos mediante el uso responsable de la inteligencia artificial.",P3:"Sesión 1 · Ministros y titulares",P4:"IA para decisiones estratégicas",P5:"Qué es y qué no es la IA, tendencias en los gobiernos del mundo, riesgos institucionales y liderazgo político de la IA, con un conversatorio de alto nivel sobre cómo acelerar la transformación digital del Estado.",P6:"Sesión 2 · Directores y equipos técnicos",P7:"Aplicaciones, gobernanza y adquisición",P8:"La IA en la gestión pública, ética y transparencia, la infraestructura necesaria, cómo adquirir soluciones de IA y un ejercicio guiado para identificar oportunidades en cada institución.",P9:"Sesión 3 · Directores y equipos técnicos",Q1:"Diseño e implementación responsable",Q2:"Diseño centrado en las personas, calidad de datos, equidad algorítmica y supervisión humana, escalamiento de proyectos públicos de IA y un taller práctico sobre el uso responsable de modelos de lenguaje.",Q4:"Jornadas en la Escuela Metropolitana de OPAMSS",Q5:"Sesiones para tres niveles de dirección",Q6:"Instituciones públicas participantes",Q7:"Uniandes",Q8:"Impartido por Juan David Gutiérrez y Paula Méndez",Q9:"Lo que nos dijeron los servidores públicos",R1:"ha usado chatbots de IA en su trabajo",R2:"los usa a diario",R3:"de quienes la usan, investiga temas con ella",R4:"impacto positivo esperado de la IA en la sociedad",R5:"Sondeo a 33 servidores públicos salvadoreños de Juan David Gutiérrez, Universidad de los Andes.",
@@ -782,6 +916,9 @@ hframe();
  let t=0,vis=false,hold=false;const tick=()=>{clearInterval(t);if(!reduce&&vis&&!hold)t=setInterval(()=>go(cur()+1),4500);};
  f.addEventListener('pointerenter',()=>{hold=true;tick()});f.addEventListener('pointerleave',()=>{hold=false;tick()});f.addEventListener('focusin',()=>{hold=true;tick()});f.addEventListener('focusout',()=>{hold=false;tick()});
  new IntersectionObserver(es=>{vis=es[0].isIntersecting;tick()}).observe(f);})();
+
+/* ARK Educate: videos load only when played */
+document.querySelectorAll('.ark-play').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.getAttribute('aria-label').replace(/^Play: /,'');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';b.replaceWith(f);}));
 
 /* deploy: glowing vertical light bands */
 (()=>{const c=document.getElementById('dpc');if(!c)return;const x=c.getContext('2d');let on=false,raf=0;const t0=performance.now();
