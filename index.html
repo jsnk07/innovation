@@ -338,55 +338,50 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
   .jjb.jjb-ready .jjb-d { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; animation: none !important; }
 }
 /* ARK Educate window */
-.ark{--ak:#E8611A;--ak-ink:#1c1915;--ak-dim:#6f675c;--ak-paper:#F5EFE4;background:var(--ak-paper);color:var(--ak-ink)}
-.ark .ark-lab{color:var(--ak);display:flex;align-items:center;gap:12px}
-.ark .ark-lab::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ak);flex:none}
 .ark-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
-.ark h2 em{font-style:normal;color:var(--ak)}
-.ark-lead{margin:0;color:var(--ak-dim);font-size:clamp(16px,1.3vw,18px);line-height:1.7;max-width:34em}
-.ark .ark-facts{border-top-color:#ddd3c3;grid-template-columns:repeat(4,minmax(0,1fr))}
-.ark .ark-facts b{color:var(--ak-ink);font-size:clamp(26px,2.4vw,36px)}
-.ark .ark-facts span{color:var(--ak-dim)}
+.ark h2 em{font-style:normal;color:var(--sky)}
+.ark-lead{margin:0;color:#a3a3a1;font-size:clamp(16px,1.3vw,18px);line-height:1.7;max-width:34em}
+.ark .ark-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ark-mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(110px,12.5vw,176px);gap:12px;margin-top:64px}
-.ark-mosaic figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#e6dccb}
+.ark-mosaic figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#111;border:1px solid var(--line)}
 .ark-mosaic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .ark-mosaic figure:hover img{transform:scale(1.035)}
-.ark-mosaic figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:999px;background:rgba(28,25,21,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f7f2ea;font:500 11px/1.3 var(--mono);letter-spacing:.02em}
+.ark-mosaic figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:999px;background:rgba(10,10,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);font:500 10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .ark-mosaic .m1{grid-column:span 4;grid-row:span 2}.ark-mosaic .m2{grid-column:span 2;grid-row:span 2}
 .ark-mosaic .m3{grid-column:span 2;grid-row:span 2}.ark-mosaic .m4{grid-column:span 2}.ark-mosaic .m6{grid-column:span 2;grid-row:span 2}
 .ark-mosaic .m5{grid-column:3/span 2;grid-row:4}
 .ark-mosaic .m7,.ark-mosaic .m8,.ark-mosaic .m9{grid-column:span 2;grid-row:span 2}
 .ark-letter{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start;margin-top:clamp(72px,9vw,120px)}
 .ark-saying{position:sticky;top:110px}
-.ark-dicho{font:500 clamp(34px,4.2vw,60px)/1.04 var(--disp);letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance}
-.ark-gloss{margin:0;color:var(--ak-dim);max-width:26em}
-.ark-paper{background:#FFFCF6;border:1px solid #e7dccb;border-radius:22px;padding:clamp(28px,4vw,56px);box-shadow:0 24px 60px -30px rgba(60,40,10,.35);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-.ark-paper h3{font:500 clamp(20px,1.8vw,26px)/1.2 var(--disp);letter-spacing:-.02em;margin:0 0 26px;padding-bottom:22px;border-bottom:1px solid #eadfcd}
-.ark-paper p{font-size:clamp(16px,1.25vw,18.5px);line-height:1.72;margin:0 0 18px;color:#2b261f}
-.ark-sign{display:flex;flex-direction:column;gap:2px;margin:30px 0 0!important;font-style:italic}
-.ark-sign b{font:500 17px var(--disp);font-style:normal;color:var(--ak-ink);margin-top:6px}
-.ark-sign span:last-child{font:500 11px var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--ak)}
+.ark-dicho{font:500 clamp(34px,4.2vw,60px)/1.04 var(--disp);letter-spacing:-.04em;margin:0 0 22px;text-wrap:balance}
+.ark-gloss{margin:0;color:var(--dim);max-width:26em}
+.ark-paper{border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,56px);background:#0f0f0f}
+.ark-paper h3{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em;margin:0 0 26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.ark-paper p{font-size:clamp(15.5px,1.2vw,17px);line-height:1.75;margin:0 0 18px;color:#a3a3a1}
+.ark-sign{display:flex;flex-direction:column;gap:2px;margin:30px 0 0!important}
+.ark-sign b{font:500 17px var(--disp);color:var(--ink);margin-top:6px}
+.ark-sign span:last-child{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .ark-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;margin-top:clamp(72px,9vw,120px);align-items:start}
-.ark-press ol{list-style:none;margin:0;padding:0;border-top:1px solid #ddd3c3}
-.ark-press a{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:17px 4px;border-bottom:1px solid #ddd3c3;text-decoration:none;transition:background .2s,padding .2s}
-.ark-press a:hover,.ark-press a:focus-visible{background:#efe6d6;padding-inline:12px;outline:none}
-.ark-press time{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak)}
+.ark-press ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ark-press a{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:17px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s,padding .2s}
+.ark-press a:hover,.ark-press a:focus-visible{background:#141414;padding-inline:12px;outline:none}
+.ark-press time{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .ark-press span{font:500 16.5px/1.35 var(--disp);letter-spacing:-.01em}
-.ark-press i{font-style:normal;color:var(--ak-dim)}
+.ark-press i{font-style:normal;color:var(--sky)}
 .ark-vlist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .ark-v{margin:0}.ark-v.big{grid-column:1/-1}
-.ark-play{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;background:#1c1915}
-.ark-play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.86;transition:opacity .25s,transform .6s}
+.ark-play{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:#111}
+.ark-play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.8;transition:opacity .25s,transform .6s}
 .ark-play:hover img{opacity:1;transform:scale(1.03)}
-.ark-play:focus-visible{outline:3px solid var(--ak);outline-offset:3px}
-.ark-pi{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--ak);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.ark-pi::after{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
-.ark-v iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+.ark-play:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.ark-pi{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ark-pi::after{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #111}
+.ark-v iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
 .ark-v figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px}
 .ark-v figcaption b{font:500 15px var(--disp)}
-.ark-v figcaption span{font:400 12px var(--mono);color:var(--ak-dim)}
+.ark-v figcaption span{font:400 12px var(--mono);color:var(--dim)}
 @media(max-width:1000px){.ark-head,.ark-letter,.ark-media{grid-template-columns:1fr;gap:32px}.ark-saying{position:static}.ark .ark-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.ark-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px;grid-auto-flow:row dense}.ark-mosaic figcaption{font-size:10px;padding:5px 9px;left:8px;bottom:8px}.ark-mosaic figure{grid-column:span 1!important;grid-row:span 1!important}.ark-mosaic .m1{grid-column:1/-1!important;grid-row:span 2!important}.ark-mosaic .m5,.ark-mosaic .m9{grid-column:1/-1!important}.ark-vlist{grid-template-columns:1fr}.ark-press a{grid-template-columns:4.8em minmax(0,1fr) auto;gap:12px}}
+@media(max-width:700px){.ark-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px;grid-auto-flow:row dense}.ark-mosaic figcaption{font-size:9.5px;padding:5px 9px;left:8px;bottom:8px}.ark-mosaic figure{grid-column:span 1!important;grid-row:span 1!important}.ark-mosaic .m1{grid-column:1/-1!important;grid-row:span 2!important}.ark-mosaic .m5,.ark-mosaic .m9{grid-column:1/-1!important}.ark-vlist{grid-template-columns:1fr}.ark-press a{grid-template-columns:4.8em minmax(0,1fr) auto;gap:12px}}
 </style>
 <meta name="author" content="Juan José Barrera Montano">
 <meta name="designer" content="jsnk07">
@@ -507,11 +502,11 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 </div>
 </section>
 
-<section class="band ark" id="ark">
+<section class="band dark ark" id="ark">
 <div class="wrap">
 <div class="ark-head">
 <div>
-<p class="label ark-lab" data-i="ak1">ARK Educate · Since 2025</p>
+<p class="label dotlab" data-i="ak1">ARK Educate · Since 2025</p>
 <h2 data-i="ak2">A partnership in <em>what is possible.</em></h2>
 </div>
 <p class="ark-lead" data-i="ak3">ARK Educate brings innovation, robotics and AI to public school classrooms from first grade, with teachers at the center and local coaches who visit every week. A partnership delivered by ANIA and administered by the Ministry of Education.</p>
@@ -537,7 +532,7 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 
 <div class="ark-letter">
 <div class="ark-saying">
-<p class="label ark-lab" data-i="ak19">A letter from ARK Educate</p>
+<p class="label dotlab" data-i="ak19">A letter from ARK Educate</p>
 <p class="ark-dicho" lang="es">“Más vale enseñar a pescar que dar pescado.”</p>
 <p class="ark-gloss" data-i="ak20">Better to teach someone to fish than to give them a fish. The principle ARK Educate has followed in El Salvador from the beginning.</p>
 </div>
@@ -555,7 +550,7 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 
 <div class="ark-media">
 <div class="ark-press">
-<p class="label ark-lab" data-i="ak31">In the press · Diario El Salvador</p>
+<p class="label dotlab" data-i="ak31">In the press · Diario El Salvador</p>
 <ol>
 <li><a href="https://diarioelsalvador.com/dedinero/maestros-salvadorenos-son-capacitados-en-innovacion-ia-y-robotica-por-ark-educate/613033" target="_blank" rel="noopener"><time data-i="ak32">Jan 2025</time><span data-i="ak33">Salvadoran teachers trained in innovation, AI and robotics</span><i aria-hidden="true">↗</i></a></li>
 <li><a href="https://diarioelsalvador.com/dedinero/programa-de-ia-y-robotica-de-el-salvador-comienza-a-dar-frutos-en-las-escuelas-publicas/655199" target="_blank" rel="noopener"><time data-i="ak34">May 2025</time><span data-i="ak35">The AI and robotics program starts to bear fruit in public schools</span><i aria-hidden="true">↗</i></a></li>
@@ -566,7 +561,7 @@ html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)
 </ol>
 </div>
 <div class="ark-videos">
-<p class="label ark-lab" data-i="ak44">Watch</p>
+<p class="label dotlab" data-i="ak44">Watch</p>
 <div class="ark-vlist">
 <figure class="ark-v big">
 <button type="button" class="ark-play" data-src="https://drive.google.com/file/d/1Au3eOvwivGAInVH2fzyRKdmtMpRJbeM9/preview" aria-label="Play: Teacher training, July 2026"><img src="img/ark/teachers-group.webp" alt="" loading="lazy" width="1600" height="1200"><span class="ark-pi" aria-hidden="true"></span></button>
