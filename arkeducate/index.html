@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<!--
+        \|/     \|/
+         |       |         /\
+         |       |      /\/  \
+        _J      _J    _/      \_
+     ──────────────────────────────
+     diseño · Juan José Barrera Montano · jsnk07
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARK Educate · ANIA Education Programs</title>
+<meta name="description" content="ARK Educate in El Salvador: innovation, robotics and AI from first grade to high school, delivered by ANIA and administered by the Ministry of Education.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Work+Sans:wght@400;500&display=swap">
+<style>
+@font-face{font-family:Satoshi;src:url(../fonts/Satoshi-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Satoshi;src:url(../fonts/Satoshi-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Lilita One";src:url(../fonts/brand/lilita-one-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(../fonts/brand/open-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(../fonts/brand/open-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Tektur";src:url(../fonts/brand/tektur-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url(../fonts/brand/geist-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url(../fonts/brand/geist-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(../fonts/brand/geist-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(../fonts/brand/geist-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(../fonts/brand/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(../fonts/brand/space-grotesk-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Unbounded";src:url(../fonts/brand/unbounded-latin-800-normal.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(../fonts/brand/martian-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/brand/plus-jakarta-sans-latin-800-normal.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--ink:#f4f4f2;--dim:#8a8a8a;--line:#262626;--bg:#0a0a0a;--paper:#f4f4f2;--pink:#111;--blue:#2f62ff;--sky:#7aa2ff;--orange:#f08a2c;--disp:Satoshi,"Work Sans",system-ui,sans-serif;--mono:"Roboto Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(72px,10vw,140px)}
+.light{background:var(--paper);color:#111}
+.light .muted{color:#6b6b6b}
+.label{font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 20px}
+.light .label{color:#7a7a7a}
+h1,h2,h3{font-family:var(--disp);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,6.6vw,92px);line-height:1;letter-spacing:-.04em}
+h2{font-size:clamp(36px,5vw,72px);line-height:1.02;letter-spacing:-.04em}
+h3{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em}
+.muted{color:var(--dim)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 26px;border-radius:999px;font:500 14px "Work Sans",sans-serif;text-decoration:none;border:1px solid transparent;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.solid{background:var(--ink);color:#111}
+.ghost{border-color:#3d3d3d;color:var(--ink)}
+.ghost:hover{background:#1a1a1a}
+/* nav */
+.nav{position:fixed;top:14px;left:max(2vw,10px);right:max(2vw,10px);z-index:20;display:flex;align-items:center;gap:16px;height:58px;padding:0 10px 0 22px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.06)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:19px;width:auto}
+.brand span{font:500 10px var(--mono);letter-spacing:.14em;color:var(--dim)}
+.links{display:flex;gap:2px;margin:0 auto}
+.links a{font-size:13px;text-decoration:none;padding:8px 13px;border-radius:999px;color:#d6d6d4}
+.links a:hover{background:rgba(255,255,255,.08)}
+.nav .btn{height:40px;padding:0 20px}
+/* hero */
+.hero{position:relative;min-height:min(100svh,980px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:24px;padding-top:110px;padding-bottom:90px}
+.hero p.lead{font-size:clamp(17px,1.4vw,19px);color:#bdbdbb;max-width:34em;margin:28px 0 34px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.stats div{display:grid;gap:4px}
+.stats b{font:500 clamp(24px,2.4vw,32px)/1 var(--disp);letter-spacing:-.02em;white-space:nowrap}
+.stats span{font:400 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:640px;justify-self:end}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.orbit{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);text-align:center;font:400 10px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6d6d6d;white-space:nowrap}
+.corner{position:absolute;width:14px;height:14px;border-color:#333;border-style:solid}
+.links a{white-space:nowrap}
+@media(max-width:1200px){.links{display:none}}
+/* ===== CUBO brands ===== */
+.wm-cplus{font-family:"Plus Jakarta Sans",sans-serif!important;font-weight:800!important;letter-spacing:-.01em!important}
+.wm-cplus b{color:#F7931A;font-weight:800}
+.wm-cai{font-family:"Unbounded",sans-serif!important;font-weight:800!important;letter-spacing:-.02em!important}
+.wm-cai i{font:500 .92em "Martian Mono",monospace;color:#3D86FF;font-style:normal;letter-spacing:-.02em}
+/* coming soon: robotics + dc */
+.soon-progs{gap:24px!important}
+.soon-progs article.br-rob,.soon-progs article.br-dc{position:relative;overflow:hidden;padding:48px 44px 52px;border-top:0}
+.br-rob{background:#0D0C06;border:1px solid #26220B!important;font-family:"Geist",sans-serif}
+.br-rob::after{content:"";position:absolute;right:-340px;top:-340px;width:560px;height:560px;border-radius:50%;border:2px solid #FFD60A;box-shadow:0 0 40px rgba(255,214,10,.45),inset 0 0 60px rgba(255,214,10,.25);pointer-events:none;opacity:.8}
+.br-rob>*{position:relative;z-index:1}
+@media(max-width:700px){.br-rob::after{right:-430px;top:-430px}.soon-progs article.br-rob,.soon-progs article.br-dc{padding:40px 24px 44px}}
+.rb-lab{font:500 11px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#E0B800;margin:0 0 26px}
+.rb-wm{display:flex;align-items:center;gap:14px;color:#FFFBEA}
+.rb-wm span{font:700 clamp(46px,5vw,72px)/.9 "Tektur",sans-serif;letter-spacing:.01em}
+.ic-arm{width:clamp(46px,4.6vw,64px);height:auto;color:#FFFBEA}
+.rb-sub{font:400 clamp(26px,2.6vw,38px)/1 "Geist Mono",monospace;color:#FFEB85;margin:8px 0 26px}
+.rb-tag{font:700 clamp(20px,1.8vw,26px)/1.2 "Tektur",sans-serif;color:#FFFBEA;margin:0 0 18px}.rb-tag span{color:#FFEB85}
+.br-rob p.lead{color:#f3efd9!important;font-family:"Geist",sans-serif}
+.br-rob p.bio{color:#b1aa86!important;font-family:"Geist",sans-serif}
+.rb-tags{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rb-tags li{font:500 11px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#FFEB85;border:1px solid #4a4219;padding:9px 12px;border-radius:2px}
+.rb-tags li:first-child{background:#FFD60A;border-color:#FFD60A;color:#0D0C06}
+.rb-btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;background:#FFFBEA;color:#0D0C06;font:500 12px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.rb-btn:hover{background:#FFEB85}
+.br-dc{background:#0C2716;border:1px solid #145320!important;font-family:"Geist",sans-serif}
+.dc-sq{position:absolute;top:0;right:0;width:84px;height:84px;background:#145320}
+.dc-sq::before{content:"";position:absolute;left:-30px;top:0;width:30px;height:30px;background:#B6F54A}
+.dc-lab{font:500 11px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#28B24C;margin:0 0 26px}
+.dc-wm{display:flex;align-items:center;gap:18px}
+.ic-rack{width:clamp(56px,5.4vw,78px);height:auto;flex:none}
+.dc-wm span{font:500 clamp(46px,5vw,72px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.03em;color:#E9F8D8}.dc-wm i{font-style:normal;color:#28B24C}
+.dc-tag{font:700 clamp(26px,2.4vw,36px)/1.05 "Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:#E9F8D8;margin:30px 0 18px}.dc-tag span{color:#B6F54A}
+.br-dc p.lead{color:#dcefd0!important;font-family:"Geist",sans-serif}
+.br-dc p.bio{color:#93b39f!important;font-family:"Geist",sans-serif}
+.dc-pills{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.dc-pills li{display:flex;align-items:center;gap:8px;font:500 13px "Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#E9F8D8}
+.dc-pills b{font:500 11px "Geist Mono",monospace;border:1px solid #28B24C;border-radius:999px;padding:5px 9px;color:#B6F54A}
+.dc-pills span{border:1px solid #28B24C;border-radius:999px;padding:7px 14px}
+.dc-pills li:first-child span{background:#B6F54A;border-color:#B6F54A;color:#050807}
+.dc-cert{display:inline-block;margin:6px 0 0;font:500 11px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#B6F54A;border-top:1px solid #145320;padding-top:16px}
+/* classroom project · The Little HODLer */
+.cp{background:#FFFEFB;color:#363650;font-family:"Open Sans",sans-serif}
+.cp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.cp-lab{font:600 12px "Open Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F48909;margin:0 0 18px}
+.cp-h{font:400 clamp(42px,5vw,72px)/1 "Lilita One",sans-serif;letter-spacing:.005em;margin:0;color:#363650}
+.cp-h em{font-style:normal;color:#F48909}
+.cp-lead{font-size:clamp(16px,1.25vw,18px);line-height:1.65;color:#444;margin:24px 0 0}
+.cp-q{margin:28px 0 0;padding:20px 24px;background:#FFF3E3;border-radius:18px}
+.cp-q p{font:400 clamp(20px,1.7vw,25px)/1.25 "Lilita One",sans-serif;margin:0 0 10px;color:#363650}
+.cp-q cite{font:600 12px "Open Sans",sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#F48909}
+.cp-hero{position:relative;margin:0;border-radius:24px;overflow:visible}
+.cp-car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:24px;box-shadow:0 18px 40px rgba(54,54,80,.18);scrollbar-width:none;outline:none}
+.cp-car::-webkit-scrollbar{display:none}
+.cp-car:focus-visible{box-shadow:0 0 0 3px #F48909}
+.cp-car img{flex:0 0 100%;width:100%;aspect-ratio:16/10;object-fit:cover;scroll-snap-align:start;display:block}
+.cp-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,254,251,.92);color:#363650;font:400 26px/1 "Lilita One",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(54,54,80,.2);display:grid;place-items:center;padding:0 0 3px}
+.cp-nav:hover{background:#F48909;color:#fff}
+.cp-nav:focus-visible{outline:2px solid #F48909;outline-offset:2px}
+.cp-nav.prev{left:14px}.cp-nav.next{right:14px}
+.cp-badge{position:absolute;left:-22px;bottom:-26px;width:min(46%,260px);border-radius:6px;box-shadow:0 10px 24px rgba(54,54,80,.22);z-index:2}
+.cp-dots{position:absolute;right:18px;bottom:16px;display:flex;gap:7px}
+.cp-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);transition:background .2s,width .2s}
+.cp-dots i.on{background:#F48909;width:22px;border-radius:999px}
+@media(max-width:900px){.cp-top{grid-template-columns:1fr;gap:40px}.cp-badge{left:12px;bottom:-22px}.cp-nav{width:38px;height:38px;font-size:22px}}
+/* deploy theme */
+.dp{position:relative;overflow:hidden;background:#0b1a18;color:#e6ece6;padding:140px 0 120px}
+#dpc{position:absolute;inset:0;width:100%;height:100%}
+.dp::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0b1a18 0%,rgba(11,26,24,.92) 30%,rgba(11,26,24,.6) 64%,rgba(11,26,24,0) 82%),linear-gradient(0deg,rgba(120,220,140,.28) 0%,rgba(11,26,24,0) 22%)}
+.dp-grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dp-in{position:relative;z-index:3}
+.dp-label{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#c5de6e;margin:0 0 28px}
+.dp-word{margin:0 0 18px;font:500 clamp(30px,3vw,40px)/1 var(--disp);letter-spacing:-.02em;color:#dfe7df;display:flex;align-items:center;gap:.18em}
+.dp-word sup{font-size:.32em;margin:-1.1em .1em 0 -.05em;opacity:.8}
+.dp-h{font:500 clamp(48px,6.4vw,96px)/.98 var(--disp);letter-spacing:-.04em;margin:0;max-width:9.5em;background:linear-gradient(90deg,#dfe7df 0%,#dfe7df 22%,#c5de6e 38%,#5fcf8f 54%,#9fd8c0 68%,#dfe7df 84%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:dpsh 9s ease-in-out infinite alternate}
+@keyframes dpsh{to{background-position:100% 0}}
+.dp-lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:#c9d3cc;max-width:32em;margin:32px 0 0}
+.dp-row{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:72px}
+.dp-facts{margin-top:0;flex:1;max-width:820px;border-top-color:rgba(197,222,110,.25)!important}
+#deploy .dp-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+#deploy .dp-facts b{color:#e6ece6;font-size:clamp(22px,2vw,30px);white-space:normal;line-height:1.1}
+.dp-facts span{color:#9fb5ab}
+.dp-btn{flex:none;display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 30px;border-radius:999px;background:#c5de6e;color:#0d1f1c;font:600 17px "Work Sans",sans-serif;text-decoration:none;transition:transform .2s,background .2s}
+.dp-btn:hover{transform:translateY(-1px);background:#d3ea7f}
+.dp-btn:focus-visible{outline:2px solid #c5de6e;outline-offset:4px}
+@media(max-width:900px){#deploy .dp-facts{grid-template-columns:1fr}.dp-row{flex-direction:column;align-items:flex-start}.dp::before{background:linear-gradient(90deg,rgba(11,26,24,.94),rgba(11,26,24,.7)),linear-gradient(0deg,rgba(120,220,140,.28) 0%,rgba(11,26,24,0) 22%)}}
+@media(prefers-reduced-motion:reduce){.dp-h{animation:none}}
+/* unesco, deploy, bio */
+.unesco{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center;margin-top:96px;padding-top:64px;border-top:1px solid var(--line)}
+.big1{margin:0;font:500 clamp(120px,15vw,210px)/.8 var(--disp);letter-spacing:-.06em;color:var(--orange)}
+.unesco h3{font:500 clamp(26px,2.6vw,36px)/1.15 var(--disp);letter-spacing:-.02em;margin:14px 0 18px;max-width:22em}
+.unesco p:not(.label):not(.big1){color:#a3a3a1;max-width:44em;margin:0}
+.ufind{margin-top:72px}
+.ugrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;margin-top:20px}
+.ugrid div{padding:28px 0 32px;border-top:1px solid var(--line)}
+.ugrid b{display:block;white-space:nowrap;font:500 clamp(26px,2.2vw,34px)/1 var(--disp);letter-spacing:-.03em;margin-bottom:12px;color:var(--ink)}
+.ugrid span{font-size:15px;line-height:1.55;color:#a3a3a1;display:block;max-width:24em}
+@media(max-width:1100px){.ugrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ugrid{grid-template-columns:1fr}}
+.soon-progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;margin-top:72px}
+.soon-progs article{padding-top:40px;border-top:1px solid var(--line)}
+.soon-progs h3{font:500 clamp(40px,4.4vw,64px)/1 var(--disp);letter-spacing:-.04em;margin:14px 0 0}
+.soon .soon-progs p.lead{font-size:clamp(16px,1.25vw,18px);margin:22px 0 18px}
+@media(max-width:900px){.soon-progs{grid-template-columns:1fr;gap:48px}}
+.soon p.bio{color:#8f8f8d;font-size:15px;max-width:40em;margin:-8px 0 28px}
+.light .facts{border-top-color:#d6d6d2}
+.light .facts span{color:#6b6b6b}
+.light .facts b{color:#111;font-size:clamp(26px,2.4vw,36px)}
+.light .solid{background:#111;color:#fff}
+@media(max-width:800px){.unesco{grid-template-columns:1fr;gap:16px}}
+/* how to apply + cardona */
+.dotlab::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:12px;vertical-align:1px}
+.ap-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.ap-lead{font-size:clamp(17px,1.4vw,20px);color:#a3a3a1;margin:20px 0 0;max-width:28em}
+.ap-card{border:1.5px solid var(--orange);border-radius:24px;background:#141414;padding:40px 40px 44px}
+.ap-tag{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin:0 0 18px}
+.ap-card h3{font-size:clamp(40px,4vw,56px);line-height:1;margin:0 0 20px;color:#f4f4f2}
+.ap-card>p:not(.ap-tag){color:#a3a3a1;font-size:16px;line-height:1.7;margin:0 0 30px;max-width:30em}
+.ap-btns{display:flex;flex-wrap:wrap;gap:12px}
+.ap-btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:999px;border:1px solid #3a3a3a;background:linear-gradient(#2a2a2a,#1c1c1c);color:#f4f4f2;text-decoration:none;font-size:16px;transition:border-color .2s,transform .2s}
+.ap-btn.ghost{background:transparent}
+.ap-btn:hover{border-color:var(--orange);transform:translateY(-1px)}
+.ap-btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+#cardona{border-top:1px solid var(--line)}
+.cd-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.cd-photo{margin:0;position:relative}
+.cd-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;border:1px solid var(--line)}
+#cardona h2{margin:0 0 28px}
+.cd-p{color:#a3a3a1;font-size:clamp(16px,1.3vw,18px);line-height:1.75;margin:0 0 20px;max-width:36em}
+@media(max-width:900px){.ap-grid,.cd-grid{grid-template-columns:1fr;gap:36px}.ap-card{padding:32px 24px 36px}}
+/* public sector */
+.pub-lead{color:#a3a3a1!important}
+#public .chead p.muted{max-width:34em}
+.pub-sub{margin-top:72px}
+#public .pub-survey{margin-top:0;padding-top:24px}
+.pub-survey small{font-size:.45em;letter-spacing:0;margin-left:2px;color:#a3a3a1}
+.pub-survey b{color:var(--orange)}
+.pub-note{margin:24px 0 0;font-size:13px;color:#6d6d6b;max-width:52em}
+/* coming soon */
+.soon-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.soon p.lead{font-size:clamp(17px,1.4vw,19px);color:#bdbdbb;max-width:34em;margin:24px 0 28px}
+.chips{list-style:none;margin:0 0 36px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#cfcfcd;border:1px solid #333;border-radius:999px;padding:9px 14px}
+.yr27{margin:0;justify-self:end;font:500 clamp(110px,17vw,250px)/.85 var(--disp);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px #2f62ff;background:linear-gradient(100deg,transparent 40%,rgba(240,138,44,.95) 50%,transparent 60%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@media(max-width:800px){.soon-grid{grid-template-columns:1fr}.yr27{justify-self:start}}
+@media(prefers-reduced-motion:reduce){.yr27{animation:none}}
+/* manifesto */
+.manifesto p.big{font:500 clamp(32px,4.6vw,66px)/1.08 var(--disp);letter-spacing:-.035em;margin:0;max-width:22em}
+.manifesto .w{color:#b9b9b6;transition:color .5s}
+.manifesto .w.on{color:#111}
+/* pillars */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.sticky{position:sticky;top:120px}
+.chrome{position:relative;aspect-ratio:1;width:min(100%,440px);margin-top:48px}
+.chrome canvas{position:absolute;inset:0;width:100%;height:100%}
+.mcap{position:absolute;left:0;right:0;bottom:-8px;margin:0;text-align:center;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6d6d6d}
+.plist article{padding:36px 0 40px;border-top:1px solid var(--line)}
+.plist .num{font:400 11px var(--mono);letter-spacing:.1em;color:var(--dim)}
+.plist h3{margin:20px 0 12px}
+.plist p{color:#a3a3a1;max-width:30em;margin:0}
+.plist .fig{display:flex;align-items:baseline;gap:10px;margin-top:22px;font:500 28px/1 var(--disp);letter-spacing:-.02em}
+.plist .fig small{font:400 13px "Work Sans",sans-serif;color:var(--dim);letter-spacing:0}
+/* steps */
+.steps{margin-top:64px;position:relative}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid #dcdcd8;position:relative}
+.step .dot{width:40px;height:40px;border-radius:50%;border:1px solid #cfcfcb;display:grid;place-items:center;font:500 11px var(--mono);background:var(--paper);position:relative;z-index:1}
+.step p{margin:0;color:#5e5e5c;max-width:30em}
+.steps::before{content:"";position:absolute;left:20px;top:50px;bottom:50px;width:1px;background:#cfcfcb}
+/* cinema */
+.cinema{position:relative;overflow:hidden;min-height:min(92svh,820px);display:grid;align-items:end;background:radial-gradient(60% 55% at 50% 38%,#0f2147 0%,#070b16 55%,#050505 100%)}
+.kinetic{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 16px 180px;pointer-events:none}
+.kinetic .agency{font:500 12px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:#7d8aa8;margin-bottom:28px}
+.kinetic .line{font:500 clamp(40px,7.4vw,112px)/1.02 var(--disp);letter-spacing:-.04em;background:linear-gradient(100deg,#5f7194 0%,#e9edf6 40%,#7aa2ff 55%,#5f7194 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s linear infinite}
+.kinetic .line:nth-child(3){animation-delay:-2.4s}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-130% 0}}
+.cinema .wrap{position:relative;padding-bottom:clamp(48px,7vw,96px);width:100%}
+.cinema h2{max-width:13em}
+/* results */
+.results{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px)}
+.bars{display:grid;gap:30px}
+.bar .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.bar .row b{font:500 15px "Work Sans",sans-serif}
+.bar .row span{font:400 12px var(--mono);color:var(--dim);white-space:nowrap}
+.track{position:relative;height:48px;border-radius:8px;background:#141414;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font:500 22px var(--disp);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.fill.pilot{background:linear-gradient(90deg,#1b2f6b,var(--blue));color:#fff}
+.fill.nat{background:#2a2a2a;color:#cfcfcd;height:16px;top:auto;bottom:0;font:500 11px var(--mono);border-radius:0 6px 6px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:24px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.facts b{display:block;font:500 clamp(30px,3vw,42px)/1 var(--disp);letter-spacing:-.03em;margin-bottom:8px;white-space:nowrap}
+.facts span{font-size:14px;color:var(--dim)}
+.note{font-size:13px;color:#7c7c7a;margin-top:28px;max-width:46em}
+/* programs */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
+.card .thumb{position:relative;aspect-ratio:4/3.4;border-radius:14px;overflow:hidden;background:radial-gradient(80% 70% at 50% 35%,#13284f 0%,#0a1224 55%,#06080e 100%);display:grid;place-content:center;text-align:center;padding:20px;border:1px solid #16203a}
+.thumb .ag{font:500 8px var(--mono);letter-spacing:.24em;color:#6f7d9c;text-transform:uppercase;margin-bottom:14px}
+.thumb .hl{font:500 clamp(20px,1.9vw,27px)/1.08 var(--disp);letter-spacing:-.03em;color:#eef1f7}
+.thumb .hl em{font-style:normal;color:var(--sky)}
+.thumb .yr{position:absolute;top:14px;left:16px;font:400 10px var(--mono);color:#8a97b3}
+.card .tag{font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:18px 0 6px}
+.card h3{font-size:21px;letter-spacing:-.01em;margin-bottom:8px}
+.card p{margin:0;color:#9a9a98;font-size:14.5px}
+/* impact */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:56px}
+.grid3 article{padding:28px 0 34px;border-top:1px solid #d6d6d2}
+.grid3 .who{font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8a8a86}
+.grid3 h3{font-size:24px;margin:14px 0 10px}
+.grid3 p{margin:0;color:#5e5e5c;font-size:15px}
+.dark .grid3 article{border-color:var(--line)}
+.dark .grid3 p{color:#a3a3a1}
+/* cta + footer */
+.cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
+.cta h2{max-width:12em}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px 40px;border-top:1px solid var(--line)}
+footer .foot-sign{display:flex;align-items:center;gap:12px}
+footer small{font:400 10px var(--mono);letter-spacing:.08em;color:#777}
+@media(max-width:1000px){.links{display:none}.nav .btn{margin-left:auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:100px}.globe{justify-self:center;max-width:480px;order:2}.orbit{position:static;transform:none;order:3;margin-top:8px}.split,.results{grid-template-columns:1fr}.sticky{position:static}.chrome{width:min(100%,320px);margin-top:28px}.grid3{grid-template-columns:1fr}.step{grid-template-columns:44px minmax(0,1fr)}.step p{grid-column:2}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.brand span{display:none}.stats{gap:20px 28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.chead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.chead p.muted{margin:0;max-width:30em}
+.chead.tl2{margin-top:104px;padding-top:72px;border-top:1px solid #e2e2de}
+.tl{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;position:relative}
+.tl li{position:relative;padding:34px 18px 0 0;border-top:2px solid #d6d6d2}
+.tl li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid #b5b5b0}
+.tl li.done{border-top-color:#111}
+.tl li.done::before{background:#111;border-color:#111}
+.tl li.next::before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 6px rgba(240,138,44,.22);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 11px rgba(240,138,44,0)}}
+.tl time{display:block;font:500 11px var(--mono);letter-spacing:.06em;color:#7a7a7a;text-transform:uppercase}
+.tl .st{display:inline-block;margin-top:8px;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#9a9a96}
+.tl li.next .st{color:#b45f12}
+.tl h3{font-size:21px;letter-spacing:-.01em;margin:10px 0 8px}
+.tl p{margin:0;color:#5e5e5c;font-size:14px}
+.tl{counter-reset:stp}
+.tl li{counter-increment:stp;border-top-color:#111}
+.tl li::before{background:#111;border-color:#111}
+.tl li:last-child{border-top-color:#d6d6d2}
+.tl li:last-child::before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 6px rgba(240,138,44,.22);animation:pulse 2s ease-in-out infinite}
+.tl .stp::before{content:"Step " counter(stp,decimal-leading-zero)}
+html[lang=es] .tl .stp::before{content:"Paso " counter(stp,decimal-leading-zero)}
+.tl .stp{display:block;font:500 11px var(--mono);letter-spacing:.08em;color:#7a7a7a;text-transform:uppercase}
+.tl li:last-child .stp{color:#b45f12}
+@media(max-width:1100px){.tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:40px}}
+@media(max-width:800px){.chead{grid-template-columns:1fr}.tl{grid-template-columns:1fr;row-gap:0}.tl li{border-top:0;border-left:2px solid #d6d6d2;padding:0 0 30px 26px}.tl li{border-left-color:#111}.tl li:last-child{border-left-color:transparent}.tl li::before{top:0;left:-8px}}
+.lang{display:flex;align-items:center;gap:2px;font:500 11px var(--mono);letter-spacing:.08em;color:#5e5e5e}
+.lang button{background:none;border:0;color:#7a7a7a;font:inherit;letter-spacing:inherit;padding:10px 6px;cursor:pointer;border-radius:8px}
+.lang button[aria-pressed=true]{color:var(--ink)}
+.lang button:focus-visible{outline:2px solid var(--sky)}
+.mail{display:block;margin-top:12px;font:400 12px var(--mono);letter-spacing:.06em;color:var(--dim);text-align:right}
+@media(max-width:520px){.mail{text-align:left}}
+/* Firma jsnk07 */
+.jjb { display: inline-flex; color: inherit; opacity: .18; transition: opacity .4s ease; }
+.jjb:hover, .jjb:focus-visible { opacity: .9; }
+.jjb.jjb-ready .jjb-d { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.jjb.jjb-ready.jjb-drawn .jjb-d { animation: jjb-draw .7s ease-out var(--t, 0s) forwards; }
+@keyframes jjb-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .jjb.jjb-ready .jjb-d { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; animation: none !important; }
+}
+/* ARK Educate window */
+.ark-feature{margin-top:64px}
+.ark-film .ark-play{aspect-ratio:16/9;border-radius:24px}
+.ark-film .ark-play img{opacity:.72}
+.ark-film iframe{border-radius:24px}
+.ark-film .ark-pi{width:92px;height:92px;margin:-46px 0 0 -46px}
+.ark-film .ark-pi::after{left:37px;top:29px;border-width:17px 0 17px 26px}
+.ark-film figcaption{flex-direction:row;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px}
+.ark .ark-film figcaption b{font:500 clamp(20px,2vw,28px)/1.15 var(--disp);letter-spacing:-.02em}
+@media(max-width:700px){.ark-film .ark-pi{width:66px;height:66px;margin:-33px 0 0 -33px}.ark-film .ark-pi::after{left:26px;top:20px;border-width:13px 0 13px 19px}.ark-film .ark-play,.ark-film iframe{border-radius:16px}}
+.ark-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
+.ark h2 em{font-style:normal;color:var(--sky)}
+.ark-lead{margin:0;color:#a3a3a1;font-size:clamp(16px,1.3vw,18px);line-height:1.7;max-width:34em}
+.ark .ark-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ark-mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(110px,12.5vw,176px);gap:12px;margin-top:56px}
+.ark-mosaic figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#111;border:1px solid var(--line)}
+.ark-mosaic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ark-mosaic figure:hover img{transform:scale(1.035)}
+.ark-mosaic figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:999px;background:rgba(10,10,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);font:500 10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.ark-mosaic .m1{grid-column:span 4;grid-row:span 2}.ark-mosaic .m2{grid-column:span 2;grid-row:span 2}
+.ark-mosaic .m3{grid-column:span 2;grid-row:span 2}.ark-mosaic .m4{grid-column:span 2}.ark-mosaic .m6{grid-column:span 2;grid-row:span 2}
+.ark-mosaic .m5{grid-column:3/span 2;grid-row:4}
+.ark-mosaic .m7,.ark-mosaic .m8,.ark-mosaic .m9{grid-column:span 2;grid-row:span 2}
+.ark-letter{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start;margin-top:clamp(72px,9vw,120px)}
+.ark-saying{position:sticky;top:110px}
+.ark-dicho{font:500 clamp(34px,4.2vw,60px)/1.04 var(--disp);letter-spacing:-.04em;margin:0 0 22px;text-wrap:balance}
+.ark-gloss{margin:0;color:var(--dim);max-width:26em}
+.ark-paper{border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,56px);background:#0f0f0f}
+.ark-paper h3{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em;margin:0 0 26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.ark-paper p{font-size:clamp(15.5px,1.2vw,17px);line-height:1.75;margin:0 0 18px;color:#a3a3a1}
+.ark-sign{display:flex;flex-direction:column;gap:2px;margin:30px 0 0!important}
+.ark-sign b{font:500 17px var(--disp);color:var(--ink);margin-top:6px}
+.ark-sign span:last-child{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.ark-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;margin-top:clamp(72px,9vw,120px);align-items:start}
+.ark-press ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ark-press a{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:17px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s,padding .2s}
+.ark-press a:hover,.ark-press a:focus-visible{background:#141414;padding-inline:12px;outline:none}
+.ark-press time{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.ark-press span{font:500 16.5px/1.35 var(--disp);letter-spacing:-.01em}
+.ark-press i{font-style:normal;color:var(--sky)}
+.ark-vlist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ark-v{margin:0}.ark-v.big{grid-column:1/-1}
+.ark-play{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:#111}
+.ark-play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.8;transition:opacity .25s,transform .6s}
+.ark-play:hover img{opacity:1;transform:scale(1.03)}
+.ark-play:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.ark-pi{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ark-pi::after{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #111}
+.ark-v iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.ark-v figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.ark-v figcaption b{font:500 15px var(--disp)}
+.ark-v figcaption span{font:400 12px var(--mono);color:var(--dim)}
+@media(max-width:1000px){.ark-head,.ark-letter,.ark-media{grid-template-columns:1fr;gap:32px}.ark-saying{position:static}.ark .ark-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ark-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px;grid-auto-flow:row dense}.ark-mosaic figcaption{font-size:9.5px;padding:5px 9px;left:8px;bottom:8px}.ark-mosaic figure{grid-column:span 1!important;grid-row:span 1!important}.ark-mosaic .m1{grid-column:1/-1!important;grid-row:span 2!important}.ark-mosaic .m5,.ark-mosaic .m9{grid-column:1/-1!important}.ark-vlist{grid-template-columns:1fr}.ark-press a{grid-template-columns:4.8em minmax(0,1fr) auto;gap:12px}}
+
+/* menu */
+.burger{display:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--ink);cursor:pointer;place-items:center;padding:0;flex:none}
+.burger span{position:relative;display:block;width:16px;height:1.5px;background:currentColor;transition:background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:currentColor;transition:transform .25s}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+.burger:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.menu{position:fixed;top:82px;right:max(2vw,10px);z-index:19;width:min(320px,calc(100vw - 20px));padding:10px;border-radius:24px;background:rgba(20,20,20,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);display:none}
+.menu.open{display:grid}
+.menu a{padding:12px 16px;border-radius:14px;text-decoration:none;font-size:15px;color:#d6d6d4}
+.menu a:hover,.menu a:focus-visible{background:rgba(255,255,255,.08);outline:none}
+.menu a.feat{display:flex;justify-content:space-between;align-items:center;color:var(--ink);border:1px solid var(--line);margin-bottom:6px}
+.menu a.feat::after{content:"→";color:var(--sky)}
+.links a.on{background:rgba(255,255,255,.1);color:var(--ink)}
+@media(max-width:1200px){.burger{display:grid}}
+
+.ark-page{padding-top:clamp(130px,14vw,180px)}
+.ark-page h1{font-size:clamp(46px,6.6vw,92px);line-height:1;letter-spacing:-.04em}
+.ark-page h1 em{font-style:normal;color:var(--sky)}
+.ark-back{display:inline-block;margin-bottom:36px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-decoration:none}
+.ark-back:hover{color:var(--ink)}
+.ark-next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(72px,9vw,120px);padding-top:40px;border-top:1px solid var(--line)}
+.ark-next h2{font-size:clamp(28px,3.4vw,48px);max-width:14em}
+</style>
+<meta name="author" content="Juan José Barrera Montano">
+<meta name="designer" content="jsnk07">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+<a class="brand" href="../"><img src="../img/ania-logo-white.png" alt="ANIA" width="100" height="19"><span data-i="brand">INNOVATION</span></a>
+<div class="links"><a href="../#programs" data-i="n1">Programs</a><a href="../#model" data-i="n2">Model</a><a href="../#results" data-i="n3">Results</a><a class="on" href="./" aria-current="page">ARK Educate</a><a href="../#cohort" data-i="n7">Pathway to success</a><a href="../#public" data-i="n8">Public sector</a><a href="../#deploy">Deploy</a><a href="../#impact" data-i="n4">Impact</a><a href="../#replicate" data-i="n5">Replicate</a></div>
+<div class="lang" role="group" aria-label="Language"><button type="button" id="l-es" aria-pressed="false">ES</button>/<button type="button" id="l-en" aria-pressed="true">EN</button></div>
+<a class="btn solid" href="../#contact" data-i="n6">Contact</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
+</nav>
+<div class="menu" id="menu"><a class="feat" href="./" aria-current="page">ARK Educate</a><a href="../#programs" data-i="n1">Programs</a><a href="../#model" data-i="n2">Model</a><a href="../#results" data-i="n3">Results</a><a href="../#cohort" data-i="n7">Pathway to success</a><a href="../#public" data-i="n8">Public sector</a><a href="../#deploy">Deploy</a><a href="../#impact" data-i="n4">Impact</a><a href="../#replicate" data-i="n5">Replicate</a></div>
+<main class="band dark ark ark-page" id="ark">
+<div class="wrap">
+<a class="ark-back" href="../" data-i="ak52">← ANIA Innovation · all programs</a>
+<div class="ark-head">
+<div>
+<p class="label dotlab" data-i="ak1">ARK Educate · Since 2025</p>
+<h1 data-i="ak2">A partnership in <em>what is possible.</em></h1>
+</div>
+<p class="ark-lead" data-i="ak3">ARK Educate brings innovation, robotics and AI to public school classrooms from first grade, with teachers at the center and local coaches who visit every week. A partnership delivered by ANIA and administered by the Ministry of Education.</p>
+</div>
+<div class="facts ark-facts">
+<div><b>~600</b><span data-i="ak4">teachers trained in 2026</span></div>
+<div><b>41</b><span data-i="ak5">student projects at the Innovation Exhibition</span></div>
+<div><b data-i="ak6">1st grade</b><span data-i="ak7">to high school, in public schools</span></div>
+<div><b data-i="ak8">Weekly</b><span data-i="ak9">coach visits to the classroom</span></div>
+</div>
+
+<div class="ark-feature"><p class="label dotlab" data-i="ak51">Watch first</p>
+<figure class="ark-v ark-film">
+<button type="button" class="ark-play" data-src="https://drive.google.com/file/d/1Au3eOvwivGAInVH2fzyRKdmtMpRJbeM9/preview" aria-label="Play: Teacher training, July 2026"><img src="../img/ark/teachers-group.webp" alt="" loading="lazy" width="1600" height="1200"><span class="ark-pi" aria-hidden="true"></span></button>
+<figcaption><b data-i="ak45">Teacher training, July 2026</b><span data-i="ak46">A video by ARK Educate</span></figcaption>
+</figure>
+</div>
+
+<div class="ark-mosaic">
+<figure class="m1"><img src="../img/ark/robots-group.webp" alt="Students in school uniforms hold up robots they built from cardboard" loading="lazy" width="1600" height="1200"><figcaption data-i="ak10">Robots built in class</figcaption></figure>
+<figure class="m2"><img src="../img/ark/robot-parts.webp" alt="A student shows a model robot labeled with its parts: sensors, battery, actuators" loading="lazy" width="1200" height="1600"><figcaption data-i="ak11">The parts of a robot</figcaption></figure>
+<figure class="m3"><img src="../img/ark/expo-drone.webp" alt="Two students stand beside their autonomous livestock feeder drone and a Scratch program on screen" loading="lazy" width="1600" height="1200"><figcaption data-i="ak12">Autonomous livestock feeder · Innovation Exhibition</figcaption></figure>
+<figure class="m4"><img src="../img/ark/expo-wind.webp" alt="Four students with a wind energy model on a table" loading="lazy" width="1280" height="854"><figcaption data-i="ak13">Wind energy model</figcaption></figure>
+<figure class="m5"><img src="../img/ark/drones-class.webp" alt="An eighth-grade class holds up the drones and robots they built" loading="lazy" width="1280" height="591"><figcaption data-i="ak14">Eighth grade and their drones</figcaption></figure>
+<figure class="m6"><img src="../img/ark/teacher-smile.webp" alt="A smiling teacher holds up a drawing during a training session" loading="lazy" width="1200" height="1600"><figcaption data-i="ak15">Teacher training</figcaption></figure>
+<figure class="m7"><img src="../img/ark/expo-signs.webp" alt="Two students show their medals in front of a project on Salvadoran Sign Language" loading="lazy" width="1600" height="1200"><figcaption data-i="ak16">A project on Salvadoran Sign Language</figcaption></figure>
+<figure class="m8"><img src="../img/ark/first-grade.webp" alt="First graders and their teacher around a table of local produce" loading="lazy" width="1600" height="1200"><figcaption data-i="ak17">It starts in first grade</figcaption></figure>
+<figure class="m9"><img src="../img/ark/teachers-sovai.webp" alt="Teachers raise their arms during an outdoor training activity" loading="lazy" width="1600" height="1067"><figcaption data-i="ak18">Teachers learning by doing</figcaption></figure>
+</div>
+
+<div class="ark-letter">
+<div class="ark-saying">
+<p class="label dotlab" data-i="ak19">A letter from ARK Educate</p>
+<p class="ark-dicho" lang="es">“Más vale enseñar a pescar que dar pescado.”</p>
+<p class="ark-gloss" data-i="ak20">Better to teach someone to fish than to give them a fish. The principle ARK Educate has followed in El Salvador from the beginning.</p>
+</div>
+<article class="ark-paper">
+<h3 data-i="ak21">El Salvador and ARK Educate: a partnership in what is possible</h3>
+<p data-i="ak22">ARK Educate eagerly anticipates our third year in El Salvador with gratitude and admiration for the great and mutual work of our growing partnership.</p>
+<p data-i="ak23">What began as an ambitious vision has become a working model for the transformation of educational approaches and the development of innovation curriculum in both urban and rural schools.</p>
+<p data-i="ak24">From the beginning, we have embraced the guiding principle, “Más vale enseñar a pescar que dar pescado,” to reflect our commitment to relevance and active student participation in creative solutions to real-world problems. From first grade to high school, ARK Educate students are encouraged to engage in ARK’s hands-on modules with curiosity and agency.</p>
+<p data-i="ak25">We offer gratitude and admiration to all teachers, school leaders, ARK Educate coaches, and families who embrace Innovation Mindset as a fundamental tool for creativity and thought leadership.</p>
+<p data-i="ak26">As we look to the future, we are profoundly aware that El Salvador’s students and educators do not only set the context for the work of innovation: they are partners in helping shape it.</p>
+<p data-i="ak27">We rejoice in this partnership and our shared vision for “What is Possible” as our young people become ever more confident learners and purposeful contributors to the world.</p>
+<p class="ark-sign"><span data-i="ak28">With great respect,</span><b data-i="ak29">The ARK Educate Team</b><span data-i="ak30">USA and El Salvador</span></p>
+</article>
+</div>
+
+<div class="ark-media">
+<div class="ark-press">
+<p class="label dotlab" data-i="ak31">In the press · Diario El Salvador</p>
+<ol>
+<li><a href="https://diarioelsalvador.com/dedinero/maestros-salvadorenos-son-capacitados-en-innovacion-ia-y-robotica-por-ark-educate/613033" target="_blank" rel="noopener"><time data-i="ak32">Jan 2025</time><span data-i="ak33">Salvadoran teachers trained in innovation, AI and robotics</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://diarioelsalvador.com/dedinero/programa-de-ia-y-robotica-de-el-salvador-comienza-a-dar-frutos-en-las-escuelas-publicas/655199" target="_blank" rel="noopener"><time data-i="ak34">May 2025</time><span data-i="ak35">The AI and robotics program starts to bear fruit in public schools</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://diarioelsalvador.com/dedinero/estudiantes-salvadorenos-innovan-con-ia-y-robotica-junto-a-ark-educate/782653" target="_blank" rel="noopener"><time data-i="ak36">Apr 2026</time><span data-i="ak37">Students present their AI and robotics projects at SOVAI</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://diarioelsalvador.com/dedinero/ark-educate-capacita-a-cerca-de-600-maestros-en-morazan-y-la-libertad/834561" target="_blank" rel="noopener"><time data-i="ak38">Jul 2026</time><span data-i="ak39">Close to 600 teachers trained in Morazán and La Libertad</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://diarioelsalvador.com/dedinero/tres-estudiantes-de-octavo-grado-viajan-a-cumbre-de-ia-en-panama/868169" target="_blank" rel="noopener"><time data-i="ak40">Oct 2026</time><span data-i="ak41">Three eighth graders travel to an AI summit in Panamá</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://diarioelsalvador.com/dedinero/jovenes-presentan-proyectos-en-cumbre-de-panama/873674" target="_blank" rel="noopener"><time data-i="ak42">Oct 2026</time><span data-i="ak43">Salvadoran students present their projects at The Next Human Summit</span><i aria-hidden="true">↗</i></a></li>
+</ol>
+</div>
+<div class="ark-videos">
+<p class="label dotlab" data-i="ak44">Watch</p>
+<div class="ark-vlist">
+<figure class="ark-v">
+<button type="button" class="ark-play" data-src="https://www.youtube-nocookie.com/embed/_V8djN8NG14?start=21945&amp;end=22980&amp;autoplay=1" aria-label="Play: Ruby Romero on a panel in Panamá"><img src="https://i.ytimg.com/vi/_V8djN8NG14/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="ark-pi" aria-hidden="true"></span></button>
+<figcaption><b data-i="ak47">Ruby Romero on a panel</b><span data-i="ak48">The Next Human Summit, Panamá · Oct 2026</span></figcaption>
+</figure>
+<figure class="ark-v">
+<button type="button" class="ark-play" data-src="https://www.youtube-nocookie.com/embed/2DNUa-oV6NI?autoplay=1" aria-label="Play: Matthew Deleón interview"><img src="../img/ark/panama-matthew.webp" alt="" loading="lazy" width="1065" height="1600"><span class="ark-pi" aria-hidden="true"></span></button>
+<figcaption><b data-i="ak49">Matthew Deleón, interviewed</b><span data-i="ak50">Innova Taks · Panamá</span></figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="ark-next"><h2 data-i="ak53">See all of ANIA’s education programs.</h2><a class="btn ghost" href="../#programs" data-i="ak54">Back to INNOVATION →</a></div>
+</div>
+</main>
+
+
+<footer>
+<div class="wrap">
+<a class="brand" href="../"><img src="../img/ania-logo-white.png" alt="ANIA" width="100" height="19"><span data-i="brand">INNOVATION</span></a>
+<div class="foot-sign"><small data-i="f1">© 2026 ANIA · National Agency for Artificial Intelligence · El Salvador</small>
+<a class="jjb" href="https://github.com/jsnk07" target="_blank" rel="noopener" aria-label="Diseño: jsnk07" title="jsnk07" data-made-by="jsnk07">
+  <svg viewBox="0 0 48 32" width="27" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="jjb-d" pathLength="1" style="--t:0s" d="M25 27H47"/>
+    <path class="jjb-d" pathLength="1" style="--t:.3s" d="M27 27q3.5-8 7 0q5.5-13 11 0"/>
+    <path class="jjb-d" pathLength="1" style="--t:.6s" d="M6 27a3 3 0 0 0 3-3V9"/>
+    <path class="jjb-d" pathLength="1" style="--t:.8s" d="M16 27a3 3 0 0 0 3-3V12"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.3s" d="M9 9c-2-3-6-3-8-1"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.35s" d="M9 9c2-3 6-3 8-1"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.45s" d="M9 9c-1.5-1.5-4.5-.5-5.5 2.5"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.5s" d="M9 9c1.5-1.5 4.5-.5 5.5 2.5"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.5s" d="M19 12c-2-3-6-3-8-1"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.55s" d="M19 12c2-3 6-3 8-1"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.65s" d="M19 12c-1.5-1.5-4.5-.5-5.5 2.5"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.7s" d="M19 12c1.5-1.5 4.5-.5 5.5 2.5"/>
+  </svg>
+</a>
+</div>
+</div>
+</footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ES={brand:"INNOVACIÓN",n1:"Programas",n2:"Modelo",n3:"Resultados",n4:"Impacto",n5:"Replicar",n6:"Contacto",n7:"Camino al éxito",n8:"Sector público",f1:"© 2026 ANIA · Agencia Nacional de Inteligencia Artificial · El Salvador",ak52:"← ANIA Innovación · todos los programas",ak53:"Conoce todos los programas educativos de ANIA.",ak54:"Volver a INNOVACIÓN →",
+ak1:"ARK Educate · Desde 2025",ak2:"Una alianza en <em>lo que es posible.</em>",ak3:"ARK Educate lleva innovación, robótica e IA a las aulas públicas desde primer grado, con el docente al centro y coaches locales que visitan cada semana. Una alianza impulsada por ANIA y administrada por el Ministerio de Educación.",ak4:"docentes capacitados en 2026",ak5:"proyectos estudiantiles en la Exposición de Innovación",ak6:"1.° grado",ak7:"a bachillerato, en escuelas públicas",ak8:"Semanal",ak9:"visita de coaches al aula",
+ak10:"Robots hechos en clase",ak11:"Las partes de un robot",ak12:"Alimentador autónomo de ganado · Exposición de Innovación",ak13:"Maqueta de energía eólica",ak14:"Octavo grado y sus drones",ak15:"Formación docente",ak16:"Un proyecto sobre la Lengua de Señas Salvadoreña",ak17:"Empieza en primer grado",ak18:"Docentes que aprenden haciendo",
+ak19:"Una carta de ARK Educate",ak20:"El principio que ARK Educate ha seguido en El Salvador desde el inicio.",ak21:"El Salvador y ARK Educate: una alianza en lo que es posible",ak22:"En ARK Educate esperamos con entusiasmo nuestro tercer año en El Salvador, con gratitud y admiración por el gran trabajo compartido de una alianza que sigue creciendo.",ak23:"Lo que comenzó como una visión ambiciosa se ha convertido en un modelo que funciona para transformar la forma de enseñar y desarrollar un currículo de innovación en escuelas urbanas y rurales.",ak24:"Desde el inicio adoptamos un principio guía, «Más vale enseñar a pescar que dar pescado», que refleja nuestro compromiso con la pertinencia y con la participación activa de los estudiantes en soluciones creativas a problemas reales. Desde primer grado hasta bachillerato, animamos a los estudiantes de ARK Educate a trabajar en los módulos prácticos de ARK con curiosidad y autonomía.",ak25:"Agradecemos y admiramos a todos los docentes, directores, coaches de ARK Educate y familias que adoptan la mentalidad de innovación como una herramienta fundamental para la creatividad y el liderazgo de pensamiento.",ak26:"Al mirar hacia el futuro, somos profundamente conscientes de que los estudiantes y educadores de El Salvador no solo son el contexto del trabajo de innovación: son socios que ayudan a darle forma.",ak27:"Nos alegra esta alianza y nuestra visión compartida de «Lo que es posible», mientras nuestros jóvenes se convierten en aprendices cada vez más seguros y en personas que aportan al mundo con propósito.",ak28:"Con gran respeto,",ak29:"El equipo de ARK Educate",ak30:"Estados Unidos y El Salvador",
+ak31:"En la prensa · Diario El Salvador",ak32:"Ene 2025",ak33:"Docentes salvadoreños se capacitan en innovación, IA y robótica",ak34:"May 2025",ak35:"El programa de IA y robótica comienza a dar frutos en las escuelas públicas",ak36:"Abr 2026",ak37:"Estudiantes presentan sus proyectos de IA y robótica en SOVAI",ak38:"Jul 2026",ak39:"Cerca de 600 docentes capacitados en Morazán y La Libertad",ak40:"Oct 2026",ak41:"Tres estudiantes de octavo grado viajan a una cumbre de IA en Panamá",ak42:"Oct 2026",ak43:"Estudiantes salvadoreños presentan sus proyectos en The Next Human Summit",
+ak44:"Mira",ak45:"Formación docente, julio 2026",ak46:"Un video de ARK Educate",ak51:"Mira primero",ak47:"Ruby Romero en un panel",ak48:"The Next Human Summit, Panamá · oct 2026",ak49:"Matthew Deleón, entrevistado",ak50:"Innova Taks · Panamá",};
+const els=[...document.querySelectorAll('[data-i]')];els.forEach(e=>e.dataset.en=e.innerHTML);let lang='en';
+const setLang=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>{const k=e.dataset.i;e.innerHTML=l==='es'&&ES[k]?ES[k]:e.dataset.en;});document.getElementById('l-es').setAttribute('aria-pressed',l==='es');document.getElementById('l-en').setAttribute('aria-pressed',l==='en');document.title=l==='es'?'ARK Educate · ANIA Programas Educativos':'ARK Educate · ANIA Education Programs';try{localStorage.setItem('ania-lang',l)}catch(e){}};
+document.getElementById('l-es').addEventListener('click',()=>setLang('es'));document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
+let start='en';try{start=localStorage.getItem('ania-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+setLang(start);
+
+/* ARK Educate: videos load only when played */
+document.querySelectorAll('.ark-play').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.getAttribute('aria-label').replace(/^Play: /,'');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';b.replaceWith(f);}));
+
+
+/* menu */
+(()=>{const b=document.querySelector('.burger'),m=document.getElementById('menu');if(!b||!m)return;
+ const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o);};
+ b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+ m.addEventListener('click',e=>{if(e.target.closest('a'))set(false);});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus();}});
+ document.addEventListener('click',e=>{if(!m.contains(e.target)&&!b.contains(e.target))set(false);});})();
+}
+</script>
+<script>
+(function () {
+  var mark = document.querySelector('.jjb');
+  if (!mark) return;
+  if ('IntersectionObserver' in window) {
+    mark.classList.add('jjb-ready');
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { mark.classList.add('jjb-drawn'); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe(mark);
+  }
+  console.log(
+    '%c \\|/ \\|/  /\\ \n  J   J _/  \\_ \n%c jsnk07 · Juan José Barrera Montano ',
+    'font:12px monospace;color:#0F6E56',
+    'font:11px monospace;background:#111;color:#fff;padding:3px 6px'
+  );
+})();
+</script>
+</body>
+</html>
